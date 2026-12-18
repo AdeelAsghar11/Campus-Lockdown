@@ -50,7 +50,7 @@ External assets are a later, approval-gated improvement; record them in `ASSETS.
 
 ## Gameplay implementation
 
-`ROADMAP.md` milestones C2, C3, W3 and J1.
+`ROADMAP.md` milestones C2, C3, W3 and C4.
 
 ## Dependencies
 
@@ -65,18 +65,18 @@ GitHub remote (authenticated). No third-party packages.
 | Likeness without photos | Customizable stylized default; replaceable model |
 | Generated art looks plain | Night lighting, fog, bloom and colour do the heavy lifting |
 | Editor already open (no batch mode) | Drive it through the Pipeline API |
-| Two agents colliding | Separate clones, file ownership, written contracts, rebase before push |
+| Two agents colliding | File ownership, written contracts, one lock for Unity and Git |
 | Stealth too hard or too easy | All values in `GameSettings` |
 | Public repository | Ignore rules for PDFs and photos; no student numbers in docs |
 
 ## Two-day schedule
 
-Two agents work in parallel (`ROADMAP.md`).
+Two agents work in parallel, in six phases (`ROADMAP.md`).
 
 | | Core lane (Claude Code) | World lane (Codex) |
 |---|---|---|
-| Day 1 | C1 customization, C2 core systems | W1 and W2 environments |
-| Day 2 | C3 game state, J1 assembly, J3 build | W3 guard, W4 audio, J2 polish |
+| Day 1 | C1 customization, C2 core systems, C3 game state | W1 and W2 environments, W3 guard |
+| Day 2 | C4 assembly, C5 build, C6 final | W4 audio, W5 polish, W6 QA |
 
 ## MVP scope
 

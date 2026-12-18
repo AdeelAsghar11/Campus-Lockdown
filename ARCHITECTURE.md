@@ -63,8 +63,8 @@ New cosmetic: an asset. New puzzle: an `Interactable` that sets a flag.
 
 ## Contracts between lanes
 
-The only surface the two lanes share. Changing one means editing this section in the same commit and recording it
-under your lane in `PROGRESS.md`. Namespace `CampusLockdown`.
+The only surface the two lanes share. Only Core edits this section; World asks for changes in `lanes/world.md`.
+Namespace `CampusLockdown`.
 
 ### Core provides (already on `main`)
 - `PlayerController.Hidden`, `ProceduralAnimator.speed`, `ThirdPersonCamera.SolidMask` (line-of-sight mask),
@@ -77,7 +77,7 @@ under your lane in `PROGRESS.md`. Namespace `CampusLockdown`.
 `Prefabs/Environments/{Classroom,Corridor,Lab,Ground}.prefab`, origin at the floor centre.
 - Contain geometry, colliders (default layer), lights, post-processing volume and an atmosphere component that
   applies fog and ambient light when enabled.
-- Contain no player, camera, UI, guard, interactable or pickup item. Core adds those in J1.
+- Contain no player, camera, UI, guard, interactable or pickup item. Core adds those in C4.
 - Passages at least 1.0 m wide (player: 1.75 m tall, 0.28 m radius, reach 1.6 m).
 - A child named `Markers` holds empty transforms: position = where the thing is, +Z = the way it faces into the room.
 - Parts that open are separate children pivoted at the hinge: `Door`, `LabDoor`, `CabinetDoor`, `ExitDoor`, `Gate`.

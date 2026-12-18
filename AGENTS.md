@@ -1,73 +1,79 @@
 # Instructions for coding agents
 
-Two agents build this game **at the same time**. Follow these rules so that you never collide.
+Two agents build this game **at the same time, in the same folder**, on the same `main` branch.
 
-## Which agent are you?
+| You are | Lane | Milestones | Your notes |
+|---|---|---|---|
+| Claude Code (you read `CLAUDE.md`) | **Core** | C1–C6 | `lanes/core.md` |
+| Codex, or any other agent | **World** | W1–W6 | `lanes/world.md` |
 
-| You are | Lane | Milestones |
-|---|---|---|
-| Claude Code (you read `CLAUDE.md`) | **Core** | C1, C2, C3, J1, J3 |
-| Codex, or any other agent | **World** | W1, W2, W3, W4, J2, J3 verification |
+Uncommitted changes that you did not make are **the other agent working right now**. Leave them alone.
 
-Before every task read `ROADMAP.md`, `PROGRESS.md` and `ARCHITECTURE.md` (especially "Contracts between lanes").
+## One milestone per request
 
-## Workflow
+"Continue" from the owner means: do the next milestone of your lane in `ROADMAP.md`, then stop.
 
-- **One milestone per request.** Implement, test, commit, push to `main`, report, stop. Start the next one only
-  when the owner says "continue".
-- Do the next unfinished milestone of **your lane**. If it needs the other lane and that work is not on `main`
-  yet, say so and stop.
-- Work only in your own clone of the repository. Never read from or write into the other agent's folder.
+**1. Reconcile** (before any new work)
+- Read `ROADMAP.md`, `ARCHITECTURE.md` ("Contracts between lanes") and both files in `lanes/`.
+- Run `pwsh Tools/agent.ps1 test`.
+- In your own files, fix every open item the other lane addressed to you and every failure your code causes.
+
+**2. Build** your milestone. If it needs a milestone of the other lane that is not committed yet, say so and stop.
+
+**3. Finish**
+- Update your lane file (status, changes, test results, anything the other lane must handle).
+- `pwsh Tools/agent.ps1 test`
+- `pwsh Tools/agent.ps1 commit <lane> "feat(<lane>): ..." <your paths>` (commits and pushes to `main`)
+- Report and stop.
 
 ## File ownership
 
-Edit, create and delete **only** inside your lane. A folder's `.meta` file belongs to the folder's owner.
+Create, edit and delete **only** your own files. A folder's `.meta` file belongs to the folder's owner.
 
-**World lane owns** (all under `Assets/_Project/`):
-- `Scripts/Guard/`, `Scripts/World/`, `Scripts/Audio/`
-- `Editor/World/`
-- `Tests/EditMode/World/`, `Tests/PlayMode/World/`
-- `Art/World/`
-- `Prefabs/Environments/`, `Prefabs/Guard/`
+**World lane owns** `lanes/world.md` and, under `Assets/_Project/`:
+`Scripts/{Guard,World,Audio}/`, `Editor/World/`, `Tests/{EditMode,PlayMode}/World/`, `Art/World/`,
+`Prefabs/{Environments,Guard}/`.
 
-**Core lane owns everything else**, including the other `Assets/_Project` content, all `.asmdef` files,
-`Packages/`, `ProjectSettings/`, `Assets/Settings/`, `.gitignore`, `.gitattributes`, `README.md`, `AGENTS.md`,
-`CLAUDE.md`, `PLAN.md`, `GDD.md`, `CONTRIBUTING.md` and `BACKLOG.md`.
+**Core lane owns everything else**, including every other document, `Tools/`, the `.asmdef` files, `Packages/`
+and `ProjectSettings/`. No file is edited by both lanes.
 
-**Shared documents, edit only your own part:** `ROADMAP.md` (your milestone blocks), `PROGRESS.md`,
-`CHANGELOG.md`, `TESTING.md`, `ASSETS.md` (under your lane's heading), `ARCHITECTURE.md` (your contracts).
+Need something changed in the other lane's files? Do not do it. Write it in your lane file under
+"For the other lane" with an id (`C-1`, `W-1`). The owner of the file fixes it at its next Reconcile step and
+lists the id under "Resolved"; you then delete your entry.
 
-Need a change in a file you do not own? Do not make it. Write the request under your lane in `PROGRESS.md`,
-tell the owner, and work around it if you can.
+## Sharing the folder
 
-Generators: the World lane runs only **Campus Lockdown > Build World**; the Core lane runs only
-**Campus Lockdown > Rebuild All**. Each rewrites its own lane's assets and nothing else.
+The folder has one Git index, one compile and one Unity editor, so:
 
-## Git protocol
+- **Unity:** compile, test, build and editor scripts go through `Tools/agent.ps1`. It waits while the other agent
+  is using the editor. Never close or restart Unity.
+- **Git:** commit and push only with `Tools/agent.ps1 commit`. It commits exactly your paths.
+- **Never** run `git add`, `commit`, `stash`, `checkout`, `switch`, `reset`, `clean`, `rebase`, `pull` or
+  `push` yourself, and never `git restore` a file that is not yours. They can destroy the other agent's work.
+- **Keep the project compiling.** Write whole files and compile right after. Never end a turn with errors.
+- Generators: World runs only `build world`, Core runs only `build core`.
 
-Both agents push straight to `main`, so follow this order exactly.
+**If a compile error or test failure is in the other lane's files:**
+- They have uncommitted changes (`git status`): they are mid-edit. Wait two minutes and retry, a few times.
+- Their files are committed and clean: add it under "For the other lane". If your own tests still run and pass,
+  commit; if nothing compiles, tell the owner and stop.
+- Never fix, revert or comment out their code.
 
-1. Before starting: `git pull --rebase --autostash`
-2. Stage **your own files by path**. Never `git add -A`, `git add .` or `git commit -a`: an open editor rewrites
-   settings files you do not own.
-3. `git commit` with `feat(core):` / `feat(world):`, `fix(...)`, `docs(...)`, `test(...)`.
-4. `git pull --rebase --autostash`, then compile and run **all** tests, including the other lane's.
-5. `git push`. If it is rejected, go back to step 4.
-6. Verify: `git rev-parse HEAD` equals the hash from `git ls-remote origin refs/heads/main`.
+**Disagreements** between the two sides of an interface: `ARCHITECTURE.md` wins, and the side that differs
+changes. Only Core edits that file; World asks for changes in `lanes/world.md`.
 
-- Conflict in a shared document: keep both sides. Conflict anywhere else: stop and tell the owner.
-- The other lane's change breaks your compile or tests: do not edit their files; report it to the owner.
-- Never force-push, rewrite history, discard another lane's work or edit global Git configuration.
-- Author and committer: `adeelasghar11 <172918525+AdeelAsghar11@users.noreply.github.com>`, set in your clone:
-  `git config --local user.name adeelasghar11` and `git config --local user.email 172918525+AdeelAsghar11@users.noreply.github.com`
+## Git identity
+
+- Author and committer: `adeelasghar11 <172918525+AdeelAsghar11@users.noreply.github.com>` (already set in this
+  repository).
 - **No AI author, no `Co-Authored-By` AI trailers, no generated-by signatures.**
-- Fresh clone: `git lfs install --local` then `git lfs pull`.
+- Never force-push, rewrite history or edit global Git configuration.
 
 ## Development rules
 
 - Unity **6000.7.1f1**. Do not upgrade the editor or packages without asking.
 - Smallest change that fully solves the task. Deferred ideas are noted, not built.
-- Keep the project compiling and playable. Never remove existing functionality silently.
+- Keep the game playable. Never remove existing functionality silently.
 - Never claim a test, build or push succeeded unless you ran it.
 - Do not buy assets, or upload photographs of Majid to any external service, without the owner's approval.
 - The repository is public: never commit the proposal PDF, reference photographs, student numbers or credentials.
@@ -78,25 +84,12 @@ Both agents push straight to `main`, so follow this order exactly.
 - New cosmetics and items are data (ScriptableObjects), not code.
 - Generated content comes from editor builder scripts. Change the builder, then rebuild; do not hand-edit output.
 - Input goes through the Input System package. UI is built in code with uGUI.
-- Coding standards: `CONTRIBUTING.md`.
+- Coding standards: `CONTRIBUTING.md`. Add a test for new logic.
 
-## Testing
+## Unity notes
 
-Run EditMode and PlayMode tests before every commit (step 4 above). Add a test for new logic. Record results under
-your lane in `TESTING.md`.
-
-## Running Unity
-
-One editor per clone; open your clone's folder in Unity Hub.
-
-**Editor open:** `com.unity.pipeline` serves a local HTTP API. Port and token are in your clone's
-`Library/Pipeline/.unity-pipeline-port` (`POST /api/exec` with `{"argv":["script","recompile"]}`, `test run`,
-`script eval`, ...). Never commit the token.
-- Run tests with `test run --async-tests true` and poll `test status`; a synchronous run can be cut off by a reload.
+- The editor must be open on this folder. If it is not, ask the owner to open it.
+- Screenshots and checks: put a `.cs` snippet in your system temp folder and run
+  `pwsh Tools/agent.ps1 eval <lane> <file>`.
 - An unfocused editor does not advance frames in Play mode unless `Application.runInBackground` is true.
-
-**Editor closed:** use batch mode from your clone's folder (repeat with `PlayMode`):
-
-```powershell
-& "C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe" -batchmode -projectPath . -runTests -testPlatform EditMode -testResults Temp\editmode.xml -logFile Temp\unity.log
-```
+- The API port and token are in `Library/Pipeline/.unity-pipeline-port`. Never commit the token.

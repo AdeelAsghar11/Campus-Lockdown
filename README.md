@@ -61,9 +61,9 @@ Packages/  ProjectSettings/
 
 ## Working with two agents
 
-Claude Code (Core lane) and Codex (World lane) work in separate clones and push to `main`. Rules are in
-[AGENTS](AGENTS.md), the split is in [ROADMAP](ROADMAP.md), shared interfaces are in
-[ARCHITECTURE](ARCHITECTURE.md).
+Claude Code (Core lane) and Codex (World lane) work at the same time in this folder. Rules are in
+[AGENTS](AGENTS.md), phases in [ROADMAP](ROADMAP.md), shared interfaces in [ARCHITECTURE](ARCHITECTURE.md), live
+status in [lanes](lanes). `Tools/agent.ps1` keeps them from using Unity or Git at the same moment.
 
 ## Documentation
 

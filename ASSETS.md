@@ -13,7 +13,4 @@ No third-party art, audio or fonts are included.
 
 Add a row (source URL, creator, licence, purpose, changes) before committing any external asset.
 
-## World lane additions
-
-| Asset | Source | Licence | Notes |
-|---|---|---|---|
+World-lane assets are listed in `lanes/world.md` until C6 merges them here.

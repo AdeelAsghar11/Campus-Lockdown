@@ -13,7 +13,7 @@
 
 ## Git
 - Commit messages: `feat(core):` or `feat(world):`, likewise `fix`, `chore`, `docs`, `test`, `release`.
-- Follow the Git protocol and file ownership in `AGENTS.md`.
+- Commit with `Tools/agent.ps1 commit`; follow the file ownership in `AGENTS.md`.
 - No AI authorship or co-author trailers. No force-push.
 
 ## Milestone done means

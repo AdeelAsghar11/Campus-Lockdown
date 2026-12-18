@@ -1,8 +1,8 @@
 # Testing
 
 ## How to run
-Window > General > Test Runner: run EditMode and PlayMode. Command-line options are in `AGENTS.md`.
-Core tests sit in `Tests/{EditMode,PlayMode}`, World tests in their `World/` subfolders. Run all of them.
+`pwsh Tools/agent.ps1 test` compiles and runs every EditMode and PlayMode test in the open editor.
+Core tests sit in `Tests/{EditMode,PlayMode}`, World tests in their `World/` subfolders.
 
 ## Coverage plan
 
@@ -13,11 +13,12 @@ Core tests sit in `Tests/{EditMode,PlayMode}`, World tests in their `World/` sub
 | Movement, collision, interaction | PlayMode | Core |
 | Environment markers and colliders, audio clips | EditMode | World |
 | Guard detection and hiding | PlayMode | World |
-| Scene wiring, full playthrough | EditMode, PlayMode | Core (J1) |
-| Built game: playthrough and persistence across launches | `-autotest` run of the exe | Core (J3) |
+| Scene wiring, full playthrough | EditMode, PlayMode | Core (C4) |
+| Built game: playthrough and persistence across launches | `-autotest` run of the exe | Core (C5) |
 | Feel: keyboard/mouse, camera, difficulty, audio | Manual | Owner |
 
-## Core lane results
+## Results
+Newer results are in `lanes/` until C6 merges them here.
 
 | Date | Milestone | EditMode | PlayMode | Notes |
 |---|---|---|---|---|
@@ -30,8 +31,3 @@ Not yet verified: mouse look and feel with a real mouse (needs a manual play ses
 
 Known defects:
 - Minor clipping where the waistcoat meets the sleeves at the shoulders.
-
-## World lane results
-
-| Date | Milestone | EditMode | PlayMode | Notes |
-|---|---|---|---|---|

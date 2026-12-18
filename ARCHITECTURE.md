@@ -60,3 +60,63 @@ PlayerPrefs: `appearance` (JSON), `volume`, `sensitivity`, `invertY`. A run is n
 
 New level: add a builder method and append the scene name to `Game.Levels`. New item: add an `ItemDefinition`.
 New cosmetic: an asset. New puzzle: an `Interactable` that sets a flag.
+
+## Contracts between lanes
+
+The only surface the two lanes share. Changing one means editing this section in the same commit and recording it
+under your lane in `PROGRESS.md`. Namespace `CampusLockdown`.
+
+### Core provides (already on `main`)
+- `PlayerController.Hidden`, `ProceduralAnimator.speed`, `ThirdPersonCamera.SolidMask` (line-of-sight mask),
+  `ThirdPersonCamera.CharacterLayer` (layer 2, reserved for characters).
+- `Prefabs/Character.prefab`, `Prefabs/Player.prefab`, `HidingSpot`.
+- Editor helpers, read-only for World: `MeshBuilder`, `AssetStore.Save`, `ProjectBuilder.AddPlayer`.
+  World saves its assets under `Art/World` and must not call `ProjectBuilder.SaveScene` (it edits build settings).
+
+### World provides: environment prefabs
+`Prefabs/Environments/{Classroom,Corridor,Lab,Ground}.prefab`, origin at the floor centre.
+- Contain geometry, colliders (default layer), lights, post-processing volume and an atmosphere component that
+  applies fog and ambient light when enabled.
+- Contain no player, camera, UI, guard, interactable or pickup item. Core adds those in J1.
+- Passages at least 1.0 m wide (player: 1.75 m tall, 0.28 m radius, reach 1.6 m).
+- A child named `Markers` holds empty transforms: position = where the thing is, +Z = the way it faces into the room.
+- Parts that open are separate children pivoted at the hinge: `Door`, `LabDoor`, `CabinetDoor`, `ExitDoor`, `Gate`.
+
+| Prefab | Approx. size | Markers |
+|---|---|---|
+| Classroom | 10 x 8 m | `Spawn, Note, Bag_1, Bag_2, Bag_3, Door` |
+| Corridor | 24 x 5 m | `Spawn, NoticeBoard, RoomPlate, Poster, Locker, Keypad, LabDoor, Hide_1, Hide_2, Patrol_1..n` |
+| Lab | 12 x 10 m | `Spawn, Monitor, Usb_Red, Usb_Green, Usb_Blue, Cabinet, ExitDoor, Hide_1, Hide_2, Patrol_1..n` |
+| Ground | 40 x 35 m | `Spawn, GateKey, Gate, Exit, Hamza, Hide_1, Hide_2, Patrol_1..n` |
+
+The props at markers (bags, notice board, keypad body, monitor, cabinet, guard-room window) and the clue text are
+part of the environment; the text values are in `GDD.md`. `Hide_n` is where the crouching player stands, screened
+from the patrol.
+
+### World provides: guard
+`Prefabs/Guard/Guard.prefab`, nesting `Prefabs/Character.prefab` (no overrides inside the nested prefab).
+
+```csharp
+public class GuardAI : MonoBehaviour
+{
+    public Transform[] waypoints;      // patrol loop
+    public float cycleSeconds = 20f;   // one full loop
+    public PlayerController player;
+    public float Alert { get; }        // 0..1: +0.25/s while the player is seen, -0.10/s otherwise
+    public event System.Action Caught; // raised once when Alert reaches 1
+    public void ResetPatrol();         // first waypoint, Alert 0
+}
+```
+
+Core reads `Alert` for the HUD, handles `Caught` and dresses the guard.
+
+### World provides: audio
+
+```csharp
+public static class Sfx
+{
+    public static void Play(string name);    // click pickup unlock beep wrong footstep caught victory gameover
+    public static void Music(string name);   // ambient ending none
+    public static float Tension { set; }     // 0..1: suspense layer and heartbeat
+}
+```

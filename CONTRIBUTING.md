@@ -12,7 +12,8 @@
 - Binary assets are tracked by Git LFS (`.gitattributes`).
 
 ## Git
-- Commit messages: `feat:`, `fix:`, `chore:`, `docs:`, `test:`, `release:`.
+- Commit messages: `feat(core):` or `feat(world):`, likewise `fix`, `chore`, `docs`, `test`, `release`.
+- Follow the Git protocol and file ownership in `AGENTS.md`.
 - No AI authorship or co-author trailers. No force-push.
 
 ## Milestone done means

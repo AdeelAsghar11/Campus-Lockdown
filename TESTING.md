@@ -1,29 +1,37 @@
 # Testing
 
 ## How to run
-Window > General > Test Runner: run EditMode and PlayMode.
+Window > General > Test Runner: run EditMode and PlayMode. Command-line options are in `AGENTS.md`.
+Core tests sit in `Tests/{EditMode,PlayMode}`, World tests in their `World/` subfolders. Run all of them.
 
 ## Coverage plan
 
-| Area | Method |
-|---|---|
-| Rules: timer, chances, hints, penalty, inventory, checkpoint | EditMode |
-| Cosmetic catalog, save/load, humanoid avatar | EditMode |
-| Scene wiring and progression order | EditMode |
-| Movement, collision, interaction, detection, hiding, full playthrough | PlayMode |
-| Built game: playthrough and persistence across launches | `-autotest` run of the exe |
-| Feel: keyboard/mouse, camera, difficulty, audio | Manual |
+| Area | Method | Lane |
+|---|---|---|
+| Humanoid avatar, cosmetic catalog, save/load | EditMode | Core |
+| Rules: timer, chances, hints, penalty, inventory, checkpoint | EditMode | Core |
+| Movement, collision, interaction | PlayMode | Core |
+| Environment markers and colliders, audio clips | EditMode | World |
+| Guard detection and hiding | PlayMode | World |
+| Scene wiring, full playthrough | EditMode, PlayMode | Core (J1) |
+| Built game: playthrough and persistence across launches | `-autotest` run of the exe | Core (J3) |
+| Feel: keyboard/mouse, camera, difficulty, audio | Manual | Owner |
 
-## Results
+## Core lane results
 
 | Date | Milestone | EditMode | PlayMode | Notes |
 |---|---|---|---|---|
 | 2026-12-19 | M1 | 3/3 pass | 5/5 pass | Screenshots of character and in-game camera reviewed |
 
-Covered: valid Humanoid avatar, skinned default outfit, attachment points; walk vs run, walls stop player and
+M1 covered: valid Humanoid avatar, skinned default outfit, attachment points; walk vs run, walls stop player and
 camera, interaction range and prompt, idle arm pose, W key drives movement with swinging legs.
 
 Not yet verified: mouse look and feel with a real mouse (needs a manual play session).
 
-## Known defects
+Known defects:
 - Minor clipping where the waistcoat meets the sleeves at the shoulders.
+
+## World lane results
+
+| Date | Milestone | EditMode | PlayMode | Notes |
+|---|---|---|---|---|

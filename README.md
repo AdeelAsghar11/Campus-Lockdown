@@ -59,6 +59,12 @@ Assets/_Project/
 Packages/  ProjectSettings/
 ```
 
+## Working with two agents
+
+Claude Code (Core lane) and Codex (World lane) work in separate clones and push to `main`. Rules are in
+[AGENTS](AGENTS.md), the split is in [ROADMAP](ROADMAP.md), shared interfaces are in
+[ARCHITECTURE](ARCHITECTURE.md).
+
 ## Documentation
 
 [AGENTS](AGENTS.md) · [PLAN](PLAN.md) · [ROADMAP](ROADMAP.md) · [GDD](GDD.md) · [ARCHITECTURE](ARCHITECTURE.md) ·

@@ -12,3 +12,8 @@ No third-party art, audio or fonts are included.
 | Unity packages | Unity Registry | Unity licences | |
 
 Add a row (source URL, creator, licence, purpose, changes) before committing any external asset.
+
+## World lane additions
+
+| Asset | Source | Licence | Notes |
+|---|---|---|---|

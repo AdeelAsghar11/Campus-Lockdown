@@ -17,16 +17,16 @@ Each milestone ends with compile, tests, documentation update, commit and verifi
 ## M1 — Character and player controller
 - **Objective:** a humanoid Majid walks around with a third-person camera and can interact.
 - **Tasks:**
-  - [ ] Generated skinned humanoid with Humanoid avatar
-  - [ ] WASD movement, run, camera-relative rotation, collision
-  - [ ] Orbit camera with collision
-  - [ ] Idle, walk, run, interact, crouch animation
-  - [ ] Interaction targeting and prompt
+  - [x] Generated skinned humanoid with Humanoid avatar
+  - [x] WASD movement, run, camera-relative rotation, collision
+  - [x] Orbit camera with collision
+  - [x] Idle, walk, run, interact, crouch animation
+  - [x] Interaction targeting and prompt
 - **Dependencies:** M0.
 - **Deliverables:** character prefab, player prefab, controller scripts.
 - **Acceptance:** avatar is a valid humanoid; player moves, stops at walls, camera stays inside rooms.
-- **Testing:** EditMode avatar test; PlayMode movement test.
-- **Status:** In progress
+- **Testing:** 3 EditMode and 5 PlayMode tests, screenshot review.
+- **Status:** Done (likeness still generic until reference photos arrive)
 
 ## M2 — Character customization
 - **Objective:** data-driven cosmetics, menu screen, persistence.

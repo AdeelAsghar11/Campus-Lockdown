@@ -1,0 +1,6 @@
+{
+    "name": "CampusLockdown",
+    "rootNamespace": "CampusLockdown",
+    "references": ["Unity.InputSystem", "UnityEngine.UI"],
+    "autoReferenced": true
+}

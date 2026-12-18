@@ -117,6 +117,3 @@ InitTestScene*.unity*
 *.pdf
 /ReferencePhotos/
 /[Aa]ssets/**/ReferencePhotos*
-# One-shot script written by Unity Hub; deletes itself
-/Assets/Editor/HubForceResolve.cs*
-/Assets/Editor.meta

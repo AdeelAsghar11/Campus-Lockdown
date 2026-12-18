@@ -6,6 +6,9 @@
 Victory and game over are overlays. A level scene holds geometry, lights, a player, a `LevelInfo` and its
 interactables; no managers need wiring.
 
+`Sandbox` is a test room for movement, camera and interaction; it is not part of the story. The scenes above
+are built in milestones M2 and M4.
+
 ## State
 
 - `RunState` — plain C#: time, chances, hints, inventory, flags, checkpoint snapshot. No Unity dependency, so it

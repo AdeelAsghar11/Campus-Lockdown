@@ -57,7 +57,9 @@ namespace CampusLockdown.EditorTools
 
         public static Material Material(string name, Color color, float smoothness = 0.1f, Color? emission = null)
         {
-            var material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            // Edited in place: a fresh material would drop what Unity adds on import and churn the file.
+            var existing = AssetDatabase.LoadAssetAtPath<Material>($"{Root}/Art/Materials/{name}.mat");
+            var material = existing != null ? existing : new Material(Shader.Find("Universal Render Pipeline/Lit"));
             material.SetColor("_BaseColor", color);
             material.SetFloat("_Smoothness", smoothness);
             if (emission.HasValue)
@@ -65,7 +67,9 @@ namespace CampusLockdown.EditorTools
                 material.EnableKeyword("_EMISSION");
                 material.SetColor("_EmissionColor", emission.Value);
             }
-            return Save(material, "Art/Materials", name + ".mat");
+            if (existing == null) return Save(material, "Art/Materials", name + ".mat");
+            EditorUtility.SetDirty(existing);
+            return existing;
         }
 
         public static Color Hex(string hex)

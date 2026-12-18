@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80520cd96999c5d4a89c8d142b5fe00c, type: 3}
+  m_Name: Waistcoat_V-neck
+  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.CosmeticDefinition
+  category: 2
+  title: V-neck
+  order: 0
+  parts:
+  - slot: Waistcoat
+    mesh: {fileID: 4300000, guid: 6c37aa1e425fa0440bc62581e7274fe5, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b5d3bd98a5de5c0408f95ace802a9222, type: 2}
+    - {fileID: 2100000, guid: 781237efe441dd548b6e322ae37bd0ed, type: 2}
+  attachPoint: 
+  accessory: {fileID: 0}
+  tinted: {fileID: 0}
+  colour: {r: 0, g: 0, b: 0, a: 0}

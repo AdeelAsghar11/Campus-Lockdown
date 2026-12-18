@@ -2,6 +2,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace CampusLockdown.EditorTools
 {
@@ -13,8 +14,10 @@ namespace CampusLockdown.EditorTools
         {
             var character = CharacterFactory.BuildPrefab();
             var player = BuildPlayer(character);
+            MenuScene.Build(character);   // saved first, so it is the scene the build starts in
             SandboxScene.Build(player);
             AssetDatabase.SaveAssets();
+            EditorSceneManager.OpenScene($"{AssetStore.Root}/Scenes/MainMenu.unity");
         }
 
         static GameObject BuildPlayer(GameObject character)
@@ -38,6 +41,7 @@ namespace CampusLockdown.EditorTools
 
             var camera = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
             camera.GetComponent<Camera>().nearClipPlane = 0.08f;
+            camera.GetComponent<Camera>().GetUniversalAdditionalCameraData().renderPostProcessing = true;
             var view = camera.AddComponent<ThirdPersonCamera>();
             view.target = player.transform;
             view.yaw = yaw;

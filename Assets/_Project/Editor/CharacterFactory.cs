@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -54,7 +53,6 @@ namespace CampusLockdown.EditorTools
             animator.avatar = AssetStore.Save(BuildAvatar(root), "Art/Meshes", "HumanoidAvatar.asset");
             animator.applyRootMotion = false;
 
-            var look = DefaultLook();
             var rig = root.AddComponent<CharacterRig>();
             rig.slots = SlotNames.Select(name =>
             {
@@ -64,11 +62,6 @@ namespace CampusLockdown.EditorTools
                 renderer.bones = bones;
                 renderer.rootBone = bones[(int)B.Hips];
                 renderer.localBounds = new Bounds(Vector3.zero, new Vector3(2f, 2.4f, 1.6f));
-                if (look.TryGetValue(name, out var part))
-                {
-                    renderer.sharedMesh = part.mesh;
-                    renderer.sharedMaterials = part.materials;
-                }
                 return renderer;
             }).ToArray();
 
@@ -86,34 +79,19 @@ namespace CampusLockdown.EditorTools
                 Point("Wrist", B.LeftLowerArm, new Vector3(-0.675f, 1.42f, 0f)),
             };
             root.AddComponent<ProceduralAnimator>();
-            return AssetStore.SavePrefab(root, "Prefabs", "Character");
-        }
 
-        // The temporary Majid look: off-white shalwar kameez, black waistcoat, short beard.
-        static Dictionary<string, (Mesh mesh, Material[] materials)> DefaultLook()
-        {
-            Material M(string name, string hex, float smoothness = 0.1f) =>
-                AssetStore.Material(name, AssetStore.Hex(hex), smoothness);
-            var skin = M("Skin", "B98563", 0.25f);
-            var hair = M("Hair", "15100D", 0.3f);
-            var cloth = M("Cloth", "E4E0D4");
-            var trim = M("Trim", "B9B3A2");
-            var coat = M("Coat", "1B1B1F", 0.2f);
-            var button = M("Button", "8C7A55", 0.6f);
-            var leather = M("Leather", "3A2418", 0.4f);
-
-            Mesh Keep(Mesh mesh, string name) => AssetStore.Save(mesh, "Art/Meshes", name + ".asset");
-            return new()
+            // Skin and face are the person; everything else is the default choice of each category.
+            void Body(string slot, Mesh mesh, params Material[] materials)
             {
-                ["Skin"] = (Keep(Skin(), "Skin"), new[] { skin }),
-                ["Face"] = (Keep(Face(), "Face"), new[] { M("EyeWhite", "E9E6E0", 0.5f), hair, M("Lips", "8E5149", 0.3f) }),
-                ["Hair"] = (Keep(HairSidePart(), "HairSidePart"), new[] { hair }),
-                ["Beard"] = (Keep(BeardShort(), "BeardShort"), new[] { hair }),
-                ["Top"] = (Keep(Kameez(), "Kameez"), new[] { cloth, trim }),
-                ["Bottom"] = (Keep(Shalwar(), "Shalwar"), new[] { cloth }),
-                ["Waistcoat"] = (Keep(WaistcoatClassic(), "WaistcoatClassic"), new[] { coat, button }),
-                ["Shoes"] = (Keep(Chappals(), "Chappals"), new[] { leather }),
-            };
+                rig.Slot(slot).sharedMesh = AssetStore.Save(mesh, "Art/Meshes", slot + ".asset");
+                rig.Slot(slot).sharedMaterials = materials;
+            }
+            Body("Skin", Skin(), M("Skin", "B98563", 0.25f));
+            Body("Face", Face(), M("EyeWhite", "E9E6E0", 0.5f), M("Iris", "1A120C", 0.4f), M("Lips", "8E5149", 0.3f),
+                M("Hair", "15100D", 0.3f));
+            BuildCosmetics();
+            CharacterCustomizationManager.Apply(rig, CharacterCustomizationManager.Defaults());
+            return AssetStore.SavePrefab(root, "Prefabs", "Character");
         }
 
         static Avatar BuildAvatar(GameObject root)

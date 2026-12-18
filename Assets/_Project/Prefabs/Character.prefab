@@ -221,8 +221,9 @@ SkinnedMeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: ee03f07550ce2c44a8ac3a5e16a5883b, type: 2}
-  - {fileID: 2100000, guid: 9ed7b42462faafc46b8e480d33ddc271, type: 2}
+  - {fileID: 2100000, guid: 3c2950fcbc7e6514ea4623cd5bdb3312, type: 2}
   - {fileID: 2100000, guid: d0fac3ad903b80b40958c39da38a2e8f, type: 2}
+  - {fileID: 2100000, guid: 9ed7b42462faafc46b8e480d33ddc271, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1757,8 +1758,7 @@ SkinnedMeshRenderer:
   m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 0}
+  m_Materials: []
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

@@ -66,7 +66,7 @@ namespace CampusLockdown.EditorTools
             return Finish(m);
         }
 
-        /// <summary>Submeshes: eye white, dark (iris and brows), lips.</summary>
+        /// <summary>Submeshes: eye white, iris, lips, brows.</summary>
         public static Mesh Face()
         {
             var m = new MeshBuilder().Bone((int)B.Head);
@@ -74,7 +74,7 @@ namespace CampusLockdown.EditorTools
             {
                 m.Sub(0).Ellipsoid(new Vector3(s * 0.033f, 1.66f, 0.0955f), new Vector3(0.017f, 0.01f, 0.009f), 14, 8);
                 m.Sub(1).Ellipsoid(new Vector3(s * 0.033f, 1.66f, 0.1035f), new Vector3(0.0075f, 0.0075f, 0.003f), 12, 8);
-                m.Box(new Vector3(s * 0.036f, 1.684f, 0.099f), new Vector3(0.038f, 0.008f, 0.012f), Quaternion.Euler(0, s * 14f, -s * 4f));
+                m.Sub(3).Box(new Vector3(s * 0.036f, 1.684f, 0.099f), new Vector3(0.038f, 0.008f, 0.012f), Quaternion.Euler(0, s * 14f, -s * 4f));
             }
             m.Sub(2).Ellipsoid(new Vector3(0, 1.592f, 0.096f), new Vector3(0.026f, 0.0075f, 0.01f), 16, 8);
             return Finish(m);
@@ -101,13 +101,18 @@ namespace CampusLockdown.EditorTools
             var m = new MeshBuilder().Bone((int)B.Head);
             m.Ellipsoid(HeadCentre, HeadRadii * 1.03f, 40, 10, -95f, 95f,
                 latTo: lon => Mathf.Lerp(-36f, -2f, Mathf.SmoothStep(0, 1, (Mathf.Abs(lon) - 35f) / 55f)));
-            m.Loft(new[]   // moustache
-            {
-                new Ring(-0.033f, 1.596f, 0.098f, 0.002f, 0.002f), new Ring(-0.017f, 1.604f, 0.106f, 0.0055f, 0.0055f),
-                new Ring(0f, 1.606f, 0.108f, 0.0045f, 0.0045f), new Ring(0.017f, 1.604f, 0.106f, 0.0055f, 0.0055f),
-                new Ring(0.033f, 1.596f, 0.098f, 0.002f, 0.002f),
-            }, 10);
+            Moustache(m);
             return Finish(m);
+        }
+
+        static void Moustache(MeshBuilder m, float thickness = 1f)
+        {
+            Ring At(float x, float y, float z, float radius) => new(x, y, z, radius * thickness, radius * thickness);
+            m.Loft(new[]
+            {
+                At(-0.033f, 1.596f, 0.099f, 0.002f), At(-0.017f, 1.604f, 0.107f, 0.0055f), At(0f, 1.606f, 0.109f, 0.0045f),
+                At(0.017f, 1.604f, 0.107f, 0.0055f), At(0.033f, 1.596f, 0.099f, 0.002f),
+            }, 10);
         }
 
         static void Sleeves(MeshBuilder m)
@@ -123,17 +128,22 @@ namespace CampusLockdown.EditorTools
         }
 
         /// <summary>Knee-length shirt with a band collar. Submesh 1 is the placket and buttons.</summary>
-        public static Mesh Kameez()
+        public static Mesh Kameez() => Tunic(
+            new Ring(0, 0.55f, 0, 0.21f, 0.145f), new Ring(0, 0.66f, 0, 0.2f, 0.14f), new Ring(0, 0.76f, 0, 0.19f, 0.135f),
+            new Ring(0, 0.86f, 0, 0.175f, 0.125f));
+
+        // 'skirt' is the rings below the waist; everything above is common to all tops.
+        static Mesh Tunic(params Ring[] skirt)
         {
             var m = new MeshBuilder();
             m.Skin = Torso;
-            m.Loft(new[]
+            var rings = new List<Ring>(skirt)
             {
-                new Ring(0, 0.55f, 0, 0.21f, 0.145f), new Ring(0, 0.66f, 0, 0.2f, 0.14f), new Ring(0, 0.76f, 0, 0.19f, 0.135f),
-                new Ring(0, 0.86f, 0, 0.175f, 0.125f), new Ring(0, 0.96f, 0, 0.163f, 0.115f), new Ring(0, 1.08f, 0, 0.148f, 0.102f),
-                new Ring(0, 1.22f, 0, 0.165f, 0.112f), new Ring(0, 1.34f, 0, 0.182f, 0.115f), new Ring(0, 1.43f, 0, 0.17f, 0.098f),
-                new Ring(0, 1.47f, 0, 0.1f, 0.078f), new Ring(0, 1.49f, 0, 0.062f, 0.06f),
-            }, 32, false, true);
+                new(0, 0.96f, 0, 0.163f, 0.115f), new(0, 1.08f, 0, 0.148f, 0.102f), new(0, 1.22f, 0, 0.165f, 0.112f),
+                new(0, 1.34f, 0, 0.182f, 0.115f), new(0, 1.43f, 0, 0.17f, 0.098f), new(0, 1.47f, 0, 0.1f, 0.078f),
+                new(0, 1.49f, 0, 0.062f, 0.06f),
+            };
+            m.Loft(rings.ToArray(), 32, false, true);
             m.Loft(new[] { new Ring(0, 1.48f, 0, 0.062f, 0.06f), new Ring(0, 1.515f, 0, 0.055f, 0.054f) }, 24, false, false);
             Sleeves(m);
             m.Sub(1).Skin = Torso;
@@ -160,7 +170,14 @@ namespace CampusLockdown.EditorTools
         }
 
         /// <summary>Sleeveless V-neck coat over the shirt. Submesh 1 is the buttons.</summary>
-        public static Mesh WaistcoatClassic()
+        public static Mesh WaistcoatClassic() =>
+            Coat(y => Mathf.Lerp(0.002f, 0.072f, Mathf.InverseLerp(1.14f, 1.47f, y)), false);
+
+        /// <summary>Buttoned up to a stand collar.</summary>
+        public static Mesh WaistcoatHighCollar() =>
+            Coat(y => Mathf.Lerp(0.002f, 0.016f, Mathf.InverseLerp(1.42f, 1.5f, y)), true);
+
+        static Mesh Coat(System.Func<float, float> opening, bool collar)
         {
             const float hem = 0.94f;
             var rings = new List<Ring>();
@@ -178,10 +195,12 @@ namespace CampusLockdown.EditorTools
 
             var m = new MeshBuilder();
             m.Skin = Torso;
-            m.Loft(rings.ToArray(), 64, false, false,
-                y => Mathf.Lerp(0.002f, 0.072f, Mathf.InverseLerp(1.14f, 1.47f, y)));
+            m.Loft(rings.ToArray(), 64, false, false, opening);
+            if (collar)
+                m.Loft(new[] { new Ring(0, 1.465f, 0, 0.09f, 0.08f), new Ring(0, 1.485f, 0, 0.068f, 0.067f),
+                    new Ring(0, 1.512f, 0, 0.061f, 0.061f) }, 32, false, false, opening);
             m.Sub(1);
-            for (float y = hem + 0.07f; y <= 1.13f; y += 0.06f)
+            for (float y = hem + 0.07f; y <= (collar ? 1.41f : 1.13f); y += 0.06f)
                 m.Ellipsoid(new Vector3(0, y, 0.123f), Vector3.one * 0.0085f, 8, 6);
             return Finish(m);
         }

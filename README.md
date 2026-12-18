@@ -16,12 +16,13 @@ Majid wakes up in a dark classroom, his laptop is gone, and the gate is locked.
 
 1. Install Git and [Git LFS](https://git-lfs.com), then `git clone` this repository.
 2. Add the folder in Unity Hub and open it with Unity 6000.7.1f1.
-3. Open `Assets/_Project/Scenes/Sandbox.unity` and press Play (the test room; the menu and levels arrive in later
-   milestones, see [ROADMAP](ROADMAP.md)). Click the game view to capture the mouse; Esc releases it.
+3. Open `Assets/_Project/Scenes/MainMenu.unity` and press Play. Until the levels are built (see
+   [ROADMAP](ROADMAP.md)), **Play Game** opens a test room: click to capture the mouse, Esc releases it.
 
 ## Controls
 
-Movement, look, run and interact work today. The rest are planned.
+Movement, look, run and interact work today. The rest are planned. On the customization screen, drag the
+character to turn it.
 
 | Input | Action |
 |---|---|
@@ -37,7 +38,7 @@ Movement, look, run and interact work today. The rest are planned.
 
 ## Build
 
-Planned for milestone M9: **Campus Lockdown > Build Windows**, writing `Builds/Windows/CampusLockdown.exe`
+Planned for milestone C5: **Campus Lockdown > Build Windows**, writing `Builds/Windows/CampusLockdown.exe`
 (not committed).
 
 ## Regenerating content
@@ -53,7 +54,7 @@ Assets/_Project/
   Scripts/    runtime code (Core, Player, Character, Gameplay, Guard, UI, Audio)
   Editor/     content builders and the build command
   Tests/      EditMode and PlayMode tests
-  Scenes/     test room; menu and levels later    (generated)
+  Scenes/     menu and test room; levels later     (generated)
   Art/        materials, meshes, textures          (generated)
   Resources/  settings, items and cosmetics data   (generated)
 Packages/  ProjectSettings/

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80520cd96999c5d4a89c8d142b5fe00c, type: 3}
+  m_Name: Outfit_Kurtaandjeans
+  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.CosmeticDefinition
+  category: 0
+  title: Kurta and jeans
+  order: 1
+  parts:
+  - slot: Top
+    mesh: {fileID: 4300000, guid: 7bfe210716603d64ea6ebc9c25998c70, type: 2}
+    materials:
+    - {fileID: 2100000, guid: e85eaeeef475d614da6c6d5229186eba, type: 2}
+    - {fileID: 2100000, guid: e301fed0bbf4cb042a0391e5fb81a0f2, type: 2}
+  - slot: Bottom
+    mesh: {fileID: 0}
+    materials: []
+  - slot: Jeans
+    mesh: {fileID: 4300000, guid: dee04bd8f2a9cf543997865753883fcf, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 85b0389dd81794e4394d7c1211a3381c, type: 2}
+  - slot: Shoes
+    mesh: {fileID: 4300000, guid: ff578cbf91a63294184c346b0f01a6c1, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 475b06bb25e44f049ab5b2408259f3c6, type: 2}
+  attachPoint: 
+  accessory: {fileID: 0}
+  tinted: {fileID: 0}
+  colour: {r: 0, g: 0, b: 0, a: 0}

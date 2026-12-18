@@ -25,6 +25,12 @@ namespace CampusLockdown
 
         void Awake() => body = GetComponent<CharacterController>();
 
+        void Start()
+        {
+            var rig = GetComponentInChildren<CharacterRig>();
+            if (rig != null) CharacterCustomizationManager.Apply(rig, CharacterCustomizationManager.Load());
+        }
+
         void Update()
         {
             var keys = Keyboard.current;

@@ -5,6 +5,9 @@ namespace CampusLockdown
     /// <summary>Player settings kept in PlayerPrefs.</summary>
     public static class Preferences
     {
+        [RuntimeInitializeOnLoadMethod]
+        static void ApplyVolume() => AudioListener.volume = Volume;
+
         public static float Volume
         {
             get => PlayerPrefs.GetFloat("volume", 0.8f);

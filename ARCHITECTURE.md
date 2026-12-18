@@ -7,7 +7,7 @@ Victory and game over are overlays. A level scene holds geometry, lights, a play
 interactables; no managers need wiring.
 
 `Sandbox` is a test room for movement, camera and interaction; it is not part of the story. The scenes above
-are built in milestones M2 and M4.
+are built in milestones C1 (menu, done) and C4 (levels).
 
 ## State
 
@@ -33,14 +33,15 @@ menus. `Sfx` synthesizes all sounds at runtime.
 
 - One skeleton. Skinned renderers per slot: `Skin, Face, Hair, Beard, Top, Bottom, Jeans, Waistcoat, Shoes`.
 - Attachment points: `Attach_Head`, `Attach_Face`, `Attach_Wrist`.
-- `CosmeticDefinition` (ScriptableObject in `Resources/Cosmetics`): category, order, default flag, slot meshes,
-  accessory prefab and attach point, tint colour and tinted slots.
-- `CharacterCustomizationManager` loads the catalog, saves the choice as JSON in PlayerPrefs, applies it to any
-  `CharacterRig`.
+- `CosmeticDefinition` (ScriptableObject in `Resources/Cosmetics`): category, title, order (lowest is the
+  default), slot meshes, or an accessory prefab and attach point, or a material and the colour to give it.
+- `CharacterCustomizationManager` loads the catalog, saves the chosen asset names as JSON in PlayerPrefs, and
+  applies a look to any `CharacterRig`. `PlayerController` applies the saved one; other characters stay default.
 - Guard and Hamza are the same rig with different cosmetics.
 
-**Add a cosmetic:** create a `CosmeticDefinition` asset in `Resources/Cosmetics` (Create > Campus Lockdown >
-Cosmetic). A new category name adds a new row to the menu. No code changes.
+**Add a cosmetic:** create an asset in `Resources/Cosmetics` (Create > Campus Lockdown > Cosmetic). No code
+changes, and Rebuild All leaves it alone. A new *category* needs an enum entry and a row title in
+`CustomizationScreen`.
 
 **Replace the character model:** import a humanoid model, add `CharacterRig`, give it renderers named after the
 slots and the three attachment points, and point the player prefab at it. Animation is procedural

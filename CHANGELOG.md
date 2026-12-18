@@ -3,6 +3,8 @@
 Changes of milestones in progress are listed in `lanes/`; Core merges them here.
 
 ## 2026-12-19
+- Added: main menu, How to Play, Settings and character customization with saved appearance.
+- Added: classroom and corridor environments (World lane).
 - Added: Unity URP project, documentation set, Git ignore and LFS rules.
 - Added: rigged humanoid protagonist built by `CharacterFactory`, with shalwar kameez, waistcoat and short beard.
 - Added: third-person movement and orbit camera with collision; procedural animation; interaction prompt.

@@ -1,6 +1,6 @@
 {
     "name": "CampusLockdown.Tests.PlayMode",
-    "references": ["CampusLockdown", "Unity.InputSystem", "UnityEngine.TestRunner"],
+    "references": ["CampusLockdown", "Unity.InputSystem", "UnityEngine.UI", "UnityEngine.TestRunner"],
     "overrideReferences": true,
     "precompiledReferences": ["nunit.framework.dll"],
     "defineConstraints": ["UNITY_INCLUDE_TESTS"],

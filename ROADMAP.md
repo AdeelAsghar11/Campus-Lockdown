@@ -37,14 +37,14 @@ Generated Humanoid Majid, third-person controller and camera, procedural animati
 
 ## C1 — Character customization and main menu
 - **Tasks:**
-  - [ ] Cosmetic definitions (hair, hair colour, beard, eyewear, outfit, colours, waistcoat, headwear, watch)
-  - [ ] Main menu (Play, Customize, How to Play, Settings, Quit)
-  - [ ] Customization screen: preview, rotate, previous/next, apply and save, reset, back
-  - [ ] Saved appearance applied wherever the player appears
+  - [x] Cosmetic definitions (hair, hair colour, beard, eyewear, outfit, colours, waistcoat, headwear, watch)
+  - [x] Main menu (Play, Customize, How to Play, Settings, Quit)
+  - [x] Customization screen: preview, rotate, previous/next, apply and save, reset, back
+  - [x] Saved appearance applied wherever the player appears
 - **Deliverables:** `MainMenu` scene, `Resources/Cosmetics`, `CharacterCustomizationManager`.
 - **Acceptance:** at least two working options per category; choice survives a restart; no dead buttons.
 - **Testing:** EditMode catalog and save/load tests; PlayMode preview test.
-- **Status:** Not started
+- **Status:** Done. Play opens the test room until C4.
 
 ## C2 — Core gameplay systems
 - **Tasks:**
@@ -100,14 +100,14 @@ Contracts (prefab names, markers, class signatures) are in `ARCHITECTURE.md` > "
 
 ## W1 — Classroom and corridor
 - **Tasks:**
-  - [ ] `Campus Lockdown > Build World` menu with modular props and materials
-  - [ ] `Classroom` and `Corridor` environment prefabs with all their markers
-  - [ ] Clue text on whiteboard, room plate, poster, locker and keypad label
-  - [ ] Atmosphere component (fog, ambient), lights and post-processing volume
+  - [x] `Campus Lockdown > Build World` menu with modular props and materials
+  - [x] `Classroom` and `Corridor` environment prefabs with all their markers
+  - [x] Clue text on whiteboard, room plate, poster, locker and keypad label
+  - [x] Atmosphere component (fog, ambient), lights and post-processing volume
 - **Deliverables:** `Editor/World`, `Art/World`, `Prefabs/Environments/{Classroom,Corridor}.prefab`.
 - **Acceptance:** the player prefab can walk to every marker; walls block player and camera; rooms are readable.
 - **Testing:** EditMode marker and collider tests; screenshot review.
-- **Status:** Not started
+- **Status:** Done (see `lanes/world.md`)
 
 ## W2 — Computer lab, ground and gate
 - **Tasks:**

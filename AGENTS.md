@@ -4,8 +4,8 @@ Two agents build this game **at the same time, in the same folder**, on the same
 
 | You are | Lane | Milestones | Your notes |
 |---|---|---|---|
-| Claude Code (you read `CLAUDE.md`) | **Core** | C1–C6 | `lanes/core.md` |
-| Codex, or any other agent | **World** | W1–W6 | `lanes/world.md` |
+| Claude Code (you read `CLAUDE.md`) | **Core** | C1–C9 | `lanes/core.md` |
+| Codex, or any other agent | **World** | W1–W9 | `lanes/world.md` |
 
 Uncommitted changes that you did not make are **the other agent working right now**. Leave them alone.
 

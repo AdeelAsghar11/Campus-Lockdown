@@ -78,6 +78,12 @@ Two agents work in parallel, in six phases (`ROADMAP.md`).
 | Day 1 | C1 customization, C2 core systems, C3 game state | W1 and W2 environments, W3 guard |
 | Day 2 | C4 assembly, C5 build, C6 final | W4 audio, W5 polish, W6 QA |
 
+## Second round (phases 7 to 9)
+
+The first build walks through in about a minute and is easy to beat. Added on the owner's request: faculty
+offices, a library memory, codes that change every run, a notebook, optional photographs, and a guard that
+hears, chases and is helped by a camera. Same two lanes; contracts first, so neither waits inside a phase.
+
 ## MVP scope
 
 In: everything in the brief's section 9. Out: see `BACKLOG.md`.

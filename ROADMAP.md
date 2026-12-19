@@ -8,7 +8,7 @@ Two agents work at the same time in the same folder, each only on its own files 
 ## Phases
 
 The two milestones of a phase run in parallel. A milestone needs only work from **earlier** phases, so neither
-agent waits for the other inside a phase. The one exception is phase 6, where C6 follows W6.
+agent waits for the other inside a phase. The exceptions are phases 6 and 9, where Core follows World's QA.
 
 | Phase | Claude Code | Needs | Codex | Needs |
 |---|---|---|---|---|
@@ -18,6 +18,12 @@ agent waits for the other inside a phase. The one exception is phase 6, where C6
 | 4 | C4 Level assembly and puzzles | C3, W1–W3 | W4 Audio | M1 |
 | 5 | C5 Sound wiring and Windows build | C4, W4 | W5 Atmosphere and polish | W1–W4 |
 | 6 | C6 Fixes, final build and documents | W6 | W6 Independent QA | C5 |
+| 7 | C7 Changing codes, notebook, photos, memory | C6 | W7 New places and a smarter guard | W6 |
+| 8 | C8 Six-level story | C7, W7 | W8 Campus look | W6 |
+| 9 | C9 Fixes, final build and documents | W9 | W9 QA of the six levels | C8 |
+
+Phases 7 to 9 are the second round, asked for by the owner: the game was too short and too easy.
+Their contracts are in `ARCHITECTURE.md` > "Contracts for phases 7 and 8".
 
 Every milestone starts with **Reconcile** (read both lane files, run all tests, fix your side) and ends with
 tests, commit, push, stop. Live status is in `lanes/`; Core ticks this file from those notes.
@@ -94,6 +100,38 @@ Generated Humanoid Majid, third-person controller and camera, procedural animati
 
 ---
 
+## C7 — Changing codes, notebook, memory photos, memory scene
+- **Needs:** C6.
+- **Tasks:**
+  - [ ] Codes and the USB order chosen per run and written onto the World signs
+  - [ ] Notebook (J) that keeps every clue read
+  - [ ] Memory photos in the existing levels, counted at the ending
+  - [ ] Memory scene and her character, tried in the sandbox
+- **Acceptance:** two runs can have different codes; a run keeps its codes after being caught; the playthrough passes.
+- **Testing:** EditMode code and notebook tests; PlayMode puzzle, notebook and memory tests.
+- **Status:** Not started
+
+## C8 — Six-level story
+- **Needs:** C7, W7.
+- **Tasks:**
+  - [ ] `Level_Offices` and `Level_Library` with their puzzles, photos, guard and camera
+  - [ ] Story, objectives and hints for six levels; the playthrough walks all of them
+  - [ ] Windows build and self-test
+- **Acceptance:** built game completes the six-level playthrough without errors.
+- **Testing:** PlayMode end-to-end test; built-game self-test.
+- **Status:** Not started
+
+## C9 — Fixes, final build and documents
+- **Needs:** W9.
+- **Tasks:**
+  - [ ] Fix Core-side defects from W9
+  - [ ] Final build, self-test and documents
+- **Acceptance:** no open defects without a note; documents match the build.
+- **Testing:** full run, plus a manual playthrough by the owner.
+- **Status:** Not started
+
+---
+
 # World lane (Codex)
 
 Contracts (prefab names, markers, class signatures) are in `ARCHITECTURE.md` > "Contracts between lanes".
@@ -147,8 +185,39 @@ Contracts (prefab names, markers, class signatures) are in `ARCHITECTURE.md` > "
 
 ## W6 — Independent QA of the build
 - **Tasks:**
-  - [ ] Play through the phase 5 build and test every win and lose path
-  - [ ] Fix World-side defects; list Core-side defects in `lanes/world.md`
+  - [x] Play through the phase 5 build and test every win and lose path
+  - [x] Fix World-side defects; list Core-side defects in `lanes/world.md`
 - **Acceptance:** every defect is fixed or written down with steps to reproduce.
 - **Testing:** all tests; defect list.
+- **Status:** Done (see `lanes/world.md`)
+
+## W7 — New places and a smarter guard
+- **Needs:** W6 and the phase 7 contracts in `ARCHITECTURE.md`.
+- **Tasks:**
+  - [ ] `Offices` and `Library` environment prefabs with their markers, name plates and moving parts
+  - [ ] Corridor signs point to the faculty block
+  - [ ] Guard hears running, investigates and chases
+  - [ ] `SecurityCamera` script and prefab
+  - [ ] `memory` music and `camera` sound
+- **Acceptance:** every contract name exists; the player capsule reaches every marker; a running player is heard
+  and a walking one is not; a chase can be escaped; the four-level story still passes.
+- **Testing:** EditMode marker and collider tests; PlayMode guard, hearing, chase and camera tests.
 - **Status:** Not started
+
+## W8 — Campus look
+- **Needs:** W6.
+- **Tasks:**
+  - [ ] Buildings resemble the real campus (item C-3 in `lanes/core.md`, pictures in `Reference/campus/`)
+- **Acceptance:** recognisably the same buildings; markers, walking routes and frame rate unchanged.
+- **Testing:** all tests; screenshot review.
+- **Status:** Not started
+
+## W9 — QA of the six levels
+- **Needs:** C8.
+- **Tasks:**
+  - [ ] Play the phase 8 build with the guard active, every win and lose path, and listen to the audio
+  - [ ] Fix World-side defects; list Core-side defects in `lanes/world.md`
+- **Acceptance:** every defect is fixed or written down with steps to reproduce.
+- **Testing:** all tests; defect list; a time for a first playthrough.
+- **Status:** Not started
+

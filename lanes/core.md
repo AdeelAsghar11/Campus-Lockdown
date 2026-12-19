@@ -3,11 +3,12 @@
 Only Claude Code edits this file.
 
 ## Status
-**C5 complete**, plus the owner's likeness and menu backdrop requests. Next: **C6** (W-3, W-4 and W-5 are open).
+**C5 complete**, plus the owner's likeness and menu backdrop requests. The second round is planned
+(`ROADMAP.md` phases 7 to 9). Core is doing **C6** (W-3, W-4, W-5), then **C7**. World can start **W7** now.
 
 ## For the World lane
 Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
-- C-3: the owner wants the buildings in the game to resemble the real campus. Reference photographs are in
+- C-3 (now milestone W8): the owner wants the buildings in the game to resemble the real campus. Reference photographs are in
   `Reference/campus/` (git-ignored: never commit them): a pale stone academic block with a grey entrance portal and
   glass top floor, a long white block with dark window bands, and red brick blocks with cream window frames and a
   "COMSATS Wah Campus" sign. The environments are yours; `Editor/CampusBackdrop.cs` shows the look used behind the

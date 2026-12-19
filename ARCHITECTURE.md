@@ -3,7 +3,8 @@
 ## Scenes
 
 `MainMenu` (menu and customization) → `Level1_Classroom` → `Level2_Corridor` → `Level3_Lab` → `Level4_Gate`.
-Victory and game over are overlays. A level scene holds geometry, lights, a player, a `LevelInfo` and its
+Phase 8 adds `Level_Offices` and `Level_Library` between the corridor and the lab (the older
+scene names stay). Victory and game over are overlays. A level scene holds geometry, lights, a player, a `LevelInfo` and its
 interactables; no managers need wiring.
 
 `Sandbox` is a test room for movement, camera and interaction; it is not part of the story. The scenes above
@@ -136,3 +137,83 @@ public static class Sfx
     public static float Tension { set; }     // 0..1: suspense layer and heartbeat
 }
 ```
+
+## Contracts for phases 7 and 8
+
+Agreed before either side builds. Same rules as above; names are exact.
+
+### Core provides
+- `PlayerController.Running` (on `main`): true while the player actually moves at running speed. For hearing.
+
+### World provides: two environment prefabs
+`Prefabs/Environments/{Offices,Library}.prefab`, built like the other four (origin, colliders, lights, atmosphere,
+`Markers`, no gameplay objects). Marker +Z points towards the side the player approaches from. A doorway marker is
+the centre of the opening at floor level; its moving part has the same name, is a root child pivoted at the hinge
+and opens with +90 degrees local yaw to at least 1.2 m.
+
+**Offices** (about 24 x 9 m): a faculty corridor of office doors with these name plates, spelled exactly: Dr Jamal
+Hussain Shah, Dr Faisal Azam, Dr Saeed Ur Rehman, Ms. Maha Rasheed, Dr Huma Farooq, Mr Ikram Ul Haq, Mr Amjad
+Usman. Only Dr Jamal's office can be entered (about 5 x 4 m, with a desk, a drawer and shelves); no people, photos
+or personal details of any of them.
+
+| Marker | What is there |
+|---|---|
+| `Spawn` | Entrance from the corridor, out of the guard's line |
+| `OfficeKey` | Key board on the corridor wall, well away from Dr Jamal's door, in view of the patrol |
+| `Timetable` | Timetable pinned on the corridor wall, with a `TextMesh` child of the prefab named `Course Code` showing `CSC 000` |
+| `OfficeDoor` | Dr Jamal's doorway. Moving part `OfficeDoor` |
+| `Drawer` | Front of the desk drawer. Moving part `Drawer`; Core slides it 0.35 m along the marker's +Z |
+| `LibraryDoor` | Doorway at the far end. Moving part `LibraryDoor` |
+| `Photo` | A shelf or table at reach height, for a small photograph |
+| `Camera_1` | On a wall 2.4 m up, +Z the middle of what the camera watches: the stretch before Dr Jamal's door |
+| `Hide_1`, `Hide_2`, `Patrol_1..n` | As in the other places; at least four patrol points |
+
+**Library** (about 16 x 12 m): bookshelves, reading tables, a counter, and one table by a window that is clearly
+hers.
+
+| Marker | What is there |
+|---|---|
+| `Spawn` | Entrance from the offices |
+| `Shelf_1` … `Shelf_4` | Front of four different bookshelves, reach height, spread around the room |
+| `MemoryTable` | Top of her table, at the near edge, where a book is put down |
+| `MemoryGirl` | Floor under her chair's seat (seat 0.46 m high), +Z the way she faces, across the table. 0.6 m free around |
+| `LabDoor` | Doorway to the lab. Moving part `LabDoor` |
+| `Photo`, `Hide_1`, `Hide_2`, `Patrol_1..n` | As above |
+
+### World provides: text that Core rewrites
+Codes change every run, so Core rewrites these `TextMesh` objects at runtime. Keep their names and keep one of
+each (three for `Sequence Color`, left to right): Corridor `Room Number` (ends with the room digit), `Poster Date`
+(day, newline, month), `Locker 7` … `Locker 10` each with a child `Number`; Lab `Sequence Color` x3; Offices
+`Course Code`.
+
+The corridor's `LabDoor` now leads to the faculty block: change its signs to say so (`FACULTY  |  ROOM 4`, the
+direction plate, the notice). Marker and part names stay `LabDoor`.
+
+### World provides: a smarter guard and a camera
+
+```csharp
+public class GuardAI : MonoBehaviour   // existing members unchanged, plus:
+{
+    public float chaseSpeed = 3.6f;    // below the player's run speed (4.6)
+    public float hearingRange = 7f;    // hears player.Running within this
+    public bool Chasing { get; }
+    public void Investigate(Vector3 point);   // walk there, look about, rejoin the patrol
+}
+
+public class SecurityCamera : MonoBehaviour
+{
+    public PlayerController player;
+    public GuardAI guard;              // sent to investigate whoever the camera sees
+    public event System.Action Spotted;
+}
+```
+
+Guard: once `Alert` reaches 0.4 he follows the player; after 3 s without sight he investigates the last place and
+resumes. `Caught` is still raised once, when `Alert` reaches 1 or he is within 0.9 m while chasing. He never passes
+through solid colliders. `ResetPatrol` also ends a chase. `Prefabs/Guard/SecurityCamera.prefab` sweeps slowly,
+shows where it is looking, and does nothing while its `guard` is disabled.
+
+### World provides: audio
+
+`Sfx.Music("memory")`: a soft, warm loop. `Sfx.Play("camera")`: the camera noticing someone.
+

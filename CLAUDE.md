@@ -8,7 +8,7 @@ You are the **Core lane**. Codex is the World lane and may be working in this sa
 
 ## Core lane
 
-- Milestones, in order: C1–C6 (`ROADMAP.md`). Notes go in `lanes/core.md`.
+- Milestones, in order: C1–C9 (`ROADMAP.md`). Notes go in `lanes/core.md`.
 - Never edit World-lane files. Use them only through the contracts in `ARCHITECTURE.md`.
 - Keep the Core side of those contracts stable; Codex builds against it.
 - You also keep the shared documents current from both lane files.

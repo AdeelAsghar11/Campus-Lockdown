@@ -18,6 +18,8 @@ namespace CampusLockdown
         public Interactable Target { get; private set; }
         public HidingSpot Hideout { get; private set; }
         public bool Hidden => Hideout != null;
+        /// <summary>True while actually moving at running speed; the guard can hear it.</summary>
+        public bool Running { get; private set; }
 
         CharacterController body;
         float fall, stride;
@@ -57,6 +59,7 @@ namespace CampusLockdown
 
         public void Move(Vector2 input, bool run, float dt)
         {
+            Running = false;
             if (Hidden || !body.enabled || dt <= 0f) { if (animator) animator.speed = 0f; return; }
 
             float yaw = view ? view.yaw : 0f;
@@ -75,6 +78,7 @@ namespace CampusLockdown
             Vector3 moved = transform.position - before;
             moved.y = 0f;
             if (animator) animator.speed = moved.magnitude / dt;
+            Running = moved.magnitude / dt > walkSpeed + 0.2f;
 
             stride += moved.magnitude;
             if (stride < (run ? 1.1f : 0.75f)) return;

@@ -14,7 +14,10 @@ Live status of each lane: [lanes/core.md](lanes/core.md) and [lanes/world.md](la
 - 2026-12-19 · C5, W4, W5: sound, visual polish and the Windows build, which plays itself through without errors.
 - 2026-12-19 · W6 passed. Majid reshaped from reference photographs; campus backdrop added to the main menu.
 
+- 2026-12-19 · Second round planned (phases 7 to 9): two new places, harder stealth and puzzles.
+
 ## Decisions
+- The owner asked for real faculty names on office name plates. Names only: no likeness, words or actions.
 - Generated stylized humanoid and generated geometry/audio: no external assets.
 - Commits use the GitHub noreply address of the owner's account.
 - `com.unity.ai.assistant` updated to 2.23.0-pre.2 because 2.9.0-pre.2 did not compile.

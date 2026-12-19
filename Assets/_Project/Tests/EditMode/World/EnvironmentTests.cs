@@ -14,6 +14,8 @@ namespace CampusLockdown.Tests
 
         [TestCase("Classroom", 10, 8, "Spawn,Note,Bag_1,Bag_2,Bag_3,Door")]
         [TestCase("Corridor", 24, 5, "Spawn,NoticeBoard,RoomPlate,Poster,Locker,Keypad,LabDoor,Hide_1,Hide_2,Patrol_1,Patrol_2,Patrol_3,Patrol_4,Patrol_5")]
+        [TestCase("Lab", 12, 10, "Spawn,Monitor,Usb_Red,Usb_Green,Usb_Blue,Cabinet,ExitDoor,Hide_1,Hide_2,Patrol_1,Patrol_2,Patrol_3,Patrol_4")]
+        [TestCase("Ground", 40, 35, "Spawn,GateKey,Gate,Exit,Hamza,Hide_1,Hide_2,Patrol_1,Patrol_2,Patrol_3,Patrol_4")]
         public void MarkersAreReachableAndTheRoomIsEnclosed(string name, float width, float depth, string expected)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/_Project/Prefabs/Environments/{name}.prefab");
@@ -41,6 +43,15 @@ namespace CampusLockdown.Tests
                     Assert.IsFalse(collider.isTrigger, collider.name);
                 }
 
+                foreach (var label in room.GetComponentsInChildren<TextMesh>())
+                {
+                    var material = label.GetComponent<MeshRenderer>().sharedMaterial;
+                    Assert.AreEqual("Campus Lockdown/World Text", material.shader.name);
+                    Assert.IsTrue(material.shader.isSupported);
+                    Assert.IsFalse(ShaderUtil.ShaderHasError(material.shader));
+                    Assert.IsNotNull(material.mainTexture);
+                }
+
                 var markers = room.transform.Find("Markers");
                 Assert.IsNotNull(markers);
                 foreach (string markerName in expected.Split(','))
@@ -56,13 +67,15 @@ namespace CampusLockdown.Tests
                     var position = marker.localPosition;
                     position.y = 0;
                     bool floorMarker = marker.localPosition.y < 0.1f;
-                    Assert.IsTrue(reached.Exists(p =>
+                    bool accessible = reached.Exists(p =>
                     {
                         Vector3 delta = p - position;
                         if (floorMarker) return delta.magnitude <= Step;
                         return delta.magnitude <= playerPrefab.GetComponent<PlayerController>().reach &&
                             Vector3.Dot(marker.forward, delta) > 0.1f;
-                    }), $"{name}/{marker.name} is inaccessible");
+                    });
+                    bool behindGate = name == "Ground" && (marker.name == "Exit" || marker.name == "Hamza");
+                    Assert.AreEqual(!behindGate, accessible, $"{name}/{marker.name} accessibility");
                 }
 
                 if (name == "Corridor")
@@ -79,6 +92,59 @@ namespace CampusLockdown.Tests
                     Assert.IsTrue(System.Array.Exists(text, t => t.text.Contains("17\nDECEMBER")));
                     Assert.IsTrue(System.Array.Exists(text, t => t.text == "9"));
                     Assert.IsTrue(System.Array.Exists(text, t => t.text == "ROOM • DATE • LOCKER"));
+                }
+
+                if (name == "Lab")
+                {
+                    var sequence = room.transform.Find("Sequence Monitor");
+                    Assert.IsNotNull(sequence);
+                    string[] order = { "BLUE", "RED", "GREEN" };
+                    for (int i = 0; i < order.Length; i++)
+                    {
+                        var text = System.Array.Find(sequence.GetComponentsInChildren<TextMesh>(), t => t.text == order[i]);
+                        Assert.IsNotNull(text, order[i]);
+                        Assert.That(text.transform.localPosition.x, Is.EqualTo((i - 1) * 0.43f).Within(0.01f));
+                    }
+                    var cabinet = room.transform.Find("CabinetDoor");
+                    Assert.IsNotNull(cabinet);
+                    Vector3 front = markers.Find("Cabinet").position;
+                    Vector3 cabinetFacing = markers.Find("Cabinet").forward;
+                    Assert.IsTrue(Physics.Raycast(front + cabinetFacing, -cabinetFacing, out var cabinetHit, 1.1f,
+                        ThirdPersonCamera.SolidMask));
+                    Assert.IsTrue(cabinetHit.transform.IsChildOf(cabinet));
+                    cabinet.Rotate(0, 110, 0);
+                    Physics.SyncTransforms();
+                    Assert.IsFalse(Physics.Raycast(front + cabinetFacing, -cabinetFacing, 1.1f, ThirdPersonCamera.SolidMask),
+                        "Cabinet opening is blocked");
+                }
+
+                if (name == "Lab" || name == "Ground")
+                {
+                    var patrol = new List<Transform>();
+                    foreach (Transform marker in markers)
+                        if (marker.name.StartsWith("Patrol_")) patrol.Add(marker);
+                    for (int i = 0; i < patrol.Count; i++)
+                    {
+                        Vector3 start = patrol[i].position;
+                        Vector3 travel = patrol[(i + 1) % patrol.Count].position - start;
+                        Assert.IsFalse(Physics.CapsuleCast(start + Vector3.up * (radius + 0.03f),
+                            start + Vector3.up * (height - radius), radius, travel.normalized, travel.magnitude,
+                            ThirdPersonCamera.SolidMask, QueryTriggerInteraction.Ignore), patrol[i].name);
+                    }
+                    foreach (string hideName in new[] { "Hide_1", "Hide_2" })
+                    {
+                        var hide = markers.Find(hideName);
+                        Vector3 feet = hide.position;
+                        Assert.IsFalse(Physics.CheckCapsule(feet + Vector3.up * (radius + 0.03f),
+                            feet + Vector3.up * (height - radius), radius, ThirdPersonCamera.SolidMask), hideName);
+                        Transform closest = patrol[0];
+                        foreach (var point in patrol)
+                            if ((point.position - feet).sqrMagnitude < (closest.position - feet).sqrMagnitude)
+                                closest = point;
+                        Vector3 eye = closest.position + Vector3.up * 1.6f;
+                        Assert.IsTrue(Physics.Linecast(eye, feet + Vector3.up * 0.8f,
+                            ThirdPersonCamera.SolidMask, QueryTriggerInteraction.Ignore), hideName);
+                    }
                 }
 
                 // Test the four outer boundaries with the player capsule and the actual orbit camera.
@@ -99,10 +165,17 @@ namespace CampusLockdown.Tests
                         $"{name} camera passed through a wall");
                 }
 
-                string doorName = name == "Classroom" ? "Door" : "LabDoor";
+                string doorName = name switch
+                {
+                    "Classroom" => "Door",
+                    "Corridor" => "LabDoor",
+                    "Lab" => "ExitDoor",
+                    _ => "Gate"
+                };
                 var door = room.transform.Find(doorName);
                 Assert.IsNotNull(door);
-                Assert.That(door.Find("Door Leaf").localPosition.x, Is.EqualTo(0.6f).Within(0.01f));
+                if (name != "Ground")
+                    Assert.That(door.Find("Door Leaf").localPosition.x, Is.EqualTo(0.6f).Within(0.01f));
                 Vector3 approach = markers.Find(doorName).position;
                 Vector3 facing = markers.Find(doorName).forward;
                 approach.y = 0.9f;
@@ -115,6 +188,16 @@ namespace CampusLockdown.Tests
                     approach + facing + Vector3.up * (height - radius - 0.9f), radius,
                     -facing, 1.4f, ThirdPersonCamera.SolidMask, QueryTriggerInteraction.Ignore),
                     "Open door must leave a player-sized passage");
+                if (name == "Ground")
+                {
+                    var afterOpening = Reachable(markers.Find("Spawn").localPosition, width, depth, radius, height);
+                    foreach (string markerName in new[] { "Exit", "Hamza" })
+                    {
+                        Vector3 position = markers.Find(markerName).localPosition;
+                        position.y = 0;
+                        Assert.IsTrue(afterOpening.Exists(p => Vector3.Distance(p, position) <= Step), markerName);
+                    }
+                }
             }
             finally
             {

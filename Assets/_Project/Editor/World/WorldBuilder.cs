@@ -10,6 +10,7 @@ namespace CampusLockdown.EditorTools
         const string Art = "Art/World";
         const string Environments = "Prefabs/Environments";
         static Material wall, dado, ceiling, floor, tileJoint, trim, wood, metal, glass, paper, board, bag, bagAlt, lamp, glow;
+        static Material screen, path, grass, asphalt, brick, foliage, bark, carPaint, signMaterial;
         static VolumeProfile profile;
 
         [MenuItem("Campus Lockdown/Build World")]
@@ -30,10 +31,23 @@ namespace CampusLockdown.EditorTools
             bagAlt = Material("BlueCanvas", "345775");
             lamp = Material("Fluorescent", "F5ECCF", "D8D2BE");
             glow = Material("Indicator", "4AD7BD", "35CBAA");
+            screen = Material("MonitorScreen", "152D49", "244E75");
+            path = Material("Paving", "929187");
+            grass = Material("Grass", "41583D");
+            asphalt = Material("Asphalt", "42464D");
+            brick = Material("Brick", "936B54");
+            foliage = Material("Foliage", "355A45");
+            bark = Material("Bark", "65493C");
+            carPaint = Material("CarPaint", "667F99");
+            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            var sign = new Material(Shader.Find("Campus Lockdown/World Text")) { mainTexture = font.material.mainTexture };
+            signMaterial = AssetStore.Save(sign, Art, "WorldText.mat");
             profile = LightingProfile();
 
             AssetStore.SavePrefab(Classroom(), Environments, "Classroom");
             AssetStore.SavePrefab(Corridor(), Environments, "Corridor");
+            AssetStore.SavePrefab(Lab(), Environments, "Lab");
+            AssetStore.SavePrefab(Ground(), Environments, "Ground");
             AssetDatabase.SaveAssets();
         }
 
@@ -103,7 +117,7 @@ namespace CampusLockdown.EditorTools
         {
             var label = Group(parent, name, position, yaw).gameObject.AddComponent<TextMesh>();
             label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            label.GetComponent<MeshRenderer>().sharedMaterial = label.font.material;
+            label.GetComponent<MeshRenderer>().sharedMaterial = signMaterial;
             label.text = text;
             label.fontSize = 64;
             label.characterSize = size;
@@ -112,20 +126,26 @@ namespace CampusLockdown.EditorTools
             label.color = color;
         }
 
-        static Transform Room(string name, float width, float depth)
+        static Transform Environment(string name)
         {
             var root = new GameObject(name).transform;
             root.gameObject.AddComponent<CampusAtmosphere>();
             var volume = Group(root, "Post Processing", Vector3.zero).gameObject.AddComponent<Volume>();
             volume.isGlobal = true;
             volume.sharedProfile = profile;
+            Group(root, "Markers", Vector3.zero);
+            return root;
+        }
+
+        static Transform Room(string name, float width, float depth)
+        {
+            var root = Environment(name);
             Box(root, "Floor", new Vector3(0, -0.1f, 0), new Vector3(width, 0.2f, depth), floor);
             Box(root, "Ceiling", new Vector3(0, 3.2f, 0), new Vector3(width, 0.2f, depth), ceiling);
             for (float x = -width / 2 + 1; x < width / 2; x++)
                 Box(root, "Floor Seam", new Vector3(x, 0.002f, 0), new Vector3(0.012f, 0.003f, depth), tileJoint, false);
             for (float z = -depth / 2 + 1; z < depth / 2; z++)
                 Box(root, "Floor Seam", new Vector3(0, 0.002f, z), new Vector3(width, 0.003f, 0.012f), tileJoint, false);
-            Group(root, "Markers", Vector3.zero);
             return root;
         }
 
@@ -302,6 +322,293 @@ namespace CampusLockdown.EditorTools
             Marker(markers, "Patrol_5", -8.5f, 0.02f, -0.45f, -90);
             for (float x = -10; x <= 10; x += 4f)
                 Fixture(root, x, 0, 6.3f, 3.4f);
+            return root.gameObject;
+        }
+
+        static void Computer(Transform root, float x, float z, bool sequence)
+        {
+            var pc = Group(root, sequence ? "Sequence Monitor" : "Workstation", new Vector3(x, 0.8f, z));
+            Box(pc, "Monitor Foot", new Vector3(0, 0.035f, 0.12f), new Vector3(0.48f, 0.07f, 0.26f), metal);
+            Box(pc, "Monitor Stand", new Vector3(0, 0.18f, 0.12f), new Vector3(0.085f, 0.3f, 0.085f), metal);
+            float width = sequence ? 1.42f : 0.74f;
+            float height = sequence ? 0.78f : 0.48f;
+            float y = 0.3f + height / 2;
+            Box(pc, "Monitor Frame", new Vector3(0, y, 0.12f), new Vector3(width, height, 0.08f), trim);
+            Box(pc, "Screen", new Vector3(0, y, 0.071f), new Vector3(width - 0.09f, height - 0.08f, 0.025f), screen, false);
+            Box(pc, "Keyboard", new Vector3(0, 0.025f, -0.2f), new Vector3(0.52f, 0.05f, 0.19f), metal, false);
+            Box(pc, "Mouse", new Vector3(0.39f, 0.025f, -0.2f), new Vector3(0.09f, 0.05f, 0.14f), metal, false);
+            if (!sequence) return;
+
+            SignText(pc, "Sequence Title", "USB RECOVERY ORDER", new Vector3(0, y + 0.23f, 0.052f), 0, 0.016f, Color.white);
+            string[] colors = { "BLUE", "RED", "GREEN" };
+            Color[] swatches = { AssetStore.Hex("67B7FF"), AssetStore.Hex("FF7774"), AssetStore.Hex("83E5A1") };
+            for (int i = 0; i < colors.Length; i++)
+            {
+                float sx = (i - 1) * 0.43f;
+                SignText(pc, "Sequence Number", (i + 1).ToString(), new Vector3(sx, y + 0.035f, 0.052f), 0, 0.022f, swatches[i]);
+                SignText(pc, "Sequence Color", colors[i], new Vector3(sx, y - 0.16f, 0.052f), 0, 0.014f, Color.white);
+            }
+        }
+
+        static void Cabinet(Transform room)
+        {
+            var cabinet = Group(room, "Recovery Cabinet", new Vector3(5.38f, 0, 3.25f), -90);
+            Box(cabinet, "Back", new Vector3(0, 0.91f, -0.31f), new Vector3(1.45f, 1.82f, 0.1f), metal);
+            foreach (float x in new[] { -0.68f, 0.68f })
+                Box(cabinet, "Side", new Vector3(x, 0.91f, 0), new Vector3(0.09f, 1.82f, 0.62f), metal);
+            foreach (float y in new[] { 0.08f, 0.77f, 1.78f })
+                Box(cabinet, "Shelf", new Vector3(0, y, 0), new Vector3(1.45f, 0.09f, 0.68f), metal);
+            var hinge = Group(room, "CabinetDoor", cabinet.localPosition + cabinet.localRotation * new Vector3(0.64f, 0, 0.35f), -90);
+            Box(hinge, "Cabinet Leaf", new Vector3(-0.64f, 0.91f, 0), new Vector3(1.27f, 1.66f, 0.07f), dado);
+            Box(hinge, "Cabinet Handle", new Vector3(-1.12f, 1.05f, 0.065f), new Vector3(0.06f, 0.24f, 0.09f), trim, false);
+            Box(hinge, "Cabinet Label", new Vector3(-0.64f, 1.36f, 0.045f), new Vector3(0.78f, 0.24f, 0.025f), paper, false);
+            SignText(hinge, "Cabinet Text", "RECOVERY", new Vector3(-0.64f, 1.36f, 0.063f), 180, 0.021f, Color.black);
+        }
+
+        static void ScreenedBay(Transform root, Transform markers, string name, Vector3 screenCentre, float yaw)
+        {
+            var bay = Group(root, name + " Bay", screenCentre, yaw);
+            Box(bay, "Screen", new Vector3(0, 1.05f, 0), new Vector3(2.8f, 2.1f, 0.16f), dado);
+            Box(bay, "Return", new Vector3(-1.32f, 1.05f, 0.77f), new Vector3(0.16f, 2.1f, 1.7f), dado);
+            Box(bay, "Screen Cap", new Vector3(0, 2.13f, 0), new Vector3(2.8f, 0.07f, 0.21f), trim, false);
+            var point = bay.localPosition + bay.localRotation * new Vector3(-0.45f, 0.02f, 0.82f);
+            Marker(markers, name, point.x, point.y, point.z, yaw + 90);
+        }
+
+        static GameObject Lab()
+        {
+            var root = Room("Lab", 12, 10);
+            var markers = root.Find("Markers");
+            Wall(root, "North Wall", 0, 5, 12, 0);
+            Wall(root, "South Wall", 0, -5, 12, 0);
+            Wall(root, "East Wall", 6, 0, 10, 90);
+            Wall(root, "West Wall South", -6, -1.44f, 7.12f, 90);
+            Wall(root, "West Wall North", -6, 4.28f, 1.44f, 90);
+            Door(root, "ExitDoor", -6, 2.84f, 90);
+            Window(root, -5.87f, -2.85f, 90);
+            Window(root, 5.87f, -0.5f, -90);
+
+            foreach (float x in new[] { -3.25f, 3.25f })
+                foreach (float z in new[] { -1.65f, 0.55f, 2.65f })
+                {
+                    Table(root, x, z, 1.95f, 0.8f, true);
+                    Computer(root, x, z, false);
+                }
+            Table(root, 0, 3.66f, 2.35f, 0.95f, false);
+            Computer(root, 0, 3.66f, true);
+            Marker(markers, "Monitor", 0, 1.47f, 3.71f, 180);
+
+            // Core places the pickup objects on the clear desk surfaces.
+            Marker(markers, "Usb_Red", -3.91f, 0.83f, -1.85f, 180);
+            Marker(markers, "Usb_Green", 3.91f, 0.83f, 0.35f, 180);
+            Marker(markers, "Usb_Blue", -3.91f, 0.83f, 2.45f, 180);
+            Cabinet(root);
+            Marker(markers, "Cabinet", 4.98f, 1.05f, 3.25f, -90);
+            Box(root, "Exit Plate", new Vector3(-5.86f, 2.45f, 2.84f), new Vector3(0.07f, 0.33f, 1.14f), trim, false);
+            SignText(root, "Exit Label", "EXIT", new Vector3(-5.81f, 2.45f, 2.84f), -90, 0.034f, Color.white);
+            Marker(markers, "ExitDoor", -5.85f, 1.05f, 2.84f, 90);
+
+            ScreenedBay(root, markers, "Hide_1", new Vector3(-3.75f, 0, 3.47f), 0);
+            ScreenedBay(root, markers, "Hide_2", new Vector3(3.75f, 0, -3.35f), 180);
+            Marker(markers, "Spawn", 0, 0.02f, -3.95f);
+            Marker(markers, "Patrol_1", -1.3f, 0.02f, -2.7f);
+            Marker(markers, "Patrol_2", -1.3f, 0.02f, 1.8f, 90);
+            Marker(markers, "Patrol_3", 1.3f, 0.02f, 1.8f, 180);
+            Marker(markers, "Patrol_4", 1.3f, 0.02f, -2.7f, -90);
+            foreach (float x in new[] { -3f, 3f })
+                foreach (float z in new[] { -2.5f, 2.3f })
+                    Fixture(root, x, z, 7f, 3.4f);
+            return root.gameObject;
+        }
+
+        static void Building(Transform ground, string name, float x, float z)
+        {
+            var building = Group(ground, name, new Vector3(x, 0, z));
+            Box(building, "Building", new Vector3(0, 3.05f, 0), new Vector3(11.5f, 6.1f, 8.2f), brick);
+            Box(building, "Roof", new Vector3(0, 6.19f, 0), new Vector3(11.75f, 0.22f, 8.45f), trim);
+            Box(building, "Storey Band", new Vector3(0, 3.05f, 4.11f), new Vector3(11.5f, 0.18f, 0.11f), wall, false);
+            for (int i = -2; i <= 2; i++)
+                foreach (float y in new[] { 1.75f, 4.55f })
+                {
+                    if (i == 0 && y < 2) continue;
+                    Box(building, "Window Frame", new Vector3(i * 2.05f, y, 4.15f), new Vector3(1.44f, 1.35f, 0.17f), trim, false);
+                    Box(building, "Window", new Vector3(i * 2.05f, y, 4.25f), new Vector3(1.27f, 1.18f, 0.04f), glass, false);
+                    Box(building, "Mullion", new Vector3(i * 2.05f, y, 4.29f), new Vector3(0.055f, 1.2f, 0.025f), trim, false);
+                }
+            foreach (float side in new[] { -1f, 1f })
+                foreach (float wz in new[] { -2.6f, 0, 2.6f })
+                    foreach (float y in new[] { 1.75f, 4.55f })
+                    {
+                        Box(building, "Side Window Frame", new Vector3(side * 5.81f, y, wz), new Vector3(0.12f, 1.35f, 1.4f), trim, false);
+                        Box(building, "Side Window", new Vector3(side * 5.88f, y, wz), new Vector3(0.03f, 1.18f, 1.23f), glass, false);
+                    }
+            Box(building, "Entrance", new Vector3(0, 1.3f, 4.22f), new Vector3(1.7f, 2.6f, 0.2f), wood, false);
+            Box(building, "Awning", new Vector3(0, 2.75f, 4.64f), new Vector3(2.6f, 0.16f, 1.2f), trim);
+            Box(building, "Building Sign", new Vector3(0, 3.48f, 4.22f), new Vector3(3.8f, 0.42f, 0.13f), trim, false);
+            SignText(building, "Building Name", name.ToUpperInvariant(), new Vector3(0, 3.48f, 4.30f), 180, 0.039f, Color.white);
+        }
+
+        static void Car(Transform ground, float x, float z, Material paint)
+        {
+            var car = Group(ground, "Parked Car", new Vector3(x, 0, z));
+            Box(car, "Body", new Vector3(0, 0.63f, 0), new Vector3(1.82f, 0.78f, 4.2f), paint);
+            Box(car, "Cabin", new Vector3(0, 1.22f, -0.2f), new Vector3(1.46f, 0.58f, 2.05f), glass);
+            Box(car, "Roof", new Vector3(0, 1.53f, -0.2f), new Vector3(1.52f, 0.1f, 1.92f), paint);
+            foreach (float side in new[] { -1f, 1f })
+                foreach (float axle in new[] { -1.34f, 1.34f })
+                {
+                    var wheel = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                    wheel.name = "Wheel";
+                    wheel.transform.SetParent(car, false);
+                    wheel.transform.localPosition = new Vector3(side * 0.86f, 0.33f, axle);
+                    wheel.transform.localRotation = Quaternion.Euler(0, 0, 90);
+                    wheel.transform.localScale = new Vector3(0.67f, 0.14f, 0.67f);
+                    wheel.GetComponent<Renderer>().sharedMaterial = trim;
+                }
+            foreach (float side in new[] { -0.65f, 0.65f })
+            {
+                Box(car, "Headlamp", new Vector3(side, 0.73f, 2.11f), new Vector3(0.34f, 0.16f, 0.04f), paper, false);
+                Box(car, "Tail Lamp", new Vector3(side, 0.73f, -2.11f), new Vector3(0.34f, 0.16f, 0.04f), bag, false);
+            }
+        }
+
+        static void Tree(Transform ground, float x, float z)
+        {
+            var tree = Group(ground, "Campus Tree", new Vector3(x, 0, z));
+            var trunk = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            trunk.name = "Trunk";
+            trunk.transform.SetParent(tree, false);
+            trunk.transform.localPosition = new Vector3(0, 1.25f, 0);
+            trunk.transform.localScale = new Vector3(0.42f, 1.25f, 0.42f);
+            trunk.GetComponent<Renderer>().sharedMaterial = bark;
+            foreach (var position in new[] { new Vector3(0, 3.5f, 0), new Vector3(-0.7f, 3f, 0.4f), new Vector3(0.7f, 3.1f, -0.45f) })
+            {
+                var crown = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                crown.name = "Canopy";
+                crown.transform.SetParent(tree, false);
+                crown.transform.localPosition = position;
+                crown.transform.localScale = new Vector3(2.55f, 2.25f, 2.55f);
+                crown.GetComponent<Renderer>().sharedMaterial = foliage;
+                Object.DestroyImmediate(crown.GetComponent<Collider>());
+            }
+        }
+
+        static void StreetLight(Transform ground, float x, float z)
+        {
+            var post = Group(ground, "Path Light", new Vector3(x, 0, z));
+            Box(post, "Pole", new Vector3(0, 2.05f, 0), new Vector3(0.13f, 4.1f, 0.13f), metal);
+            Box(post, "Base", new Vector3(0, 0.16f, 0), new Vector3(0.34f, 0.32f, 0.34f), trim);
+            Box(post, "Lamp", new Vector3(0, 4.04f, 0), new Vector3(0.46f, 0.19f, 0.46f), lamp);
+            var light = Group(post, "Light", new Vector3(0, 3.85f, 0)).gameObject.AddComponent<Light>();
+            light.type = LightType.Point;
+            light.color = AssetStore.Hex("FFE6BE");
+            light.range = 12;
+            light.intensity = 12;
+        }
+
+        static void GuardRoom(Transform ground)
+        {
+            var room = Group(ground, "Guard Room", new Vector3(8, 0, 10.7f));
+            Box(room, "Building", new Vector3(0, 1.45f, 0), new Vector3(4.4f, 2.9f, 3.4f), wall);
+            Box(room, "Roof", new Vector3(0, 2.97f, 0), new Vector3(4.7f, 0.2f, 3.7f), trim);
+            Box(room, "Window Frame", new Vector3(0, 1.57f, -1.74f), new Vector3(1.76f, 1.04f, 0.1f), trim, false);
+            Box(room, "Window Glass", new Vector3(0, 1.57f, -1.81f), new Vector3(1.54f, 0.84f, 0.03f), glass, false);
+            Box(room, "Window Sill", new Vector3(0, 1.06f, -1.93f), new Vector3(1.82f, 0.14f, 0.4f), wood);
+            Box(room, "Guard Room Sign", new Vector3(0, 2.48f, -1.79f), new Vector3(2.5f, 0.32f, 0.12f), trim, false);
+            SignText(room, "Guard Room Label", "SECURITY", new Vector3(0, 2.48f, -1.86f), 0, 0.028f, Color.white);
+            var light = Group(room, "Window Light", new Vector3(0, 2.65f, -2.65f)).gameObject.AddComponent<Light>();
+            light.type = LightType.Point;
+            light.color = AssetStore.Hex("FFE2A6");
+            light.range = 5;
+            light.intensity = 2.5f;
+        }
+
+        static void MainGate(Transform ground)
+        {
+            Box(ground, "Gate Pier West", new Vector3(-1.92f, 1.5f, 14), new Vector3(0.54f, 3, 0.62f), brick);
+            Box(ground, "Gate Pier East", new Vector3(1.92f, 1.5f, 14), new Vector3(0.54f, 3, 0.62f), brick);
+            var hinge = Group(ground, "Gate", new Vector3(-1.65f, 0, 14), 180);
+            // The gate swings inward with +90 degrees local yaw.
+            Box(hinge, "Gate Collision", new Vector3(-1.65f, 1.32f, 0), new Vector3(3.28f, 2.64f, 0.12f), trim)
+                .GetComponent<Renderer>().enabled = false;
+            foreach (float y in new[] { 0.18f, 1.18f, 2.49f })
+                Box(hinge, "Gate Rail", new Vector3(-1.65f, y, 0), new Vector3(3.28f, 0.11f, 0.16f), metal, false);
+            for (int i = 0; i <= 12; i++)
+                Box(hinge, "Gate Bar", new Vector3(-0.08f - i * 0.26f, 1.32f, 0), new Vector3(0.075f, 2.5f, 0.12f), metal, false);
+            Box(hinge, "Gate Sign", new Vector3(-1.65f, 1.8f, 0.085f), new Vector3(1.76f, 0.43f, 0.06f), trim, false);
+            SignText(hinge, "Main Gate Label", "MAIN GATE", new Vector3(-1.65f, 1.8f, 0.12f), 180, 0.027f, Color.white);
+        }
+
+        static Material NightSky()
+        {
+            var sky = new Material(Shader.Find("Skybox/Procedural"));
+            sky.SetFloat("_SunSize", 0);
+            sky.SetFloat("_Exposure", 0.12f);
+            sky.SetColor("_SkyTint", AssetStore.Hex("253D68"));
+            sky.SetColor("_GroundColor", AssetStore.Hex("182439"));
+            return AssetStore.Save(sky, Art, "NightSky.mat");
+        }
+
+        static GameObject Ground()
+        {
+            var root = Environment("Ground");
+            var markers = root.Find("Markers");
+            var atmosphere = root.GetComponent<CampusAtmosphere>();
+            atmosphere.skybox = NightSky();
+            atmosphere.ambient = new Color(0.29f, 0.34f, 0.48f);
+            atmosphere.fogDensity = 0.012f;
+
+            Box(root, "Ground", new Vector3(0, -0.12f, 0), new Vector3(40, 0.24f, 35), grass);
+            Box(root, "Main Path", new Vector3(0, 0.01f, -1.75f), new Vector3(6, 0.02f, 31.5f), path, false);
+            Box(root, "Cross Path", new Vector3(0, 0.01f, 4.5f), new Vector3(36, 0.02f, 3.5f), path, false);
+            Box(root, "Outside Road", new Vector3(0, 0.01f, 15.75f), new Vector3(40, 0.02f, 3.5f), asphalt, false);
+            Box(root, "Parking", new Vector3(-12, 0.012f, 5.3f), new Vector3(10.4f, 0.024f, 7.8f), asphalt, false);
+            for (int i = 0; i < 4; i++)
+                Box(root, "Parking Line", new Vector3(-16.5f + i * 3, 0.028f, 5.3f), new Vector3(0.09f, 0.01f, 5.3f), paper, false);
+            Car(root, -15, 5.3f, carPaint);
+            Car(root, -9, 5.3f, bag);
+            Building(root, "Academic Block", -12, -7.9f);
+            Building(root, "Computer Science", 12, -7.9f);
+            GuardRoom(root);
+
+            foreach (float x in new[] { -17.5f, 17.5f })
+                foreach (float z in new[] { -14.4f, 0, 11.8f })
+                    Tree(root, x, z);
+            foreach (float x in new[] { -8f, 8f })
+            {
+                Tree(root, x, -14.4f);
+                Tree(root, x + Mathf.Sign(x) * 3, 0);
+            }
+            foreach (float x in new[] { -4.25f, 4.25f })
+                foreach (float z in new[] { -11.5f, -1.5f, 9.4f })
+                    StreetLight(root, x, z);
+            Box(root, "South Boundary", new Vector3(0, 1.4f, -17.5f), new Vector3(40, 2.8f, 0.35f), brick);
+            Box(root, "West Boundary", new Vector3(-20, 1.4f, 0), new Vector3(0.35f, 2.8f, 35), brick);
+            Box(root, "East Boundary", new Vector3(20, 1.4f, 0), new Vector3(0.35f, 2.8f, 35), brick);
+            foreach (float side in new[] { -1f, 1f })
+                Box(root, "Gate Boundary", new Vector3(side * 11.095f, 1.4f, 14), new Vector3(17.81f, 2.8f, 0.35f), brick);
+            // The playable street ends just past the victory marker.
+            Box(root, "Street Edge", new Vector3(0, 1.5f, 17.5f), new Vector3(40, 3, 0.2f), trim)
+                .GetComponent<Renderer>().enabled = false;
+            MainGate(root);
+
+            ScreenedBay(root, markers, "Hide_1", new Vector3(-6.2f, 0, 9.9f), -90);
+            ScreenedBay(root, markers, "Hide_2", new Vector3(6.2f, 0, 2.0f), 90);
+            Marker(markers, "Spawn", 0, 0.02f, -13.5f);
+            Marker(markers, "GateKey", 8, 1.16f, 8.71f, 180);
+            Marker(markers, "Gate", 0, 1.1f, 13.85f, 180);
+            Marker(markers, "Exit", 0, 0.02f, 16f, 180);
+            Marker(markers, "Hamza", 2.1f, 0.02f, 16.1f, 180);
+            Marker(markers, "Patrol_1", -3.2f, 0.02f, 4.0f);
+            Marker(markers, "Patrol_2", -3.2f, 0.02f, 11.5f, 90);
+            Marker(markers, "Patrol_3", 3.2f, 0.02f, 11.5f, 180);
+            Marker(markers, "Patrol_4", 3.2f, 0.02f, 4.0f, -90);
+            var moon = Group(root, "Moonlight", Vector3.zero).gameObject.AddComponent<Light>();
+            moon.type = LightType.Directional;
+            moon.color = AssetStore.Hex("BFCFFF");
+            moon.intensity = 0.48f;
+            moon.transform.rotation = Quaternion.Euler(46, -35, 0);
+            moon.shadows = LightShadows.Soft;
             return root.gameObject;
         }
     }

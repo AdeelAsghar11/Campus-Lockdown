@@ -34,7 +34,9 @@ namespace CampusLockdown
                     0.28f * Note(t - 0.38f, 349.23f, 0.58f) +
                     0.34f * Note(t - 0.78f, 261.63f, 0.86f) +
                     0.12f * Note(t - 0.78f, 130.81f, 0.86f)),
+                "camera" => Render(name, 0.32f, (t, n) => CameraChirp(t) + 0.78f * CameraChirp(t - 0.13f)),
                 "ambient" => Render(name, AmbientLength, (t, n) => Ambient(t)),
+                "memory" => Render(name, 12f, (t, n) => Memory(t)),
                 "ending" => Render(name, 6.2f, (t, n) => Ending(t)),
                 "tension" => Render(name, 4f, (t, n) => Suspense(t)),
                 "heartbeat" => Render(name, 1f, (t, n) => Heart(t, n) + 0.7f * Heart(t - 0.21f, n)),
@@ -120,6 +122,30 @@ namespace CampusLockdown
             if (t < 0f || t >= 0.19f) return 0f;
             return Envelope(t, 0.19f, 0.014f, 0.08f) * Mathf.Exp(-9f * t) *
                 (0.54f * Sweep(t, 82f, 43f, 0.19f) + 0.06f * noise);
+        }
+
+        static float CameraChirp(float t)
+        {
+            if (t < 0f || t >= 0.16f) return 0f;
+            return 0.35f * Envelope(t, 0.16f, 0.008f, 0.067f) *
+                (Sweep(t, 1180f, 740f, 0.16f) + 0.16f * Sweep(t, 2360f, 1480f, 0.16f));
+        }
+
+        static float Memory(float t)
+        {
+            int bar = Mathf.Min(3, (int)(t / 3f));
+            float beat = t - bar * 3f;
+            var (root, third, fifth) = bar switch
+            {
+                0 => (130.81f, 164.81f, 196f),
+                1 => (110f, 130.81f, 164.81f),
+                2 => (87.31f, 110f, 130.81f),
+                _ => (98f, 123.47f, 146.83f)
+            };
+            return 0.16f * Note(beat, root, 2.85f) +
+                0.13f * Note(beat - 0.36f, third * 2f, 1.9f) +
+                0.12f * Note(beat - 0.86f, fifth * 2f, 1.75f) +
+                0.095f * Note(beat - 1.50f, root * 4f, 1.44f);
         }
 
         static float Ending(float t)

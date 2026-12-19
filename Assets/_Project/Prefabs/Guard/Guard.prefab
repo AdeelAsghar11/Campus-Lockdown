@@ -149,6 +149,8 @@ MonoBehaviour:
   visionRange: 8
   fieldOfView: 80
   eyeHeight: 1.55
+  chaseSpeed: 3.6
+  hearingRange: 7
 --- !u!1 &3422657498416503754
 GameObject:
   m_ObjectHideFlags: 0

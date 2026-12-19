@@ -11,7 +11,8 @@ namespace CampusLockdown.EditorTools
 
         static bool IsLevelAnchor(string name) =>
             name == "Markers" || name == "Door" || name == "LabDoor" ||
-            name == "ExitDoor" || name == "CabinetDoor" || name == "Gate";
+            name == "ExitDoor" || name == "CabinetDoor" || name == "Gate" || name == "OfficeDoor" ||
+            name == "LibraryDoor" || name == "Drawer";
 
         // Existing levels reference the prefab's marker and hinge objects directly.
         static void SaveEnvironment(GameObject generated, string name)
@@ -195,7 +196,7 @@ namespace CampusLockdown.EditorTools
         {
             var detail = Group(room, "Corridor Detail", Vector3.zero);
             Box(detail, "Directory", new Vector3(-2.5f, 2.13f, 2.36f), new Vector3(2.4f, 0.42f, 0.07f), trim, false);
-            SignText(detail, "Directory Label", "COMPUTER LAB  >", new Vector3(-2.5f, 2.13f, 2.314f), 0, 0.036f, Color.white);
+            SignText(detail, "Directory Label", "FACULTY BLOCK  >", new Vector3(-2.5f, 2.13f, 2.314f), 0, 0.036f, Color.white);
             foreach (float x in new[] { -9.95f, -8.95f })
                 Box(detail, "Notice Pin", new Vector3(x, 1.94f, 2.19f), new Vector3(0.046f, 0.046f, 0.024f), safety, false);
             for (int i = 7; i <= 10; i++)

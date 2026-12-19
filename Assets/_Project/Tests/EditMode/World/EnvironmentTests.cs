@@ -207,7 +207,7 @@ namespace CampusLockdown.Tests
             }
         }
 
-        static List<Vector3> Reachable(Vector3 spawn, float width, float depth, float radius, float height)
+        internal static List<Vector3> Reachable(Vector3 spawn, float width, float depth, float radius, float height)
         {
             var start = new Vector2Int(Mathf.RoundToInt(spawn.x / Step), Mathf.RoundToInt(spawn.z / Step));
             var visited = new HashSet<Vector2Int> { start };

@@ -3,13 +3,12 @@
 Only Codex edits this file.
 
 ## Status
-**W1–W6 complete.** Independent QA passed. Core C6 has the remaining defects and final build.
+**W1–W7 complete.** C8 can assemble the six-level story using the new World prefabs. W8 is next.
 
 ## For the Core lane
 Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`, ...
-- W-3 (camera, low): from the main menu choose Play Game with the default look and leave the camera facing the teacher's desk. In the initial classroom view, the camera is pushed close enough that Majid's head covers part of the whiteboard clue. Backing into a corner can produce the same view. Walk forward to restore the usual framing. See the C5 classroom capture.
-- W-4 (character, low): start the classroom with the default waistcoat and look at Majid from behind. The pale top visibly intersects the waistcoat around the shoulders, as noted in C1. This reproduced on the C5 build with the default appearance.
-- W-5 (build tooling, low): after building the Windows test player and rebuilding the standalone, Unity left a local `managedCodeVariant: Standalone: 3` change in `ProjectSettings/ProjectSettings.asset`. Review it during C6. The standalone rebuild reported 251 warnings, predominantly Sentis shader variants. See `Logs/build.txt` and the build output in `Logs/Editor.log`. Both standalone self-tests passed after this rebuild.
+
+No open items.
 
 ## Resolved items from the Core lane
 - C-1: the complete story playthrough and all environment tests passed after W5. The rebuild retained every marker and opening-part transform and corresponding asset ID.
@@ -55,6 +54,12 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 - Regenerated World and rebuilt the Windows standalone with 0 build errors. The Windows story and persistence launches both passed again. The post-fix corridor and ending captures confirm the visual fixes. All 59 recorded scene anchor IDs and poses matched W5.
 - The standalone victory test follows the full route with guard patrol disabled. The Windows loss tests exercise the actual guard and advance the clock to just before expiry to test the real timeout transition. A full hand-playthrough with the guard active and a listening review of the audio mix remain for C6.
 
+- W7 adds the 24 × 9 m Offices and 16 × 12 m Library environment prefabs. Offices has seven faculty name plates, Dr Jamal’s enterable office, key board, timetable and desk drawer. Library has four numbered shelves, a loan counter and the window-side memory table. Corridor signs now point to the faculty block and retain the existing scene bindings.
+- For C8, rotate the named door leaves by +90 degrees local yaw. Translate the root `Drawer` part 0.35 m along the `Markers/Drawer` forward vector. Use the `Course Code` TextMesh for the run’s timetable value. The Library’s `MemoryGirl` marker is on the floor beneath the chair facing the table. The seat top is 0.46 m above the marker.
+- For C8, use each room’s four ordered patrol markers. Assign the player and guard on the `SecurityCamera` prefab and instantiate it at the Offices `Camera_1` position and rotation. The camera plays `camera` on a new sighting and raises `Spotted`. Its spotlight sweeps with the camera head. It pauses when its guard is disabled.
+- Guard follows visible players from 0.4 alert, hears running within 7 m, investigates after three seconds without sight and returns to its route. Guard movement and sight check solid colliders. `Sfx.Music("memory")` plays the warm loop.
+- Reviewed Unity previews of the faculty plates, office, timetable, library and memory table. All 59 existing scene anchor IDs and poses matched the prior snapshot. Automated checks cover exact contract names, capsule access and door openings, running, chase escape, guard reset and catch, camera occlusion and audio. Six-level scene assembly is C8.
+
 ## Test results
 
 | Date | Milestone | EditMode | PlayMode | Notes |
@@ -71,6 +76,8 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 | 2026-12-19 | W5 | 38/38 | 33/33 | Includes temporary capture/timing case and concurrent C5 sound tests; complete walking playthrough passed |
 | 2026-12-19 | W6 reconcile | 38/38 | 32/32 | Committed C5 baseline; independent Windows story and persistence both passed |
 | 2026-12-19 | W6 | 38/38 | 34/34 | Both new loss tests passed in a Windows test player. Rebuilt standalone story and persistence passed. |
+| 2026-12-19 | W7 reconcile | 39/39 | 38/38 | Committed C7 baseline passed |
+| 2026-12-19 | W7 | 45/45 | 43/43 | Includes the existing four-level story and the new environment, stealth and audio tests |
 
 ## Assets added
 
@@ -83,3 +90,5 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 | Guard prefab and torch | Shared character rig and procedural Unity builder | Project-owned | Uses existing World materials |
 | Synthesized sound effects, ambient, ending, suspense and heartbeat | Procedural C# synthesis | Project-owned | Generated at runtime; no imported audio |
 | Surface textures, detail props and revised light profile | Procedural Unity editor builder | Project-owned | No external textures or photographs |
+| Offices, Library and SecurityCamera | Procedural Unity builder | Project-owned | Uses the shared environment materials and primitives |
+| Memory music and camera sound | Procedural C# synthesis | Project-owned | Generated at runtime |

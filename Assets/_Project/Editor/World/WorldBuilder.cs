@@ -49,6 +49,9 @@ namespace CampusLockdown.EditorTools
             SaveEnvironment(Corridor(), "Corridor");
             SaveEnvironment(Lab(), "Lab");
             SaveEnvironment(Ground(), "Ground");
+            SaveEnvironment(Offices(), "Offices");
+            SaveEnvironment(Library(), "Library");
+            AssetStore.SavePrefab(CameraPrefab(), "Prefabs/Guard", "SecurityCamera");
             AssetStore.SavePrefab(Guard(), "Prefabs/Guard", "Guard");
             AssetDatabase.SaveAssets();
         }
@@ -212,17 +215,18 @@ namespace CampusLockdown.EditorTools
         }
 
         // The hinge, not the centre of the slab, is the transform Core animates.
-        static void Door(Transform room, string name, float x, float z, float yaw)
+        static void Door(Transform room, string name, float x, float z, float yaw, float width = 1.2f)
         {
+            float half = width / 2f;
             var opening = Group(room, name + " Frame", new Vector3(x, 0, z), yaw);
-            Box(opening, "Left Jamb", new Vector3(-0.66f, 1.12f, 0), new Vector3(0.12f, 2.24f, 0.28f), trim);
-            Box(opening, "Right Jamb", new Vector3(0.66f, 1.12f, 0), new Vector3(0.12f, 2.24f, 0.28f), trim);
-            Box(opening, "Lintel", new Vector3(0, 2.65f, 0), new Vector3(1.44f, 0.9f, 0.2f), wall);
-            var hinge = Group(room, name, opening.localPosition + opening.localRotation * (Vector3.left * 0.6f), yaw);
-            Box(hinge, "Door Leaf", new Vector3(0.6f, 1.1f, 0), new Vector3(1.18f, 2.2f, 0.11f), wood);
-            Box(hinge, "Vision Panel", new Vector3(0.62f, 1.62f, 0.061f), new Vector3(0.36f, 0.46f, 0.018f), glass, false);
-            Box(hinge, "Push Plate", new Vector3(1.05f, 1.03f, 0.07f), new Vector3(0.12f, 0.24f, 0.025f), metal, false);
-            Box(hinge, "Handle", new Vector3(1.03f, 1.03f, 0.13f), new Vector3(0.17f, 0.05f, 0.12f), trim, false);
+            Box(opening, "Left Jamb", new Vector3(-half - 0.06f, 1.12f, 0), new Vector3(0.12f, 2.24f, 0.28f), trim);
+            Box(opening, "Right Jamb", new Vector3(half + 0.06f, 1.12f, 0), new Vector3(0.12f, 2.24f, 0.28f), trim);
+            Box(opening, "Lintel", new Vector3(0, 2.65f, 0), new Vector3(width + 0.24f, 0.9f, 0.2f), wall);
+            var hinge = Group(room, name, opening.localPosition + opening.localRotation * (Vector3.left * half), yaw);
+            Box(hinge, "Door Leaf", new Vector3(half, 1.1f, 0), new Vector3(width - 0.02f, 2.2f, 0.11f), wood);
+            Box(hinge, "Vision Panel", new Vector3(half + 0.02f, 1.62f, 0.061f), new Vector3(0.36f, 0.46f, 0.018f), glass, false);
+            Box(hinge, "Push Plate", new Vector3(width - 0.15f, 1.03f, 0.07f), new Vector3(0.12f, 0.24f, 0.025f), metal, false);
+            Box(hinge, "Handle", new Vector3(width - 0.17f, 1.03f, 0.13f), new Vector3(0.17f, 0.05f, 0.12f), trim, false);
         }
 
         static void Fixture(Transform room, float x, float z, float range, float intensity)
@@ -346,7 +350,7 @@ namespace CampusLockdown.EditorTools
             Box(root, "Notice Paper", new Vector3(-8.95f, 1.65f, 2.22f), new Vector3(0.68f, 0.70f, 0.025f), paper, false);
             SignText(root, "Notice Heading", "CAMPUS NOTICES", new Vector3(-9.45f, 2.13f, 2.19f), 0, 0.024f, Color.black);
             SignText(root, "Notice Text", "Keep halls\nclear after\nclasses.", new Vector3(-9.95f, 1.64f, 2.20f), 0, 0.021f, Color.black);
-            SignText(root, "Notice Text", "Student\nID required\nin the lab.", new Vector3(-8.95f, 1.64f, 2.20f), 0, 0.021f, Color.black);
+            SignText(root, "Notice Text", "Staff ID\nfor faculty\naccess.", new Vector3(-8.95f, 1.64f, 2.20f), 0, 0.021f, Color.black);
             Marker(markers, "NoticeBoard", -9.45f, 1.45f, 2.19f, 180);
 
             Box(root, "Submission Poster", new Vector3(-2.4f, 1.65f, -2.37f), new Vector3(1.25f, 1.35f, 0.035f), paper, false);
@@ -365,8 +369,8 @@ namespace CampusLockdown.EditorTools
                 Box(locker, "Handle", new Vector3(0.17f, 0.98f, -0.39f), new Vector3(0.05f, 0.14f, 0.06f), trim, false);
                 if (i == 9) Marker(markers, "Locker", x, 1.32f, 1.69f, 180);
             }
-            Box(root, "Room Plate", new Vector3(8.4f, 2.42f, -2.37f), new Vector3(1.17f, 0.36f, 0.08f), trim, false);
-            SignText(root, "Room Number", "LAB  |  ROOM 4", new Vector3(8.4f, 2.42f, -2.32f), 180, 0.022f, Color.white);
+            Box(root, "Room Plate", new Vector3(8.4f, 2.42f, -2.37f), new Vector3(1.63f, 0.36f, 0.08f), trim, false);
+            SignText(root, "Room Number", "FACULTY  |  ROOM 4", new Vector3(8.4f, 2.42f, -2.32f), 180, 0.022f, Color.white);
             Marker(markers, "RoomPlate", 8.4f, 2.42f, -2.32f);
             Box(root, "Keypad", new Vector3(6.95f, 1.3f, -2.34f), new Vector3(0.42f, 0.56f, 0.13f), metal);
             Box(root, "Display", new Vector3(6.95f, 1.48f, -2.265f), new Vector3(0.32f, 0.105f, 0.015f), glow, false);

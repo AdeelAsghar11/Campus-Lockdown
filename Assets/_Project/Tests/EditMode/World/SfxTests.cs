@@ -15,6 +15,8 @@ namespace CampusLockdown.Tests
         [TestCase("victory")]
         [TestCase("gameover")]
         [TestCase("ambient")]
+        [TestCase("camera")]
+        [TestCase("memory")]
         [TestCase("ending")]
         [TestCase("tension")]
         [TestCase("heartbeat")]
@@ -48,6 +50,7 @@ namespace CampusLockdown.Tests
         [TestCase("ambient")]
         [TestCase("tension")]
         [TestCase("heartbeat")]
+        [TestCase("memory")]
         public void LoopHasNoAmplitudeJumpAtItsBoundary(string name)
         {
             var clip = SfxSynthesis.CreateClip(name);

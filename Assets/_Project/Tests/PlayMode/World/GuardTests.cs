@@ -108,6 +108,7 @@ namespace CampusLockdown.Tests
         [UnityTest]
         public IEnumerator VisiblePlayerFillsAlertAndRaisesCaughtOncePerReset()
         {
+            guard.chaseSpeed = 0f;
             Blocker(true, 0);
             Blocker(false, ThirdPersonCamera.CharacterLayer);
             guard.ResetPatrol();
@@ -139,6 +140,7 @@ namespace CampusLockdown.Tests
         [UnityTest]
         public IEnumerator OcclusionFovAndRangeReduceAlert()
         {
+            guard.chaseSpeed = 0f;
             guard.ResetPatrol();
             yield return Frames(40);
             Assert.That(guard.Alert, Is.EqualTo(0.5f).Within(0.025f));
@@ -156,9 +158,10 @@ namespace CampusLockdown.Tests
             yield return Frames(20);
             Assert.That(guard.Alert, Is.EqualTo(0.2f).Within(0.03f));
 
-            PlacePlayer(Vector3.forward * (guard.visionRange + 1f));
+            PlacePlayer(Vector3.forward * (guard.visionRange + 4f));
             yield return Frames(20);
             Assert.That(guard.Alert, Is.EqualTo(0.1f).Within(0.03f));
+            PlacePlayer(Vector3.forward * 30f);
             yield return Frames(40);
             Assert.AreEqual(0f, guard.Alert);
         }
@@ -181,6 +184,104 @@ namespace CampusLockdown.Tests
             yield return Frames(20);
             Assert.That(guard.Alert, Is.EqualTo(0.25f).Within(0.025f));
         }
+
+        [UnityTest]
+        public IEnumerator OnlyNearbyRunningStartsAnInvestigation()
+        {
+            var floor = Make("Hearing test floor", new Vector3(0, -0.11f, -5));
+            floor.AddComponent<BoxCollider>().size = new Vector3(28, 0.2f, 22);
+            PlacePlayer(Vector3.back * 3f);
+            player.Move(Vector2.right, false, FrameTime);
+            Assert.IsFalse(player.Running);
+            yield return Frames(10);
+            Assert.That(Vector3.Distance(guard.transform.position, Offset), Is.LessThan(0.05f));
+            Assert.AreEqual(0f, guard.Alert);
+
+            PlacePlayer(Vector3.back * 9f);
+            player.Move(Vector2.right, true, FrameTime);
+            Assert.IsTrue(player.Running);
+            yield return Frames(10);
+            Assert.That(Vector3.Distance(guard.transform.position, Offset), Is.LessThan(0.05f));
+
+            PlacePlayer(Vector3.back * 3f);
+            player.Move(Vector2.right, true, FrameTime);
+            Assert.IsTrue(player.Running);
+            yield return Frames(10);
+            Assert.Less(guard.transform.position.z, -0.6f);
+            Assert.IsFalse(guard.Chasing);
+        }
+
+        [UnityTest]
+        public IEnumerator BreakingSightEndsTheChaseAndRejoinsPatrolWithoutCrossingTheWall()
+        {
+            PlacePlayer(Vector3.forward * 6.5f);
+            yield return Frames(36);
+            Assert.IsTrue(guard.Chasing);
+            Assert.Greater(guard.transform.position.z, 0.25f);
+            var wall = Blocker(false, 0);
+            wall.transform.localScale = new Vector3(7, 2, 0.2f);
+            Physics.SyncTransforms();
+            yield return Frames(50);
+            Assert.IsTrue(guard.Chasing, "Fifty frames is less than three seconds.");
+            Assert.Less(guard.transform.position.z, 1.75f);
+
+            PlacePlayer(Vector3.forward * 20f);
+            yield return Frames(20);
+            Assert.IsFalse(guard.Chasing);
+            Assert.Less(guard.transform.position.z, 1.75f);
+            yield return Frames(90);
+            Assert.That(Vector3.Distance(guard.transform.position, Offset), Is.LessThan(0.06f));
+        }
+
+        [UnityTest]
+        public IEnumerator CloseChaseCatchesBeforeTheMeterFillsAndCanBeReset()
+        {
+            PlacePlayer(Vector3.forward * 3.5f);
+            int caught = 0;
+            guard.Caught += () => caught++;
+            yield return Frames(60);
+            Assert.AreEqual(1, caught);
+            Assert.Less(guard.Alert, 1f);
+            guard.ResetPatrol();
+            Assert.IsFalse(guard.Chasing);
+            Assert.AreEqual(0f, guard.Alert);
+        }
+
+#if UNITY_EDITOR
+        [UnityTest]
+        public IEnumerator SweepingCameraNeedsLineOfSightAndAnActiveGuard()
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Guard/SecurityCamera.prefab");
+            Assert.IsNotNull(prefab);
+            var instance = Object.Instantiate(prefab, Offset + Vector3.up * 1.44f, Quaternion.identity);
+            objects.Add(instance);
+            var camera = instance.GetComponent<SecurityCamera>();
+            camera.player = player;
+            camera.guard = guard;
+            guard.transform.SetPositionAndRotation(Offset + new Vector3(4f, 0, 4f), Quaternion.Euler(0, 90f, 0));
+            int spotted = 0;
+            camera.Spotted += () => spotted++;
+
+            var wall = Blocker(false, 0);
+            yield return Frames(8);
+            Assert.AreEqual(0, spotted);
+            var head = instance.transform.Find("Head");
+            Assert.Greater(Quaternion.Angle(head.localRotation, Quaternion.identity), 2f);
+
+            wall.SetActive(false);
+            yield return Frames(12);
+            Assert.AreEqual(1, spotted);
+            Assert.Less(guard.transform.position.x, Offset.x + 3.6f, "The camera sent the guard to investigate.");
+            yield return Frames(5);
+            Assert.AreEqual(1, spotted, "Continuous sight produces one notification.");
+
+            guard.enabled = false;
+            var frozen = head.localRotation;
+            yield return Frames(15);
+            Assert.AreEqual(1, spotted);
+            Assert.AreEqual(frozen, head.localRotation);
+        }
+#endif
 
 #if UNITY_EDITOR
         [UnityTest]

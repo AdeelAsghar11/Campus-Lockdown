@@ -49,7 +49,7 @@ namespace CampusLockdown
 
         internal void Music(string name)
         {
-            if (name != "ambient" && name != "ending" && name != "none") return;
+            if (name != "ambient" && name != "ending" && name != "memory" && name != "none") return;
             if (name == currentMusic)
             {
                 if (name == "none") Tension = 0f;
@@ -64,7 +64,7 @@ namespace CampusLockdown
             ApplyTension();
 
             music.clip = name == "none" ? null : Clip(name);
-            music.loop = name == "ambient";
+            music.loop = name == "ambient" || name == "memory";
             music.volume = music.loop ? 0.5f : 0.7f;
             if (music.clip != null) music.Play();
 

@@ -58,6 +58,13 @@ namespace CampusLockdown.Tests
                 Assert.AreSame(ambient, music.clip);
                 Assert.AreEqual(1, Object.FindObjectsByType<SfxPlayback>(FindObjectsSortMode.None).Length);
 
+                Sfx.Music("memory");
+                Assert.AreEqual("memory", music.clip.name);
+                Assert.IsTrue(music.loop && music.isPlaying);
+                Assert.IsFalse(suspense.isPlaying || heartbeat.isPlaying);
+                Sfx.Tension = 1f;
+                Assert.AreEqual(0f, heartbeat.volume);
+
                 Sfx.Music("ending");
                 Assert.AreEqual("ending", music.clip.name);
                 Assert.IsFalse(music.loop);

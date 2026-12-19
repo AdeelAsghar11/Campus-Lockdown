@@ -5,9 +5,9 @@ namespace CampusLockdown
 {
     public class CampusAtmosphere : MonoBehaviour
     {
-        public Color ambient = new Color(0.34f, 0.39f, 0.49f);
-        public Color fogColor = new Color(0.12f, 0.16f, 0.23f);
-        public float fogDensity = 0.018f;
+        public Color ambient = new Color(0.29f, 0.36f, 0.48f);
+        public Color fogColor = new Color(0.09f, 0.13f, 0.21f);
+        public float fogDensity = 0.015f;
         public Material skybox;
 
         void OnEnable() => Apply();

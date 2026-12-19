@@ -3,14 +3,14 @@
 Only Codex edits this file.
 
 ## Status
-**W1–W4 complete.** Next: **W5**, atmosphere and visual polish.
+**W1–W5 complete.** Next: **W6**, independent QA of the Windows build (requires C5).
 
 ## For the Core lane
 Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`, ...
-- None.
+- W-2: after W5 lands, regenerate the Core level scenes and Windows player from the final World prefabs before W6 QA. Existing marker and hinge IDs are preserved, but a C5 build made before the final polish update needs a rebuild.
 
 ## Resolved items from the Core lane
-- None.
+- C-1: the complete story playthrough and all environment tests passed after W5. The rebuild retained every marker and opening-part transform and corresponding asset ID.
 
 ## Changes
 - W1: `Campus Lockdown > Build World` generates Classroom (10 x 8 m) and Corridor (24 x 5 m) prefabs, shared materials and a lighting profile.
@@ -39,6 +39,12 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 - C5 wiring: call ambient when entering gameplay, ending on victory, none when stopping background music; call Play for corresponding events and assign Tension from the guard alert (reset to zero on entry/restart). No scene audio manager setup is required.
 - EditMode tests check every generated clip for audible, unclipped samples and verify loop boundaries. PlayMode tests check actual playback, persistent host, music modes, clamped tension and master volume changes. Gameplay event wiring and Windows playback are scheduled for C5.
 
+- W5: deterministic mipmapped plaster, terrazzo, timber, masonry and keyboard textures, cooler night ambient light, warm path lights, directional ceiling pools with a limited number of shadowed fixtures, and subtle bloom.
+- Classroom received a clock, stationery, contrast under the note, bag details and an exit sign. Corridor received the lab direction plate, notice pins, locker detail and consistent service-bay markings. Lab received keyboard and power details, colored USB rests and a cabinet port panel. Ground received paving edges and joints, benches, a lit security window, a key tray and wayfinding.
+- The environment generator now preserves the existing root, markers and moving-part identities when rebuilding. Compared all 59 recorded anchor IDs and poses before/after: identical. New EditMode cases verify Core's existing scene bindings and textured floors. The complete walking playthrough confirms the added props do not obstruct puzzle routes.
+- Reviewed 1280 x 720 captures from each assembled level in PlayMode, including close-ups of the note, keypad, USB monitor, gate and key sill. Editor PlayMode at 1100 x 501 sampled 90 frames per level: median 2.2–2.6 ms, p95 2.5–3.2 ms (editor timing, not standalone GPU benchmarking).
+- Retained the verified W5 visual settings after a subsequent optional contrast adjustment could not acquire the Unity lock during Core's Windows build. The optional source adjustments were withdrawn and the one-off screenshot/timing test removed. The last full suite ran against the delivered visuals; the extra retest was blocked by Core's pending player build.
+
 ## Test results
 
 | Date | Milestone | EditMode | PlayMode | Notes |
@@ -51,6 +57,8 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 | 2026-12-19 | W3 | 17/17 | 25/25 | Includes C3 and new guard tests |
 | 2026-12-19 | W4 reconcile | 17/17 | 25/25 | W3 and C3 baseline passed |
 | 2026-12-19 | W4 | 34/34 | 29/29 | Audio tests and concurrent C4 tests |
+| 2026-12-19 | W5 reconcile | 34/34 | 29/29 | W4 and committed C4 baseline passed |
+| 2026-12-19 | W5 | 38/38 | 33/33 | Includes temporary capture/timing case and concurrent C5 sound tests; complete walking playthrough passed |
 
 ## Assets added
 
@@ -62,3 +70,4 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 | NightSky and WorldText | Project-generated sky material and shader | Project-owned | Built-in procedural sky shader and font atlas |
 | Guard prefab and torch | Shared character rig and procedural Unity builder | Project-owned | Uses existing World materials |
 | Synthesized sound effects, ambient, ending, suspense and heartbeat | Procedural C# synthesis | Project-owned | Generated at runtime; no imported audio |
+| Surface textures, detail props and revised light profile | Procedural Unity editor builder | Project-owned | No external textures or photographs |

@@ -5,7 +5,7 @@ using UnityEngine.Rendering.Universal;
 
 namespace CampusLockdown.EditorTools
 {
-    public static class WorldBuilder
+    public static partial class WorldBuilder
     {
         const string Art = "Art/World";
         const string Environments = "Prefabs/Environments";
@@ -16,38 +16,39 @@ namespace CampusLockdown.EditorTools
         [MenuItem("Campus Lockdown/Build World")]
         public static void Build()
         {
-            wall = Material("Plaster", "C5C1AF");
-            dado = Material("SagePaint", "677D79");
-            ceiling = Material("Ceiling", "B0B8B7");
-            floor = Material("Terrazzo", "8D979A");
+            wall = Material("Plaster", "D1CABC");
+            dado = Material("SagePaint", "53706E");
+            ceiling = Material("Ceiling", "B8C0BD");
+            floor = Material("Terrazzo", "A0A6AA");
             tileJoint = Material("TileJoint", "717B81");
             trim = Material("DarkTrim", "36454C");
-            wood = Material("VarnishedWood", "A97D50");
+            wood = Material("VarnishedWood", "BB8C59");
             metal = Material("PowderCoat", "45565D");
-            glass = Material("NightGlass", "263D54", "182C42");
+            glass = Material("NightGlass", "2A4663", "172738");
             paper = Material("IvoryPaper", "EADCB5");
             board = Material("Whiteboard", "E3E7DD");
             bag = Material("RussetCanvas", "A95738");
             bagAlt = Material("BlueCanvas", "345775");
-            lamp = Material("Fluorescent", "F5ECCF", "D8D2BE");
+            lamp = Material("Fluorescent", "FFF4DE", "F4E4C1");
             glow = Material("Indicator", "4AD7BD", "35CBAA");
             screen = Material("MonitorScreen", "152D49", "244E75");
-            path = Material("Paving", "929187");
-            grass = Material("Grass", "41583D");
+            path = Material("Paving", "9D9A92");
+            grass = Material("Grass", "486451");
             asphalt = Material("Asphalt", "42464D");
-            brick = Material("Brick", "936B54");
+            brick = Material("Brick", "A1765D");
             foliage = Material("Foliage", "355A45");
             bark = Material("Bark", "65493C");
             carPaint = Material("CarPaint", "667F99");
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var sign = new Material(Shader.Find("Campus Lockdown/World Text")) { mainTexture = font.material.mainTexture };
             signMaterial = AssetStore.Save(sign, Art, "WorldText.mat");
+            PreparePolishMaterials();
             profile = LightingProfile();
 
-            AssetStore.SavePrefab(Classroom(), Environments, "Classroom");
-            AssetStore.SavePrefab(Corridor(), Environments, "Corridor");
-            AssetStore.SavePrefab(Lab(), Environments, "Lab");
-            AssetStore.SavePrefab(Ground(), Environments, "Ground");
+            SaveEnvironment(Classroom(), "Classroom");
+            SaveEnvironment(Corridor(), "Corridor");
+            SaveEnvironment(Lab(), "Lab");
+            SaveEnvironment(Ground(), "Ground");
             AssetStore.SavePrefab(Guard(), "Prefabs/Guard", "Guard");
             AssetDatabase.SaveAssets();
         }
@@ -92,7 +93,8 @@ namespace CampusLockdown.EditorTools
         }
         static Material Material(string name, string hex, string emission = null)
         {
-            var material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            var existing = AssetDatabase.LoadAssetAtPath<Material>($"{AssetStore.Root}/{Art}/{name}.mat");
+            var material = existing != null ? existing : new Material(Shader.Find("Universal Render Pipeline/Lit"));
             material.SetColor("_BaseColor", AssetStore.Hex(hex));
             material.SetFloat("_Smoothness", 0.25f);
             if (emission != null)
@@ -100,7 +102,9 @@ namespace CampusLockdown.EditorTools
                 material.EnableKeyword("_EMISSION");
                 material.SetColor("_EmissionColor", AssetStore.Hex(emission));
             }
-            return AssetStore.Save(material, Art, name + ".mat");
+            if (existing == null) return AssetStore.Save(material, Art, name + ".mat");
+            EditorUtility.SetDirty(material);
+            return material;
         }
 
         static VolumeProfile LightingProfile()
@@ -116,11 +120,20 @@ namespace CampusLockdown.EditorTools
                 AssetDatabase.AddObjectToAsset(asset.Add<Vignette>(), asset);
             }
             asset.TryGet(out ColorAdjustments color);
-            color.contrast.Override(6f);
-            color.saturation.Override(-8f);
+            color.contrast.Override(9f);
+            color.saturation.Override(-4f);
             asset.TryGet(out Vignette vignette);
-            vignette.intensity.Override(0.18f);
+            vignette.intensity.Override(0.16f);
             vignette.smoothness.Override(0.45f);
+            if (!asset.TryGet(out Bloom bloom))
+            {
+                bloom = asset.Add<Bloom>();
+                AssetDatabase.AddObjectToAsset(bloom, asset);
+            }
+            bloom.threshold.Override(1.15f);
+            bloom.intensity.Override(0.18f);
+            bloom.scatter.Override(0.5f);
+            EditorUtility.SetDirty(bloom);
             EditorUtility.SetDirty(color);
             EditorUtility.SetDirty(vignette);
             EditorUtility.SetDirty(asset);
@@ -218,10 +231,17 @@ namespace CampusLockdown.EditorTools
             Box(fixture, "Housing", Vector3.zero, new Vector3(1.35f, 0.12f, 0.38f), metal, false);
             Box(fixture, "Diffuser", new Vector3(0, -0.075f, 0), new Vector3(1.22f, 0.05f, 0.29f), lamp, false);
             var light = Group(fixture, "Light", new Vector3(0, -0.22f, 0)).gameObject.AddComponent<Light>();
-            light.type = LightType.Point;
-            light.color = AssetStore.Hex("FFF0D5");
+            light.type = LightType.Spot;
+            light.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            light.color = AssetStore.Hex(x < 0 ? "E2ECFF" : "FFF0D5");
             light.range = range;
-            light.intensity = intensity;
+            light.spotAngle = 116f;
+            light.innerSpotAngle = 82f;
+            light.intensity = intensity * 1.8f;
+            // Two shadowed fixtures per room give contact shadows without shadowing every light.
+            if ((room.name == "Corridor" && (Mathf.Abs(x + 6f) < 0.1f || Mathf.Abs(x - 6f) < 0.1f)) ||
+                (room.name != "Corridor" && z > 0f))
+                light.shadows = LightShadows.Soft;
         }
 
         static void Window(Transform room, float x, float z, float yaw)
@@ -230,6 +250,7 @@ namespace CampusLockdown.EditorTools
             Box(frame, "Frame", Vector3.zero, new Vector3(2.05f, 1.3f, 0.1f), trim, false);
             Box(frame, "Glass", new Vector3(0, 0, 0.058f), new Vector3(1.85f, 1.12f, 0.02f), glass, false);
             Box(frame, "Mullion", new Vector3(0, 0, 0.08f), new Vector3(0.06f, 1.16f, 0.04f), metal, false);
+            Box(frame, "Horizontal Mullion", new Vector3(0, 0.19f, 0.08f), new Vector3(1.85f, 0.05f, 0.04f), metal, false);
             Box(frame, "Sill", new Vector3(0, -0.65f, 0.14f), new Vector3(2.15f, 0.09f, 0.32f), trim, false);
         }
 
@@ -256,6 +277,9 @@ namespace CampusLockdown.EditorTools
             Box(pack, "Pocket", new Vector3(0, 0.1f, -0.151f), new Vector3(0.29f, 0.19f, 0.06f), canvas);
             Box(pack, "Zip", new Vector3(0, 0.21f, -0.185f), new Vector3(0.25f, 0.02f, 0.012f), trim, false);
             Box(pack, "Handle", new Vector3(0, 0.36f, 0), new Vector3(0.15f, 0.05f, 0.06f), trim, false);
+            foreach (float sx in new[] { -0.13f, 0.13f })
+                Box(pack, "Webbing", new Vector3(sx, 0.18f, 0.14f), new Vector3(0.045f, 0.31f, 0.025f), trim, false);
+            Box(pack, "Pocket Tag", new Vector3(0.09f, 0.15f, -0.184f), new Vector3(0.065f, 0.043f, 0.012f), paper, false);
         }
 
         static GameObject Classroom()
@@ -291,6 +315,7 @@ namespace CampusLockdown.EditorTools
             foreach (float x in new[] { -2.5f, 2.5f })
                 foreach (float z in new[] { -1.8f, 1.8f })
                     Fixture(root, x, z, 6.5f, 3.1f);
+            PolishClassroom(root);
             return root.gameObject;
         }
 
@@ -299,6 +324,8 @@ namespace CampusLockdown.EditorTools
             Box(room, name + " Screen", new Vector3(x, 0.98f, side * 1.15f), new Vector3(2.6f, 1.96f, 0.13f), dado);
             Box(room, name + " End", new Vector3(x - 1.24f, 0.98f, side * 1.8f), new Vector3(0.13f, 1.96f, 1.3f), dado);
             Box(room, name + " Cap", new Vector3(x, 1.99f, side * 1.15f), new Vector3(2.6f, 0.07f, 0.18f), trim, false);
+            BaySign(room, name, new Vector3(x, 1.57f, side * 1.065f), side > 0 ? 0 : 180);
+            Box(room, name + " Edge Stripe", new Vector3(x + 1.20f, 0.97f, side * 1.07f), new Vector3(0.055f, 1.78f, 0.01f), safety, false);
             Marker(markers, name, x - 0.5f, 0.02f, side * 1.83f, side > 0 ? 180 : 0);
         }
 
@@ -361,6 +388,7 @@ namespace CampusLockdown.EditorTools
             Marker(markers, "Patrol_5", -8.5f, 0.02f, -0.45f, -90);
             for (float x = -10; x <= 10; x += 4f)
                 Fixture(root, x, 0, 6.3f, 3.4f);
+            PolishCorridor(root);
             return root.gameObject;
         }
 
@@ -376,6 +404,8 @@ namespace CampusLockdown.EditorTools
             Box(pc, "Screen", new Vector3(0, y, 0.071f), new Vector3(width - 0.09f, height - 0.08f, 0.025f), screen, false);
             Box(pc, "Keyboard", new Vector3(0, 0.025f, -0.2f), new Vector3(0.52f, 0.05f, 0.19f), metal, false);
             Box(pc, "Mouse", new Vector3(0.39f, 0.025f, -0.2f), new Vector3(0.09f, 0.05f, 0.14f), metal, false);
+            Box(pc, "Keyboard Keys", new Vector3(0, 0.052f, -0.20f), new Vector3(0.49f, 0.005f, 0.165f), keyboard, false);
+            Box(pc, "Power Indicator", new Vector3(width * 0.39f, y - height * 0.46f, 0.065f), new Vector3(0.04f, 0.018f, 0.012f), glow, false);
             if (!sequence) return;
 
             SignText(pc, "Sequence Title", "USB RECOVERY ORDER", new Vector3(0, y + 0.23f, 0.052f), 0, 0.016f, Color.white);
@@ -410,6 +440,8 @@ namespace CampusLockdown.EditorTools
             Box(bay, "Screen", new Vector3(0, 1.05f, 0), new Vector3(2.8f, 2.1f, 0.16f), dado);
             Box(bay, "Return", new Vector3(-1.32f, 1.05f, 0.77f), new Vector3(0.16f, 2.1f, 1.7f), dado);
             Box(bay, "Screen Cap", new Vector3(0, 2.13f, 0), new Vector3(2.8f, 0.07f, 0.21f), trim, false);
+            BaySign(bay, name, new Vector3(0, 1.62f, -0.09f), 0);
+            Box(bay, "Edge Stripe", new Vector3(1.28f, 1.04f, -0.087f), new Vector3(0.06f, 1.92f, 0.015f), safety, false);
             var point = bay.localPosition + bay.localRotation * new Vector3(-0.45f, 0.02f, 0.82f);
             Marker(markers, name, point.x, point.y, point.z, yaw + 90);
         }
@@ -457,6 +489,7 @@ namespace CampusLockdown.EditorTools
             foreach (float x in new[] { -3f, 3f })
                 foreach (float z in new[] { -2.5f, 2.3f })
                     Fixture(root, x, z, 7f, 3.4f);
+            PolishLab(root);
             return root.gameObject;
         }
 
@@ -539,10 +572,13 @@ namespace CampusLockdown.EditorTools
             Box(post, "Base", new Vector3(0, 0.16f, 0), new Vector3(0.34f, 0.32f, 0.34f), trim);
             Box(post, "Lamp", new Vector3(0, 4.04f, 0), new Vector3(0.46f, 0.19f, 0.46f), lamp);
             var light = Group(post, "Light", new Vector3(0, 3.85f, 0)).gameObject.AddComponent<Light>();
-            light.type = LightType.Point;
+            light.type = LightType.Spot;
+            light.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
             light.color = AssetStore.Hex("FFE6BE");
-            light.range = 12;
-            light.intensity = 12;
+            light.range = 11f;
+            light.spotAngle = 110f;
+            light.innerSpotAngle = 75f;
+            light.intensity = 17f;
         }
 
         static void GuardRoom(Transform ground)
@@ -594,8 +630,8 @@ namespace CampusLockdown.EditorTools
             var markers = root.Find("Markers");
             var atmosphere = root.GetComponent<CampusAtmosphere>();
             atmosphere.skybox = NightSky();
-            atmosphere.ambient = new Color(0.29f, 0.34f, 0.48f);
-            atmosphere.fogDensity = 0.012f;
+            atmosphere.ambient = new Color(0.22f, 0.28f, 0.42f);
+            atmosphere.fogDensity = 0.016f;
 
             Box(root, "Ground", new Vector3(0, -0.12f, 0), new Vector3(40, 0.24f, 35), grass);
             Box(root, "Main Path", new Vector3(0, 0.01f, -1.75f), new Vector3(6, 0.02f, 31.5f), path, false);
@@ -645,9 +681,10 @@ namespace CampusLockdown.EditorTools
             var moon = Group(root, "Moonlight", Vector3.zero).gameObject.AddComponent<Light>();
             moon.type = LightType.Directional;
             moon.color = AssetStore.Hex("BFCFFF");
-            moon.intensity = 0.48f;
+            moon.intensity = 0.32f;
             moon.transform.rotation = Quaternion.Euler(46, -35, 0);
             moon.shadows = LightShadows.Soft;
+            PolishGround(root);
             return root.gameObject;
         }
     }

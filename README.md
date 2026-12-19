@@ -21,7 +21,7 @@ Majid wakes up in a dark classroom, his laptop is gone, and the gate is locked.
 
 ## Controls
 
-Everything works today except hints (H) and the pause menu (Esc only frees the mouse or closes a panel). On the customization screen, drag the
+Everything works today. On the customization screen, drag the
 character to turn it.
 
 | Input | Action |
@@ -34,7 +34,7 @@ character to turn it.
 | F | Examine the selected item |
 | H | Hint (costs 20 seconds) |
 | Right click | Close a panel / deselect |
-| Esc | Close a panel; later, pause |
+| Esc | Close a panel, or pause |
 
 ## Build
 

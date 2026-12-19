@@ -34,6 +34,9 @@ namespace CampusLockdown.EditorTools
             crate.line = "Just a crate. My laptop is definitely not in here.";
 
             Puzzles(Box, wall, accent);
+            Box("Alarm", new Vector3(-2.5f, 0.5f, -3.8f), new Vector3(0.2f, 1f, 0.2f),
+                AssetStore.Material("SandboxRed", AssetStore.Hex("C0392B"), 0.5f)).AddComponent<TestAlarm>();
+            Steps();
 
             var sun = new GameObject("Moonlight").AddComponent<Light>();
             sun.type = LightType.Directional;
@@ -137,6 +140,29 @@ namespace CampusLockdown.EditorTools
             var take = Add<Pickup>(laptop);
             take.item = Item("Laptop");
             take.requiresFlag = "cabinet_open";
+        }
+
+        static void Steps()
+        {
+            LevelInfo.Step Step(string flag, string objective, string hint) =>
+                new() { flag = flag, objective = objective, hint = hint };
+            var info = new GameObject("Level").AddComponent<LevelInfo>();
+            info.title = "Test room";
+            info.steps = new[]
+            {
+                Step("took:TornNote", "Look around for a clue.", "Something pale is lying on the floor to the right."),
+                Step("took:ClassroomKey", "Find the key to the locked room.", "Search the bag on the right."),
+                Step("KeyDoor", "Open the door on the right.", "Select the key, then use the door."),
+                Step("took:IdCard", "Find an ID card.", "It is on the floor to the left."),
+                Step("lab_unlocked", "Unlock the keypad.", "Hold the ID card at the keypad. The code is 4179."),
+                Step("LabDoor", "Open the lab door.", "The keypad has released it."),
+                Step("took:UsbRed", "Find the three USB drives.", "The red one is by the far wall of the lab."),
+                Step("took:UsbGreen", "Find the three USB drives.", "The green one is in the back corner."),
+                Step("took:UsbBlue", "Find the three USB drives.", "The blue one is near the monitor."),
+                Step("cabinet_open", "Open the cabinet.", "The monitor shows the order to plug them in."),
+                Step("took:Laptop", "Take the laptop.", "Look inside the open cabinet."),
+                Step("", "Leave through the door on the right.", "Go back to the room you unlocked with the key."),
+            };
         }
     }
 }

@@ -5,35 +5,44 @@ using UnityEngine.UI;
 
 namespace CampusLockdown
 {
-    /// <summary>Prompt, inner-voice lines and inventory bar; owns the cursor and the inventory keys during play.</summary>
+    /// <summary>Everything drawn over play; owns the cursor, pause, hints and the inventory keys.</summary>
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]   // reset in Awake
     public class Hud : MonoBehaviour
     {
         static readonly Color SlotColour = new(0.04f, 0.05f, 0.09f, 0.75f), HeldColour = new(0.78f, 0.4f, 0.11f, 0.95f);
+        static readonly Color Warning = new(1f, 0.42f, 0.36f);
 
         public static Hud Instance { get; private set; }
 
         public PlayerController player;
 
+        /// <summary>0..1, how close the guard is to catching the player. The meter shows while it is above 0.</summary>
+        public float Alert { get; set; }
+
         public GamePanels Panels { get; private set; }
         public string PromptText => prompt.text;
         public string MessageText => message.text;
+        public string ClockText => clock.text;
+        public string ObjectiveText => objective.text;
 
         readonly Image[] slots = new Image[RunState.Slots];
         readonly Text[] slotTexts = new Text[RunState.Slots];
-        Text prompt, message;
+        Text prompt, message, clock, objective, counters;
+        RectTransform meter, meterFill;
+        LevelInfo level;
         float messageUntil;
 
         void Awake()
         {
             Instance = this;
             PlayerController.Locked = false;
-            if (!Game.Instance.Running) Game.Instance.NewRun();   // also when a level is played directly
-            Game.Instance.Finished += ShowResult;
+            var game = Game.Instance;
+            if (!game.Running) game.NewRun();   // also when a level is played directly
+            game.Finished += ShowResult;
 
             if (EventSystem.current == null) UiKit.EventSystem(transform);
             var canvas = UiKit.Canvas("HudCanvas", transform);
-            var bottom = new Vector2(0.5f, 0f);
+            Vector2 bottom = new(0.5f, 0f), top = new(0.5f, 1f), topLeft = new(0f, 1f), topRight = new(1f, 1f);
             for (int i = 0; i < slots.Length; i++)
             {
                 var box = UiKit.Box(canvas, new Vector2(170, 90));
@@ -44,17 +53,50 @@ namespace CampusLockdown
             }
             prompt = UiKit.Label(canvas, "", 34, bottom, new Vector2(0, 160), new Vector2(1200, 60));
             message = UiKit.Label(canvas, "", 32, bottom, new Vector2(0, 240), new Vector2(1300, 120));
+            objective = UiKit.Label(canvas, "", 28, topLeft, new Vector2(30, -24), new Vector2(650, 140), TextAnchor.UpperLeft);
+            clock = UiKit.Label(canvas, "", 56, top, new Vector2(0, -16), new Vector2(260, 70));
+            counters = UiKit.Label(canvas, "", 28, topRight, new Vector2(-30, -24), new Vector2(400, 90), TextAnchor.UpperRight);
+
+            meter = UiKit.Box(canvas, new Vector2(320, 18));
+            UiKit.Place(meter, top, new Vector2(0, -96), meter.sizeDelta);
+            var fill = new GameObject("AlertFill", typeof(Image)).GetComponent<Image>();
+            fill.color = Warning;
+            meterFill = fill.rectTransform;
+            meterFill.SetParent(meter, false);
+            meterFill.anchorMin = meterFill.offsetMin = meterFill.offsetMax = Vector2.zero;
+
             Panels = gameObject.AddComponent<GamePanels>();
             Capture(true);
         }
 
+        void Start()
+        {
+            level = FindAnyObjectByType<LevelInfo>();
+            if (Game.Instance.Notice == null) return;
+            Say(Game.Instance.Notice);
+            Game.Instance.Notice = null;
+        }
+
         void OnDestroy()
         {
+            Time.timeScale = 1f;   // never leave the next scene paused
             if (Game.Instance) Game.Instance.Finished -= ShowResult;
         }
 
-        // shortcut: a line of text until the victory and game-over screens (C3).
-        void ShowResult(bool won) => Say(won ? "Out. With the laptop. Never again without a backup." : "Time's up.", 8f);
+        void ShowResult(bool won)
+        {
+            var run = Game.Instance.State;
+            Panels.Result(won,
+                won ? $"Out, with the laptop, and {Clock(run.TimeLeft)} to spare.\nTime to make a backup."
+                : run.TimeUp ? "Time's up. The guard's final round has begun."
+                : "Caught for the third time. The night is over.");
+        }
+
+        static string Clock(float seconds)
+        {
+            int whole = Mathf.CeilToInt(seconds);
+            return $"{whole / 60}:{whole % 60:00}";
+        }
 
         public void Say(string line, float seconds = 4f)
         {
@@ -82,20 +124,20 @@ namespace CampusLockdown
             // One key press is handled once: by the open panel, or else by the game.
             if (Panels.IsOpen)
             {
-                if (escape || rightClick) Panels.Close();
+                if ((escape || rightClick) && !Panels.Final) Panels.Close();
                 else Panels.ReadKeys(keys);
             }
+            else if (escape) Panels.Pause();
             else
             {
-                // Esc frees the mouse, a click takes it back.
-                if (escape) Capture(false);
-                else if (mouse != null && mouse.leftButton.wasPressedThisFrame && !PlayerController.Locked) Capture(true);
-                if (!PlayerController.Locked) Inventory(keys, mouse, rightClick);
+                // a click takes the mouse back after alt-tabbing
+                if (mouse != null && mouse.leftButton.wasPressedThisFrame && !PlayerController.Locked) Capture(true);
+                if (!PlayerController.Locked) Play(keys, mouse, rightClick);
             }
-            DrawSlots();
+            Draw();
         }
 
-        void Inventory(Keyboard keys, Mouse mouse, bool rightClick)
+        void Play(Keyboard keys, Mouse mouse, bool rightClick)
         {
             var run = Game.Instance.State;
             if (keys != null)
@@ -104,6 +146,7 @@ namespace CampusLockdown
                     if (keys[Key.Digit1 + i].wasPressedThisFrame) run.Select(i);
                 var held = ItemDefinition.Find(run.Selected);
                 if (keys.fKey.wasPressedThisFrame && held != null) Panels.Inspect(held.title, held.description);
+                if (keys.hKey.wasPressedThisFrame) Hint();
             }
             if (mouse == null) return;
             float wheel = mouse.scroll.ReadValue().y;
@@ -111,9 +154,27 @@ namespace CampusLockdown
             if (rightClick) run.Select(-1);
         }
 
-        void DrawSlots()
+        void Hint()
+        {
+            var step = level != null ? level.Current : null;
+            if (step == null) return;
+            if (Game.Instance.State.BuyHint(step.hint, Game.Instance.Settings.hintCost)) Say(step.hint, 8f);
+            else Say("No hints left.");
+        }
+
+        void Draw()
         {
             var run = Game.Instance.State;
+            message.enabled = !Panels.IsOpen;   // it would show through the panel
+            clock.text = Clock(run.TimeLeft);
+            clock.color = run.TimeLeft <= 60f ? Warning : Color.white;
+            counters.text = $"Chances  {run.Chances}\nHints  {run.Hints}   [H]";
+            var step = level != null ? level.Current : null;
+            objective.text = level == null ? "" : $"{level.title}\n{step?.objective}";
+
+            meter.gameObject.SetActive(Alert > 0f);
+            meterFill.anchorMax = new Vector2(Mathf.Clamp01(Alert), 1f);
+
             for (int i = 0; i < slots.Length; i++)
             {
                 var item = i < run.Items.Count ? ItemDefinition.Find(run.Items[i]) : null;

@@ -2,11 +2,12 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace CampusLockdown
 {
-    /// <summary>The close-up, keypad and USB panels. While one is open the player stands still.</summary>
+    /// <summary>The close-up, keypad, USB, pause and end panels. While one is open the player stands still.</summary>
     public class GamePanels : MonoBehaviour
     {
         static readonly Vector2 Top = new(0.5f, 1f), Middle = new(0.5f, 0.5f), Bottom = new(0.5f, 0f);
@@ -20,7 +21,41 @@ namespace CampusLockdown
 
         public bool IsOpen => panel != null;
 
+        /// <summary>The run is over: the panel only offers a way out.</summary>
+        public bool Final { get; private set; }
+
         void Awake() => canvas = UiKit.Canvas("PanelCanvas", transform, 10);
+
+        /// <summary>Stops the clock and everything that moves with it until closed.</summary>
+        public void Pause()
+        {
+            var box = Open("Paused", 420f, null);
+            UiKit.Select(UiKit.Button(box, "Resume", Middle, new Vector2(0, 70), new Vector2(360, 72), Close));
+            WaysOut(box, -20f);
+            Time.timeScale = 0f;
+        }
+
+        public void Result(bool won, string line)
+        {
+            var box = Open(won ? "You escaped" : "Game over", 520f, null);
+            Final = true;
+            UiKit.Label(box, line, 32, Middle, new Vector2(0, 80), new Vector2(760, 140));
+            UiKit.Select(WaysOut(box, -60f));
+        }
+
+        Button WaysOut(RectTransform box, float y)
+        {
+            var restart = UiKit.Button(box, "Restart", Middle, new Vector2(0, y), new Vector2(360, 72),
+                () => Leave(MainMenu.PlayScene));
+            UiKit.Button(box, "Main Menu", Middle, new Vector2(0, y - 90), new Vector2(360, 72), () => Leave("MainMenu"));
+            return restart;
+        }
+
+        static void Leave(string scene)
+        {
+            Game.Instance.Stop();   // the next level starts a new run
+            SceneManager.LoadScene(scene);
+        }
 
         public void Inspect(string title, string text)
         {
@@ -69,19 +104,21 @@ namespace CampusLockdown
             panel = null;
             keypad = null;
             cabinet = null;
+            Final = false;
+            Time.timeScale = 1f;
             PlayerController.Locked = false;
             Hud.Capture(true);
         }
 
-        RectTransform Open(string title, float height)
+        RectTransform Open(string title, float height, string closeText = "Close")
         {
             Close();
             panel = UiKit.Box(canvas, new Vector2(820, height));
             UiKit.Label(panel, title.ToUpperInvariant(), 40, Top, new Vector2(0, -30), new Vector2(760, 60));
-            var close = UiKit.Button(panel, "Close", Bottom, new Vector2(0, 30), new Vector2(260, 70), Close);
             PlayerController.Locked = true;
             Hud.Capture(false);
-            UiKit.Select(close);
+            if (closeText != null)
+                UiKit.Select(UiKit.Button(panel, closeText, Bottom, new Vector2(0, 30), new Vector2(260, 70), Close));
             return panel;
         }
 

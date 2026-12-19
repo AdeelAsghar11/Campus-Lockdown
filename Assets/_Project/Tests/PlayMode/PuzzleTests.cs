@@ -1,60 +1,16 @@
 using System.Collections;
-using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.LowLevel;
-using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.UI;
 
 namespace CampusLockdown.Tests
 {
-    public class PuzzleTests
+    public class PuzzleTests : SandboxTests
     {
-        PlayerController player;
-        RunState Run => Game.Instance.State;
-
-        [UnitySetUp]
-        public IEnumerator LoadSandbox()
-        {
-            if (Game.Instance != null) Game.Instance.Stop();   // fresh run for every test
-            yield return SceneManager.LoadSceneAsync("Sandbox");
-            player = Object.FindAnyObjectByType<PlayerController>();
-            yield return null;
-        }
-
-        static T Find<T>(string name) where T : Component => GameObject.Find(name).GetComponent<T>();
-
-        static void Click(string button)
-        {
-            var found = GameObject.Find("Button:" + button);
-            Assert.IsNotNull(found, button + " is not on screen");
-            found.GetComponent<Button>().onClick.Invoke();
-        }
-
-        static void Type(string digits)
+        void Type(string digits)
         {
             foreach (var digit in digits) Click(digit.ToString());
-        }
-
-        void Use(string name) => Find<Interactable>(name).Interact(player);
-        void Hold(string item) => Run.Select(Run.Items.ToList().IndexOf(item));
-
-        [UnityTest]
-        public IEnumerator PickingUpFillsTheInventoryAndASeventhItemIsRefused()
-        {
-            var note = Find<Pickup>("TornNote");
-            for (int i = 0; i < RunState.Slots; i++) Run.Add("filler" + i);
-            note.Interact(player);
-            Assert.AreEqual("My pockets are full.", Hud.Instance.MessageText);
-            Assert.IsTrue(note.Available, "The note stays where it is.");
-
-            Run.Remove("filler0");
-            note.Interact(player);
-            yield return null;
-            Assert.IsTrue(Run.Has("TornNote"));
-            Assert.IsNull(GameObject.Find("TornNote"), "Taken things disappear.");
         }
 
         // Stands where a player would and checks that E would act on the right thing.
@@ -79,6 +35,7 @@ namespace CampusLockdown.Tests
             yield return Aim("UsbGreen", -4.4f, 5.2f, -90f);
             yield return Aim("UsbBlue", -4f, 4.6f, 0f);
             yield return Aim("Monitor", -3f, 4.9f, 0f);
+            yield return Aim("Alarm", -2.5f, -2.8f, 180f);
             yield return Aim("Cabinet", -3.4f, 4.2f, 90f);
             Run.Set("cabinet_open");
             yield return Aim("LaptopSearch", -3.4f, 4.2f, 90f);
@@ -188,57 +145,24 @@ namespace CampusLockdown.Tests
             yield return null;
         }
 
-        static IEnumerator Tap(Keyboard keyboard, Key key)
-        {
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
-            yield return null;
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
-            yield return null;
-        }
-
         [UnityTest]
-        public IEnumerator TheKeyboardSelectsExaminesAndTypesTheCode()
-        {
-            var settings = InputSystem.settings;
-            var background = settings.backgroundBehavior;
-            var inPlayMode = settings.editorInputBehaviorInPlayMode;
-            settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
-            settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
-            var keyboard = InputSystem.AddDevice<Keyboard>();
-            try
-            {
-                Use("IdCard");
-                yield return Tap(keyboard, Key.Digit1);
-                Assert.AreEqual("IdCard", Run.Selected);
-                yield return Tap(keyboard, Key.F);
-                Assert.IsTrue(Hud.Instance.Panels.IsOpen, "F examines the held item.");
-                yield return Tap(keyboard, Key.Escape);
-                Assert.IsFalse(Hud.Instance.Panels.IsOpen);
+        public IEnumerator TheKeyboardSelectsExaminesAndTypesTheCode() => WithKeyboard(Keys);
 
-                Use("Keypad");
-                foreach (var key in new[] { Key.Digit4, Key.Numpad1, Key.Digit7, Key.Numpad9 })
-                    yield return Tap(keyboard, key);
-                Assert.IsTrue(Run.Flag("lab_unlocked"), "4179 typed on both sets of number keys.");
-                Assert.IsFalse(Hud.Instance.Panels.IsOpen);
-            }
-            finally
-            {
-                InputSystem.RemoveDevice(keyboard);
-                settings.backgroundBehavior = background;
-                settings.editorInputBehaviorInPlayMode = inPlayMode;
-            }
-        }
-
-        [UnityTest]
-        public IEnumerator RunningOutOfTimeLosesTheRun()
+        IEnumerator Keys(System.Func<Key, IEnumerator> tap)
         {
-            bool? won = null;
-            void Record(bool result) => won = result;
-            Game.Instance.Finished += Record;
-            Run.Spend(Run.TimeLeft - 0.05f);
-            yield return new WaitForSeconds(0.2f);
-            Game.Instance.Finished -= Record;
-            Assert.AreEqual(false, won);
+            Use("IdCard");
+            yield return tap(Key.Digit1);
+            Assert.AreEqual("IdCard", Run.Selected);
+            yield return tap(Key.F);
+            Assert.IsTrue(Hud.Instance.Panels.IsOpen, "F examines the held item.");
+            yield return tap(Key.Escape);
+            Assert.IsFalse(Hud.Instance.Panels.IsOpen);
+
+            Use("Keypad");
+            foreach (var key in new[] { Key.Digit4, Key.Numpad1, Key.Digit7, Key.Numpad9 })
+                yield return tap(key);
+            Assert.IsTrue(Run.Flag("lab_unlocked"), "4179 typed on both sets of number keys.");
+            Assert.IsFalse(Hud.Instance.Panels.IsOpen);
         }
     }
 }

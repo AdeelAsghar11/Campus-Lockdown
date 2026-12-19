@@ -58,12 +58,12 @@ Generated Humanoid Majid, third-person controller and camera, procedural animati
 
 ## C3 — Game state and UI
 - **Tasks:**
-  - [ ] HUD: timer, chances, inventory, alert meter, objective
-  - [ ] Three hints at 20 s each
-  - [ ] Pause, victory and game-over screens, restart, checkpoints
+  - [x] HUD: timer, chances, inventory, alert meter, objective
+  - [x] Three hints at 20 s each
+  - [x] Pause, victory and game-over screens, restart, checkpoints
 - **Acceptance:** every win and lose path reachable and restartable.
 - **Testing:** EditMode rules tests; PlayMode timeout, caught and restart tests.
-- **Status:** Not started
+- **Status:** Done, proven in the sandbox
 
 ## C4 — Level assembly and puzzle progression
 - **Tasks:**

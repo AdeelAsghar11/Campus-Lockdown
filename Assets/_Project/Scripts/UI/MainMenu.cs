@@ -68,7 +68,8 @@ namespace CampusLockdown
                 "Search the campus at night, solve the clues and get out before time runs out.\n\n" +
                 "Move:  W A S D          Run:  Shift\n" +
                 "Look:  Mouse              Interact:  E or left click\n" +
-                "Free the mouse:  Esc\n\n" +
+                "Items:  1-6 or wheel   Examine:  F\n" +
+                "Hint:  H                    Pause:  Esc\n\n" +
                 "Stay out of the guard's sight. Hide when he comes close.\n" +
                 "You have 15 minutes, three chances and three hints.\n" +
                 "A wrong answer costs 5 seconds.",

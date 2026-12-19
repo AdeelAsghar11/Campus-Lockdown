@@ -3,22 +3,62 @@ using System.Collections.Generic;
 
 namespace CampusLockdown
 {
-    /// <summary>Everything about the current run: clock, inventory and progress flags. No Unity types.</summary>
+    /// <summary>Everything about the current run: clock, chances, hints, inventory and progress flags. No Unity types.</summary>
     public class RunState
     {
         public const int Slots = 6;
 
-        readonly List<string> items = new();
-        readonly HashSet<string> flags = new();
+        readonly List<string> items = new(), savedItems = new();
+        readonly HashSet<string> flags = new(), savedFlags = new(), boughtHints = new();
 
-        public RunState(float timeLimit) => TimeLeft = timeLimit;
+        public RunState(float timeLimit, int chances = 3, int hints = 3)
+        {
+            TimeLeft = timeLimit;
+            Chances = chances;
+            Hints = hints;
+        }
 
         public float TimeLeft { get; private set; }
         public bool TimeUp => TimeLeft <= 0f;
+        public int Chances { get; private set; }
+        public int Hints { get; private set; }
         public IReadOnlyList<string> Items => items;
         public string Selected { get; private set; }
 
         public void Spend(float seconds) => TimeLeft = Math.Max(0f, TimeLeft - seconds);
+
+        /// <summary>Pays for a hint once; reading the same one again is free. False when none are left.</summary>
+        public bool BuyHint(string hint, float cost)
+        {
+            if (boughtHints.Contains(hint)) return true;
+            if (Hints <= 0) return false;
+            Hints--;
+            boughtHints.Add(hint);
+            Spend(cost);
+            return true;
+        }
+
+        /// <summary>Remembers inventory and progress; taken on entering a level.</summary>
+        public void Checkpoint()
+        {
+            savedItems.Clear();
+            savedItems.AddRange(items);
+            savedFlags.Clear();
+            savedFlags.UnionWith(flags);
+        }
+
+        /// <summary>Being caught. While a chance remains, goes back to the checkpoint; the clock does not.</summary>
+        public bool LoseChance()
+        {
+            Chances = Math.Max(0, Chances - 1);
+            if (Chances == 0) return false;
+            items.Clear();
+            items.AddRange(savedItems);
+            flags.Clear();
+            flags.UnionWith(savedFlags);
+            Selected = null;
+            return true;
+        }
 
         public bool Has(string item) => items.Contains(item);
 

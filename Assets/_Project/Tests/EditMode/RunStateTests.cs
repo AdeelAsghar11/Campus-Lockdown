@@ -34,6 +34,44 @@ namespace CampusLockdown.Tests
         }
 
         [Test]
+        public void BeingCaughtReturnsToTheCheckpointButNotTheClock()
+        {
+            var run = new RunState(900f);
+            run.Add("key");
+            run.Set("door");
+            run.Checkpoint();
+            run.Remove("key");
+            run.Add("card");
+            run.Set("lab");
+            run.Spend(30f);
+
+            Assert.IsTrue(run.LoseChance());
+            Assert.AreEqual(2, run.Chances);
+            CollectionAssert.AreEqual(new[] { "key" }, run.Items);
+            Assert.IsTrue(run.Flag("door"));
+            Assert.IsFalse(run.Flag("lab"));
+            Assert.AreEqual(870f, run.TimeLeft);
+
+            Assert.IsTrue(run.LoseChance());
+            Assert.IsFalse(run.LoseChance(), "The third time is the last.");
+            Assert.AreEqual(0, run.Chances);
+        }
+
+        [Test]
+        public void ThreeHintsCostTimeAndRereadingIsFree()
+        {
+            var run = new RunState(900f);
+            Assert.IsTrue(run.BuyHint("a", 20f));
+            Assert.IsTrue(run.BuyHint("a", 20f));
+            Assert.AreEqual(880f, run.TimeLeft);
+            Assert.AreEqual(2, run.Hints);
+            Assert.IsTrue(run.BuyHint("b", 20f));
+            Assert.IsTrue(run.BuyHint("c", 20f));
+            Assert.IsFalse(run.BuyHint("d", 20f));
+            Assert.AreEqual(840f, run.TimeLeft);
+        }
+
+        [Test]
         public void TheClockStopsAtZero()
         {
             var run = new RunState(8f);

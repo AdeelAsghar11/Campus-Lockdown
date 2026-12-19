@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace CampusLockdown
 {
@@ -12,6 +13,9 @@ namespace CampusLockdown
         public GameSettings Settings { get; private set; }
         public RunState State { get; private set; }
         public bool Running { get; private set; }
+
+        /// <summary>A line for the next level's HUD to show.</summary>
+        public string Notice { get; set; }
 
         /// <summary>The run ended; true when the player escaped.</summary>
         public event Action<bool> Finished;
@@ -30,18 +34,32 @@ namespace CampusLockdown
             Instance = this;
             var saved = Resources.Load<GameSettings>("GameSettings");
             Settings = saved != null ? saved : ScriptableObject.CreateInstance<GameSettings>();
-            State = new RunState(Settings.timeLimit);
+            State = new RunState(Settings.timeLimit, Settings.chances, Settings.hints);
         }
 
         public void NewRun()
         {
-            State = new RunState(Settings.timeLimit);
+            State = new RunState(Settings.timeLimit, Settings.chances, Settings.hints);
+            Notice = null;
             Running = true;
         }
 
         public void Stop() => Running = false;
 
         public void Penalize() => State.Spend(Settings.wrongAnswerPenalty);
+
+        /// <summary>Costs a chance: the level restarts from its checkpoint, or the run is over.</summary>
+        public void Caught()
+        {
+            if (!Running || Notice != null) return;   // a notice: already on the way back
+            if (!State.LoseChance())
+            {
+                Finish(false);
+                return;
+            }
+            Notice = State.Chances == 1 ? "Caught! One chance left." : $"Caught! {State.Chances} chances left.";
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
 
         public void Finish(bool won)
         {

@@ -7,7 +7,9 @@ Victory and game over are overlays. A level scene holds geometry, lights, a play
 interactables; no managers need wiring.
 
 `Sandbox` is a test room for movement, camera and interaction; it is not part of the story. The scenes above
-are built in milestones C1 (menu, done) and C4 (levels).
+are all generated: `MenuScene`, and
+`LevelBuilder`, which puts a World environment in an empty scene and adds the rest at its markers. Run
+`build core` again after the environments or the guard prefab change.
 
 ## State
 
@@ -16,7 +18,8 @@ are built in milestones C1 (menu, done) and C4 (levels).
 - `Game` — created before the first scene, survives loads; ticks the clock, applies the wrong-answer penalty,
   handles `Caught()` (lose a chance, reload the level) and raises `Finished(won)`. A gameplay scene starts a run if none is running; the main menu stops it.
 - `GameSettings` — `Resources/GameSettings.asset`, the tunable numbers.
-- `LevelInfo` — one per level: title and ordered steps (flag, objective, hint). Its `Start` takes the checkpoint.
+- `LevelInfo` — one per level: title, arrival and ending lines, and ordered steps (flag, objective, hint). Its
+  `Start` takes the checkpoint.
 
 Flags are the only link between puzzles and doors. Interactables read them on `Start`, so restoring flags and
 reloading a scene restores it.
@@ -25,14 +28,15 @@ reloading a scene restores it.
 
 `Interactable` (prompt + `Interact`; its own collider is the reach area) and its subclasses: `Inspectable`,
 `Pickup`, `Door`, `Keypad`, `UsbCabinet`, `HidingSpot`. `ExitZone` is a trigger that loads `nextScene`, or wins
-when that is empty. `GuardAI` (World) patrols waypoints. A new interaction type is one new subclass.
+when that is empty. `GuardAI` (World) patrols waypoints; `GuardWatch` feeds its `Alert` to the HUD and its
+`Caught` to `Game`. A new interaction type is one new subclass.
 
 Items are `ItemDefinition` assets in `Resources/Items`; the asset name is the id.
 
 ## UI and audio
 
 `UiKit` builds uGUI in code. `Hud` draws the clock, chances, hints, objective, alert meter (`Hud.Alert`, fed by
-the guard in C4), prompt and inventory bar; `GamePanels` draws the close-up, keypad, USB, pause and end panels;
+the guard), prompt and inventory bar; `GamePanels` draws the close-up, keypad, USB, pause and end panels;
 `MainMenu` and `CustomizationScreen` draw the menus. `Sfx` (World) synthesizes all sounds.
 
 ## Character and customization
@@ -43,7 +47,7 @@ the guard in C4), prompt and inventory bar; `GamePanels` draws the close-up, key
   default), slot meshes, or an accessory prefab and attach point, or a material and the colour to give it.
 - `CharacterCustomizationManager` loads the catalog, saves the chosen asset names as JSON in PlayerPrefs, and
   applies a look to any `CharacterRig`. `PlayerController` applies the saved one; other characters stay default.
-- Guard and Hamza are the same rig with different cosmetics.
+- Guard and Hamza are the same rig with different cosmetics, listed in a `Wardrobe` component.
 
 **Add a cosmetic:** create an asset in `Resources/Cosmetics` (Create > Campus Lockdown > Cosmetic). No code
 changes, and Rebuild All leaves it alone. A new *category* needs an enum entry and a row title in

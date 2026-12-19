@@ -3,6 +3,7 @@
 Changes of milestones in progress are listed in `lanes/`; Core merges them here.
 
 ## 2026-12-19
+- Added: the four story levels with their puzzles, the guard in levels 2 to 4, and Hamza at the ending. Play Game starts level 1.
 - Added: on-screen clock, chances, hints, objectives, pause, victory and game-over screens, restart and checkpoints.
 - Added: run clock, six-slot inventory, pickups, locked doors, keypad and USB puzzles, tried in the test room.
 - Added: main menu, How to Play, Settings and character customization with saved appearance.

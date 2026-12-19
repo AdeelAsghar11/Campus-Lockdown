@@ -67,12 +67,12 @@ Generated Humanoid Majid, third-person controller and camera, procedural animati
 
 ## C4 — Level assembly and puzzle progression
 - **Tasks:**
-  - [ ] Build the four level scenes from environment prefabs, markers and Core interactables
-  - [ ] Guard per level (cycle 20, 16, 12 s) with uniform; Hamza at the ending
-  - [ ] Note, bag, key; ID card, clues, keypad; USB drives, laptop; gate key, gate, escape
+  - [x] Build the four level scenes from environment prefabs, markers and Core interactables
+  - [x] Guard per level (cycle 20, 16, 12 s) with uniform; Hamza at the ending
+  - [x] Note, bag, key; ID card, clues, keypad; USB drives, laptop; gate key, gate, escape
 - **Acceptance:** automated playthrough reaches victory.
 - **Testing:** PlayMode end-to-end test.
-- **Status:** Not started
+- **Status:** Done; the automated playthrough runs with the guard switched off, stealth is tested separately
 
 ## C5 — Sound wiring and Windows build
 - **Tasks:**
@@ -111,22 +111,22 @@ Contracts (prefab names, markers, class signatures) are in `ARCHITECTURE.md` > "
 
 ## W2 — Computer lab, ground and gate
 - **Tasks:**
-  - [ ] `Lab` with desks, monitors, sequence screen and cabinet with a movable door
-  - [ ] `Ground` with buildings, paths, parking, trees, guard room and a movable main gate
+  - [x] `Lab` with desks, monitors, sequence screen and cabinet with a movable door
+  - [x] `Ground` with buildings, paths, parking, trees, guard room and a movable main gate
 - **Deliverables:** `Prefabs/Environments/{Lab,Ground}.prefab`.
 - **Acceptance:** as W1; the ground has two usable hiding places.
 - **Testing:** as W1.
-- **Status:** Not started
+- **Status:** Done (see `lanes/world.md`)
 
 ## W3 — Guard AI and stealth
 - **Tasks:**
-  - [ ] `GuardAI` waypoint patrol with cycle time
-  - [ ] Field of view, line of sight, alert meter value, `Caught` event
-  - [ ] Guard prefab with torch light
+  - [x] `GuardAI` waypoint patrol with cycle time
+  - [x] Field of view, line of sight, alert meter value, `Caught` event
+  - [x] Guard prefab with torch light
 - **Deliverables:** `Scripts/Guard`, `Prefabs/Guard/Guard.prefab`.
 - **Acceptance:** seen player fills the meter; hidden, occluded or behind-the-guard player does not.
 - **Testing:** PlayMode detection tests.
-- **Status:** Not started
+- **Status:** Done (see `lanes/world.md`)
 
 ## W4 — Audio
 - **Tasks:**

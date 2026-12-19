@@ -8,8 +8,7 @@ namespace CampusLockdown
     /// <summary>Main menu, How to Play and Settings. The customization screen is its own component.</summary>
     public class MainMenu : MonoBehaviour
     {
-        // shortcut: Play opens the test room until the levels are assembled (C4).
-        public const string PlayScene = "Sandbox";
+        public const string PlayScene = "Level1_Classroom";   // where a new run starts
 
         public CharacterRig character;
         public Camera view;

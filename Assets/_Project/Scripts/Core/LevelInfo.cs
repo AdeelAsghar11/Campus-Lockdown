@@ -15,6 +15,8 @@ namespace CampusLockdown
         }
 
         public string title;
+        public string intro;    // Majid's line on arriving
+        public string ending;   // added to the victory screen; set on the last level
         public Step[] steps = Array.Empty<Step>();
 
         /// <summary>The first step not done yet, or null.</summary>

@@ -37,10 +37,10 @@ namespace CampusLockdown
 
         public void Result(bool won, string line)
         {
-            var box = Open(won ? "You escaped" : "Game over", 520f, null);
+            var box = Open(won ? "You escaped" : "Game over", 600f, null);
             Final = true;
-            UiKit.Label(box, line, 32, Middle, new Vector2(0, 80), new Vector2(760, 140));
-            UiKit.Select(WaysOut(box, -60f));
+            UiKit.Label(box, line, 32, Middle, new Vector2(0, 80), new Vector2(760, 220));
+            UiKit.Select(WaysOut(box, -100f));
         }
 
         Button WaysOut(RectTransform box, float y)

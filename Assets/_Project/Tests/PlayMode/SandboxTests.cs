@@ -27,7 +27,7 @@ namespace CampusLockdown.Tests
 
         protected static T Find<T>(string name) where T : Component => GameObject.Find(name).GetComponent<T>();
 
-        protected static void Click(string button)
+        internal static void Click(string button)
         {
             var found = GameObject.Find("Button:" + button);
             Assert.IsNotNull(found, button + " is not on screen");

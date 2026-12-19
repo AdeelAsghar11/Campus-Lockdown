@@ -1,0 +1,287 @@
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace CampusLockdown.EditorTools
+{
+    /// <summary>
+    /// The four story levels: a World environment plus everything that makes it a level, placed at its markers.
+    /// Rebuild after the environments change.
+    /// </summary>
+    public static class LevelBuilder
+    {
+        public static readonly string[] Scenes = { "Level1_Classroom", "Level2_Corridor", "Level3_Lab", "Level4_Gate" };
+
+        static GameObject player;
+        static Transform environment;
+
+        public static void Build(GameObject playerPrefab)
+        {
+            player = playerPrefab;
+            Classroom();
+            Corridor();
+            Lab();
+            Gate();
+        }
+
+        static void Classroom()
+        {
+            Open("Classroom", out var spawned);
+            Info("Level 1: The classroom",
+                "9:40 PM. Did I fall asleep? The building is dark... and where is my laptop?",
+                Step("took:TornNote", "Find out what happened to your laptop.", "Something is lying on the teacher's desk."),
+                Step("took:ClassroomKey", "Find the key to the classroom door.", "My own bag. It's the blue one."),
+                Step("ClassroomDoor", "Unlock the door and get out.", "Select the key with its number, then use the door."),
+                Step("", "Step out into the corridor.", "Walk through the open door."));
+
+            var note = Prop("TornNote", Marker("Note").position, new Vector3(0.26f, 0.012f, 0.18f), Paint("Paper", "F4ECD0"));
+            Take(note, "TornNote", note).takenLine =
+                "\"Your laptop is safe where code opens the way.\" Who took it?";
+
+            Look("LunchBag", "Bag_1", "Search the bag", "A lunch box and a charger. No key.");
+            Take(Empty("MyBag", Marker("Bag_2").position), "ClassroomKey").label = "Search the bag";
+            Look("BookBag", "Bag_3", "Search the bag", "Only someone's notebooks.");
+
+            var door = Doorway("ClassroomDoor", "Door", new Vector3(5f, 0f, 1.42f), 90f, 1.2f);
+            door.key = Item("ClassroomKey");
+            door.lockedLine = "Locked. The key has to be somewhere in here.";
+            Exit(new Vector3(5.15f, 1f, 1.42f), new Vector3(0.3f, 2f, 1.2f), Scenes[1]);
+            Save(Scenes[0]);
+        }
+
+        static void Corridor()
+        {
+            Open("Corridor", out var spawned);
+            Info("Level 2: The corridor",
+                "A torch. The night guard is doing his rounds. I should stay out of his sight.",
+                Step("took:IdCard", "Find a way into the computer lab.",
+                    "The keypad wants a staff ID card. Look behind the notice board."),
+                Step("lab_unlocked", "Unlock the keypad by the lab.",
+                    "Hold the card at the keypad. ROOM, DATE, LOCKER: the lab door, the poster, the marked locker."),
+                Step("LabDoor", "Open the lab door.", "The keypad has released it."),
+                Step("", "Get into the lab.", "Walk through the open door."));
+
+            Take(Empty("NoticeBoard", Marker("NoticeBoard").position), "IdCard").label = "Look behind the notice board";
+            Look("Poster", "Poster", "Read the poster", "Project submission: 17 December. That's tomorrow.");
+            Look("Locker", "Locker", "Look at the locker", "Locker 9. Someone has circled the number.");
+
+            var pad = Empty("Keypad", Marker("Keypad").position).AddComponent<Keypad>();
+            pad.code = "4179";
+            pad.card = Item("IdCard");
+            pad.unlockFlag = "lab_unlocked";
+
+            var door = Doorway("LabDoor", "LabDoor", new Vector3(8.4f, 0f, -2.5f), 0f, 1.2f);
+            door.requiresFlag = "lab_unlocked";
+            door.lockedLine = "\"LAB | ROOM 4\". Locked. The keypad beside it controls the door.";
+            Exit(new Vector3(8.4f, 1f, -2.65f), new Vector3(1.2f, 2f, 0.3f), Scenes[2]);
+
+            Hiding();
+            Guard(20f, 5, spawned);
+            Save(Scenes[1]);
+        }
+
+        static void Lab()
+        {
+            Open("Lab", out var spawned);
+            Info("Level 3: The computer lab",
+                "The lab. My laptop must be in here somewhere.",
+                Step("took:UsbRed", "Find the three USB drives.", "The red drive is on a desk on the left, near the front."),
+                Step("took:UsbGreen", "Find the three USB drives.", "The green drive is on a desk on the right."),
+                Step("took:UsbBlue", "Find the three USB drives.", "The blue drive is on a desk on the left, at the back."),
+                Step("cabinet_open", "Open the recovery cabinet.", "The big monitor shows the order to plug them in."),
+                Step("took:Laptop", "Take back your laptop.", "Look inside the open cabinet."),
+                Step("ExitDoor", "Leave by the exit door.", "The door marked EXIT, on the left."),
+                Step("", "Get outside.", "Walk through the open door."));
+
+            var drives = new[] { ("UsbRed", "Usb_Red", "C0392B"), ("UsbGreen", "Usb_Green", "27AE60"), ("UsbBlue", "Usb_Blue", "2E86DE") };
+            foreach (var (id, marker, colour) in drives)
+            {
+                var drive = Prop(id, Marker(marker).position + Vector3.up * 0.03f, new Vector3(0.16f, 0.06f, 0.08f), Paint(id, colour));
+                Take(drive, id, drive);
+            }
+
+            Look("Monitor", "Monitor", "Read the monitor", "").details = "USB RECOVERY ORDER\n\nBlue  >  Red  >  Green";
+
+            var cabinet = Empty("Cabinet", Marker("Cabinet").position).AddComponent<UsbCabinet>();
+            cabinet.order = new[] { Item("UsbBlue"), Item("UsbRed"), Item("UsbGreen") };
+            cabinet.leaf = Part("CabinetDoor");
+            var laptop = Prop("Laptop", new Vector3(5.34f, 0.84f, 3.25f), new Vector3(0.34f, 0.05f, 0.46f), Paint("Laptop", "9AA3AE"));
+            var take = Take(laptop, "Laptop", laptop);
+            take.requiresFlag = "cabinet_open";
+            take.takenLine = "My laptop! The project is still on it. Now to get out of here.";
+
+            var door = Doorway("ExitDoor", "ExitDoor", new Vector3(-6f, 0f, 2.84f), 90f, 1.2f);
+            door.requiresFlag = "took:Laptop";
+            door.lockedLine = "I'm not leaving without my laptop.";
+            Exit(new Vector3(-6.15f, 1f, 2.84f), new Vector3(0.3f, 2f, 1.2f), Scenes[3]).required = Item("Laptop");
+
+            // Not the environment's Spawn: that is in the guard's line, and a player standing there was caught in 12 s.
+            spawned.transform.position = new Vector3(-2.8f, 0.02f, -3.9f);
+            spawned.view.Place();
+
+            Hiding();
+            Guard(16f, 4, spawned);
+            Save(Scenes[2]);
+        }
+
+        static void Gate()
+        {
+            Open("Ground", out var spawned);
+            var info = Info("Level 4: The main gate",
+                "Outside at last. Only the main gate left, and the guard is in a hurry.",
+                Step("took:GateKey", "Find the key to the main gate.", "Look on the window sill of the security room."),
+                Step("Gate", "Open the main gate.", "Select the gate key, then use the gate."),
+                Step("", "Walk out.", "Through the gate and into the street."));
+            info.ending = "Hamza is waiting outside. \"I moved it to the lab to charge it. The clues were so you'd " +
+                          "learn to keep a backup!\"";
+
+            var key = Prop("GateKey", Marker("GateKey").position + Vector3.up * 0.02f, new Vector3(0.22f, 0.04f, 0.09f),
+                Paint("Brass", "C9A227"));
+            Take(key, "GateKey", key).takenLine = "The gate key, left on the sill.";
+
+            var gate = Doorway("Gate", "Gate", new Vector3(0f, 0f, 14f), 0f, 3.3f);
+            gate.key = Item("GateKey");
+            gate.lockedLine = "The main gate is locked. The security room might have the key.";
+            Exit(new Vector3(0f, 1f, 16f), new Vector3(6f, 2f, 1f), "").required = Item("Laptop");
+
+            var hamza = (GameObject)PrefabUtility.InstantiatePrefab(
+                AssetDatabase.LoadAssetAtPath<GameObject>(AssetStore.Root + "/Prefabs/Character.prefab"));
+            hamza.name = "Hamza";
+            hamza.transform.SetPositionAndRotation(Marker("Hamza").position, Marker("Hamza").rotation);
+            Dress(hamza, "Outfit_Kurtaandjeans", "OutfitColour_Maroon", "Waistcoat_None", "Hair_Curly",
+                "Beard_Cleanshaven", "Eyewear_Squareglasses");
+
+            Hiding();
+            Guard(12f, 4, spawned);
+            Save(Scenes[3]);
+        }
+
+        // ---- shared pieces ----
+
+        static void Open(string prefab, out PlayerController spawned)
+        {
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var asset = AssetDatabase.LoadAssetAtPath<GameObject>($"{AssetStore.Root}/Prefabs/Environments/{prefab}.prefab");
+            environment = ((GameObject)PrefabUtility.InstantiatePrefab(asset)).transform;
+            var spawn = Marker("Spawn");
+            spawned = ProjectBuilder.AddPlayer(player, spawn.position, spawn.eulerAngles.y);
+        }
+
+        static void Save(string scene) => ProjectBuilder.SaveScene(scene);
+
+        static Transform Part(string name) =>
+            environment.Find(name) ?? throw new System.InvalidOperationException($"{environment.name} has no '{name}'.");
+
+        static Transform Marker(string name) => Part("Markers/" + name);
+
+        static ItemDefinition Item(string id) =>
+            AssetDatabase.LoadAssetAtPath<ItemDefinition>($"{AssetStore.Root}/Resources/Items/{id}.asset");
+
+        static Material Paint(string name, string hex) => AssetStore.Material("Level" + name, AssetStore.Hex(hex), 0.4f);
+
+        static GameObject Empty(string name, Vector3 position)
+        {
+            var go = new GameObject(name);
+            go.transform.position = position;
+            return go;
+        }
+
+        // A small object to pick up. No collider: it never gets in anyone's way.
+        static GameObject Prop(string name, Vector3 position, Vector3 size, Material material)
+        {
+            var box = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            box.name = name;
+            box.transform.position = position;
+            box.transform.localScale = size;
+            box.GetComponent<Renderer>().sharedMaterial = material;
+            Object.DestroyImmediate(box.GetComponent<Collider>());
+            return box;
+        }
+
+        static Pickup Take(GameObject on, string item, GameObject visual = null)
+        {
+            var pickup = on.AddComponent<Pickup>();
+            pickup.item = Item(item);
+            pickup.visual = visual;
+            return pickup;
+        }
+
+        static Inspectable Look(string name, string marker, string label, string line)
+        {
+            var look = Empty(name, Marker(marker).position).AddComponent<Inspectable>();
+            look.label = label;
+            look.line = line;
+            return look;
+        }
+
+        static LevelInfo.Step Step(string flag, string objective, string hint) =>
+            new() { flag = flag, objective = objective, hint = hint };
+
+        static LevelInfo Info(string title, string intro, params LevelInfo.Step[] steps)
+        {
+            var info = new GameObject("Level").AddComponent<LevelInfo>();
+            info.title = title;
+            info.intro = intro;
+            info.steps = steps;
+            return info;
+        }
+
+        // The environment has the leaf; this adds the lock and the area from which it can be used.
+        static Door Doorway(string name, string leaf, Vector3 position, float yaw, float width)
+        {
+            var root = Empty(name + " Lock", position);
+            root.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            var reach = root.AddComponent<BoxCollider>();
+            reach.isTrigger = true;
+            reach.center = new Vector3(0f, 1.1f, 0f);
+            reach.size = new Vector3(width, 2.2f, 0.3f);
+            var door = root.AddComponent<Door>();
+            door.leaf = Part(leaf);
+            door.openFlag = name;
+            return door;
+        }
+
+        static ExitZone Exit(Vector3 position, Vector3 size, string next)
+        {
+            var root = Empty("Exit", position);
+            var area = root.AddComponent<BoxCollider>();
+            area.isTrigger = true;
+            area.size = size;
+            var exit = root.AddComponent<ExitZone>();
+            exit.nextScene = next;
+            return exit;
+        }
+
+        static void Hiding()
+        {
+            foreach (var marker in new[] { "Hide_1", "Hide_2" })
+            {
+                var spot = Empty(marker, Marker(marker).position).AddComponent<HidingSpot>();
+                spot.hidePoint = Marker(marker);
+                spot.label = "Hide behind the screen";
+            }
+        }
+
+        static void Guard(float cycleSeconds, int points, PlayerController target)
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<GameObject>(AssetStore.Root + "/Prefabs/Guard/Guard.prefab");
+            var guard = ((GameObject)PrefabUtility.InstantiatePrefab(asset)).GetComponent<GuardAI>();
+            guard.waypoints = Enumerable.Range(1, points).Select(i => Marker("Patrol_" + i)).ToArray();
+            guard.cycleSeconds = cycleSeconds;
+            guard.player = target;
+            guard.transform.SetPositionAndRotation(guard.waypoints[0].position, guard.waypoints[0].rotation);
+            guard.gameObject.AddComponent<GuardWatch>().guard = guard;
+            Dress(guard.gameObject, "Outfit_Shirtandjeans", "OutfitColour_Olive", "Waistcoat_None", "Hair_Shortcrop",
+                "Beard_Moustache", "Headwear_Pakol");
+        }
+
+        // The default look with the named choices swapped in.
+        static void Dress(GameObject character, params string[] choices) =>
+            character.AddComponent<Wardrobe>().look = CharacterCustomizationManager.Categories.Select(category =>
+            {
+                var options = CharacterCustomizationManager.Options(category);
+                return options.FirstOrDefault(o => choices.Contains(o.name)) ?? options[0];
+            }).ToArray();
+    }
+}

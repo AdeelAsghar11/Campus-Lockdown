@@ -72,9 +72,12 @@ namespace CampusLockdown
         void Start()
         {
             level = FindAnyObjectByType<LevelInfo>();
-            if (Game.Instance.Notice == null) return;
-            Say(Game.Instance.Notice);
-            Game.Instance.Notice = null;
+            if (Game.Instance.Notice != null)
+            {
+                Say(Game.Instance.Notice);
+                Game.Instance.Notice = null;
+            }
+            else if (level != null && !string.IsNullOrEmpty(level.intro)) Say(level.intro, 7f);
         }
 
         void OnDestroy()
@@ -86,8 +89,9 @@ namespace CampusLockdown
         void ShowResult(bool won)
         {
             var run = Game.Instance.State;
+            string ending = level != null && !string.IsNullOrEmpty(level.ending) ? level.ending : "Time to make a backup.";
             Panels.Result(won,
-                won ? $"Out, with the laptop, and {Clock(run.TimeLeft)} to spare.\nTime to make a backup."
+                won ? $"Out, with the laptop, and {Clock(run.TimeLeft)} to spare.\n{ending}"
                 : run.TimeUp ? "Time's up. The guard's final round has begun."
                 : "Caught for the third time. The night is over.");
         }

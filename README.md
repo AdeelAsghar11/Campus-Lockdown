@@ -16,8 +16,8 @@ Majid wakes up in a dark classroom, his laptop is gone, and the gate is locked.
 
 1. Install Git and [Git LFS](https://git-lfs.com), then `git clone` this repository.
 2. Add the folder in Unity Hub and open it with Unity 6000.7.1f1.
-3. Open `Assets/_Project/Scenes/MainMenu.unity` and press Play. Until the levels are built (see
-   [ROADMAP](ROADMAP.md)), **Play Game** opens a test room: click to capture the mouse, Esc releases it.
+3. Open `Assets/_Project/Scenes/MainMenu.unity`, press Play and choose **Play Game**. Click to capture the mouse,
+   Esc pauses. The game has no sound yet and there is no Windows build yet (see [ROADMAP](ROADMAP.md)).
 
 ## Controls
 
@@ -54,7 +54,7 @@ Assets/_Project/
   Scripts/    runtime code (Core, Player, Character, Gameplay, Guard, UI, Audio)
   Editor/     content builders and the build command
   Tests/      EditMode and PlayMode tests
-  Scenes/     menu and test room; levels later     (generated)
+  Scenes/     menu, four levels and a test room     (generated)
   Art/        materials, meshes, textures          (generated)
   Resources/  settings, items and cosmetics data   (generated)
 Packages/  ProjectSettings/

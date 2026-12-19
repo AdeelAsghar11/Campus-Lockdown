@@ -8,6 +8,7 @@ namespace CampusLockdown
         public ItemDefinition item;
         public string label = "";          // "Take <item>" when empty
         public string requiresFlag = "";
+        public string takenLine = "";      // "Got the <item>." when empty
         public GameObject visual;          // hidden once taken; leave empty for containers
 
         string Taken => "took:" + item.name;
@@ -29,7 +30,7 @@ namespace CampusLockdown
             }
             Run.Set(Taken);
             if (visual) visual.SetActive(false);
-            Say("Got the " + item.title + ".");
+            Say(takenLine != "" ? takenLine : "Got the " + item.title + ".");
         }
     }
 }

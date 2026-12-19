@@ -7,6 +7,10 @@ Live status of each lane: [lanes/core.md](lanes/core.md) and [lanes/world.md](la
 - 2026-12-19 · M1: generated humanoid Majid (shalwar kameez, waistcoat, short beard), third-person controller and
   camera, procedural idle/walk/run/reach/crouch, interaction prompt, `Sandbox` test room.
 - 2026-12-19 · Work split into two lanes that share one folder, with `Tools/agent.ps1` serializing Unity and Git.
+- 2026-12-19 · C1: main menu and data-driven character customization. W1: classroom and corridor.
+- 2026-12-19 · C2, C3: inventory and puzzles, then clock, chances, hints, pause, end screens and checkpoints.
+  W2: computer lab and ground. W3: guard patrol and stealth.
+- 2026-12-19 · C4: the four levels assembled; the story can be played from the menu to the ending.
 
 ## Decisions
 - Generated stylized humanoid and generated geometry/audio: no external assets.

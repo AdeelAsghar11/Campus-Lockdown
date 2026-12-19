@@ -52,6 +52,11 @@ namespace CampusLockdown.Tests
                 else
                 {
                     CheckDoor(room.transform, markers.Find("LabDoor"));
+                    var books = room.transform.Find("Bookshelf 1/LibraryBooks").GetComponent<MeshFilter>().sharedMesh;
+                    Assert.IsNotNull(books);
+                    Assert.Greater(books.vertexCount, 0);
+                    for (int i = 2; i <= 4; i++)
+                        Assert.AreSame(books, room.transform.Find($"Bookshelf {i}/LibraryBooks").GetComponent<MeshFilter>().sharedMesh);
                     var chair = room.transform.Find("Window Chair/Seat");
                     var seat = chair.GetComponent<Renderer>().bounds;
                     var girl = markers.Find("MemoryGirl");

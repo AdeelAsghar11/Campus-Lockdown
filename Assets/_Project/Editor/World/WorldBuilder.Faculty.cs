@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -96,6 +97,14 @@ namespace CampusLockdown.EditorTools
             Wall(root, "West Wall", -8, 0, 12, 90);
             Wall(root, "East Wall South", 8, -2.765f, 6.47f, 90);
             Wall(root, "East Wall North", 8, 4.115f, 3.77f, 90);
+            root.Find("Ceiling").GetComponent<Renderer>().sharedMaterial = libraryCeiling;
+            foreach (Transform section in root)
+            {
+                var plaster = section.Find("Plaster");
+                if (plaster == null) continue;
+                plaster.GetComponent<Renderer>().sharedMaterial = libraryPlaster;
+                section.Find("Painted Dado").GetComponent<Renderer>().sharedMaterial = libraryPlaster;
+            }
             Door(root, "LabDoor", 8, 1.35f, -90, 1.52f);
             var labSign = Group(root, "Lab Wayfinding", new Vector3(7.82f, 2.47f, 1.35f), 90);
             Box(labSign, "Plate", Vector3.zero, new Vector3(1.46f, 0.32f, 0.07f), exitGreen, false);
@@ -105,32 +114,36 @@ namespace CampusLockdown.EditorTools
                 (new Vector3(-6.72f, 0, -2.48f), 90f), (new Vector3(-6.72f, 0, 2.42f), 90f),
                 (new Vector3(2.18f, 0, -2.88f), 0f), (new Vector3(-1.85f, 0, 3.65f), 180f)
             };
+            MeshRenderer bookBatch = null;
             for (int i = 0; i < shelfPlaces.Length; i++)
             {
                 var (position, yaw) = shelfPlaces[i];
                 string name = $"Shelf_{i + 1}";
-                var shelf = Bookcase(root, $"Bookshelf {i + 1}", position, yaw, 1.85f);
+                var shelf = Bookcase(root, $"Bookshelf {i + 1}", position, yaw, 1.85f, libraryTimber);
+                var spines = shelf.Cast<Transform>().Where(t => t.name == "Book Spine").Select(t => t.GetComponent<MeshFilter>()).ToArray();
+                bookBatch = BatchDetails(shelf, "LibraryBooks", spines, bookBatch);
                 SignText(shelf, "Shelf Number", $"SHELF {i + 1}", new Vector3(0, 1.86f, 0.29f), 180, 0.022f, Color.white);
                 Group(markers, name, shelf.TransformPoint(new Vector3(0, 1.12f, 0.34f)), yaw);
             }
 
             var counter = Group(root, "Loan Counter", new Vector3(-1.68f, 0, -4.58f));
             Box(counter, "Base", new Vector3(0, 0.49f, 0), new Vector3(2.55f, 0.98f, 0.63f), dado);
-            Box(counter, "Counter Top", new Vector3(0, 1.01f, 0), new Vector3(2.67f, 0.09f, 0.76f), wood);
+            Box(counter, "Counter Top", new Vector3(0, 1.01f, 0), new Vector3(2.67f, 0.09f, 0.76f), libraryTimber);
             Box(counter, "Counter Label Plate", new Vector3(0, 0.75f, 0.324f), new Vector3(1.22f, 0.22f, 0.026f), trim, false);
             SignText(counter, "Counter Label", "LOANS", new Vector3(0, 0.75f, 0.343f), 180, 0.028f, Color.white);
             Marker(markers, "Photo", -1.2f, 1.07f, -4.40f);
 
-            Table(root, 3.35f, 0.94f, 1.65f, 0.86f, true);
-            Table(root, -0.36f, 4.84f, 1.55f, 0.68f, true);
+            Table(root, 3.35f, 0.94f, 1.65f, 0.86f, true, safety);
+            Table(root, -0.36f, 4.84f, 1.55f, 0.68f, true, bagAlt);
             const float memoryX = 4.85f;
-            Table(root, memoryX, 3.83f, 1.66f, 0.96f, false);
-            Window(root, memoryX, 5.87f, 180);
+            Table(root, memoryX, 3.83f, 1.66f, 0.96f, false, libraryTimber);
+            Window(root, memoryX, 5.87f, 180, creamFrame);
+            Window(root, -0.7f, 5.87f, 180, creamFrame);
             Box(root, "Blue Reading Mat", new Vector3(memoryX, 0.807f, 3.61f), new Vector3(0.63f, 0.014f, 0.39f), bagAlt, false);
             Box(root, "Bookmark", new Vector3(memoryX + 0.35f, 0.818f, 3.65f), new Vector3(0.043f, 0.008f, 0.21f), safety, false);
             var chair = Group(root, "Window Chair", new Vector3(memoryX, 0, 5.10f), 180);
-            Box(chair, "Seat", new Vector3(0, 0.425f, 0), new Vector3(0.47f, 0.07f, 0.46f), wood, false);
-            Box(chair, "Back", new Vector3(0, 0.77f, -0.21f), new Vector3(0.47f, 0.33f, 0.065f), wood, false);
+            Box(chair, "Seat", new Vector3(0, 0.425f, 0), new Vector3(0.47f, 0.07f, 0.46f), libraryTimber, false);
+            Box(chair, "Back", new Vector3(0, 0.77f, -0.21f), new Vector3(0.47f, 0.33f, 0.065f), libraryTimber, false);
             foreach (float x in new[] { -0.18f, 0.18f })
                 Box(chair, "Back Support", new Vector3(x, 0.55f, -0.21f), new Vector3(0.045f, 0.34f, 0.045f), metal, false);
             foreach (float x in new[] { -0.18f, 0.18f })
@@ -149,18 +162,18 @@ namespace CampusLockdown.EditorTools
             Marker(markers, "Patrol_4", 0.22f, 0.02f, -2.6f, -90);
             foreach (float x in new[] { -5f, 0f, 5f })
                 foreach (float z in new[] { -2.9f, 3.5f })
-                    Fixture(root, x, z, 6.4f, 3.4f);
+                    Fixture(root, x, z, 6.4f, 3.4f, panel: true);
             return root.gameObject;
         }
 
-        static Transform Bookcase(Transform parent, string name, Vector3 position, float yaw, float width)
+        static Transform Bookcase(Transform parent, string name, Vector3 position, float yaw, float width, Material timber = null)
         {
             var shelf = Group(parent, name, position, yaw);
-            Box(shelf, "Back", new Vector3(0, 0.96f, -0.24f), new Vector3(width, 1.92f, 0.09f), dado);
+            Box(shelf, "Back", new Vector3(0, 0.96f, -0.24f), new Vector3(width, 1.92f, 0.09f), timber ?? dado);
             foreach (float x in new[] { -width / 2 + 0.055f, width / 2 - 0.055f })
-                Box(shelf, "Upright", new Vector3(x, 0.96f, 0), new Vector3(0.11f, 1.92f, 0.53f), wood);
+                Box(shelf, "Upright", new Vector3(x, 0.96f, 0), new Vector3(0.11f, 1.92f, 0.53f), timber ?? wood);
             for (int row = 0; row < 4; row++)
-                Box(shelf, "Shelf", new Vector3(0, 0.21f + row * 0.48f, 0), new Vector3(width, 0.065f, 0.53f), wood);
+                Box(shelf, "Shelf", new Vector3(0, 0.21f + row * 0.48f, 0), new Vector3(width, 0.065f, 0.53f), timber ?? wood);
             Box(shelf, "Header", new Vector3(0, 1.85f, 0.20f), new Vector3(width, 0.22f, 0.14f), trim, false);
             Material[] covers = { bagAlt, bag, dado, safety };
             for (int row = 0; row < 3; row++)

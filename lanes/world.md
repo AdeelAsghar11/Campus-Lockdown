@@ -3,7 +3,7 @@
 Only Codex edits this file.
 
 ## Status
-**W1–W7 complete.** C8 can assemble the six-level story using the new World prefabs. W8 is next.
+**W1–W8 complete.** W9 is next, with the C8 six-level story available for QA.
 
 ## For the Core lane
 Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`, ...
@@ -13,6 +13,7 @@ No open items.
 ## Resolved items from the Core lane
 - C-1: the complete story playthrough and all environment tests passed after W5. The rebuild retained every marker and opening-part transform and corresponding asset ID.
 - C-2: repeated both Windows self-test launches in order. The first slot displayed Torn note in the corridor, lab, ground and ending captures. The earlier missing label did not reproduce.
+- C-3: Ground now uses the pale stone academic block, signed red brick building and long white block from the campus references. The Library uses pale timber, reading colours, cream window frames and square ceiling lights.
 
 ## Changes
 - W1: `Campus Lockdown > Build World` generates Classroom (10 x 8 m) and Corridor (24 x 5 m) prefabs, shared materials and a lighting profile.
@@ -60,6 +61,11 @@ No open items.
 - Guard follows visible players from 0.4 alert, hears running within 7 m, investigates after three seconds without sight and returns to its route. Guard movement and sight check solid colliders. `Sfx.Music("memory")` plays the warm loop.
 - Reviewed Unity previews of the faculty plates, office, timetable, library and memory table. All 59 existing scene anchor IDs and poses matched the prior snapshot. Automated checks cover exact contract names, capsule access and door openings, running, chase escape, guard reset and catch, camera occlusion and audio. Six-level scene assembly is C8.
 
+- W8 used the owner’s campus photographs to model the academic block’s grey entrance portal and glazed top floor, the red brick Computer Science block’s stepped roof, cream frames and COMSATS Wah Campus sign, and the long white block’s window bands east of the playable boundary. The security booth uses the red brick and cream trim.
+- The Library received pale timber shelving, coloured reading tables, square light panels and a tiled ceiling. Ground facades were merged by material and all four shelves share their book-spine mesh. Ground renderer count fell from 294 to 189 and Library from 247 to 172.
+- Reviewed 1280 × 720 Unity previews of all three exteriors, the Library and the memory table. The pre- and post-W8 snapshots matched all 94 environment anchor IDs and poses and 386 collider placements across the six prefabs. EditMode checks cover facade collision and shared shelf meshes.
+- Paired editor render timing used 130 samples per version and view at 1280 × 720 with a GPU readback after each render. Across five views, median deltas ranged from 0.36 ms faster to 0.22 ms slower. The largest p95 increase was 0.25 ms. These measurements cover prefab renders in the editor. Core has the scene rebuild scheduled for C9.
+
 ## Test results
 
 | Date | Milestone | EditMode | PlayMode | Notes |
@@ -78,6 +84,8 @@ No open items.
 | 2026-12-19 | W6 | 38/38 | 34/34 | Both new loss tests passed in a Windows test player. Rebuilt standalone story and persistence passed. |
 | 2026-12-19 | W7 reconcile | 39/39 | 38/38 | Committed C7 baseline passed |
 | 2026-12-19 | W7 | 45/45 | 43/43 | Includes the existing four-level story and the new environment, stealth and audio tests |
+| 2026-12-19 | W8 reconcile | 45/45 | 46/46 | Retry passed with the concurrent C8 scenes and tests |
+| 2026-12-19 | W8 | 46/46 | 46/46 | Six-level playthrough, route and collider checks passed |
 
 ## Assets added
 
@@ -92,3 +100,4 @@ No open items.
 | Surface textures, detail props and revised light profile | Procedural Unity editor builder | Project-owned | No external textures or photographs |
 | Offices, Library and SecurityCamera | Procedural Unity builder | Project-owned | Uses the shared environment materials and primitives |
 | Memory music and camera sound | Procedural C# synthesis | Project-owned | Generated at runtime |
+| Campus facades, Library shelving and finishes | Procedural Unity builder | Project-owned | Modelled from ignored local references |

@@ -43,6 +43,7 @@ namespace CampusLockdown.EditorTools
             var sign = new Material(Shader.Find("Campus Lockdown/World Text")) { mainTexture = font.material.mainTexture };
             signMaterial = AssetStore.Save(sign, Art, "WorldText.mat");
             PreparePolishMaterials();
+            PrepareCampusMaterials();
             profile = LightingProfile();
 
             SaveEnvironment(Classroom(), "Classroom");
@@ -229,15 +230,17 @@ namespace CampusLockdown.EditorTools
             Box(hinge, "Handle", new Vector3(width - 0.17f, 1.03f, 0.13f), new Vector3(0.17f, 0.05f, 0.12f), trim, false);
         }
 
-        static void Fixture(Transform room, float x, float z, float range, float intensity)
+        static void Fixture(Transform room, float x, float z, float range, float intensity, bool panel = false)
         {
             var fixture = Group(room, "Ceiling Light", new Vector3(x, 3.01f, z));
-            Box(fixture, "Housing", Vector3.zero, new Vector3(1.35f, 0.12f, 0.38f), metal, false);
-            Box(fixture, "Diffuser", new Vector3(0, -0.075f, 0), new Vector3(1.22f, 0.05f, 0.29f), lamp, false);
+            Box(fixture, "Housing", Vector3.zero, panel ? new Vector3(0.98f, 0.12f, 0.98f) : new Vector3(1.35f, 0.12f, 0.38f),
+                panel ? campusWhite : metal, false);
+            Box(fixture, "Diffuser", new Vector3(0, -0.075f, 0), panel ? new Vector3(0.88f, 0.05f, 0.88f) : new Vector3(1.22f, 0.05f, 0.29f),
+                panel ? libraryPanel : lamp, false);
             var light = Group(fixture, "Light", new Vector3(0, -0.22f, 0)).gameObject.AddComponent<Light>();
             light.type = LightType.Spot;
             light.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-            light.color = AssetStore.Hex(x < 0 ? "E2ECFF" : "FFF0D5");
+            light.color = AssetStore.Hex(panel ? "FFF6E5" : x < 0 ? "E2ECFF" : "FFF0D5");
             light.range = range;
             light.spotAngle = 116f;
             light.innerSpotAngle = 82f;
@@ -248,27 +251,27 @@ namespace CampusLockdown.EditorTools
                 light.shadows = LightShadows.Soft;
         }
 
-        static void Window(Transform room, float x, float z, float yaw)
+        static void Window(Transform room, float x, float z, float yaw, Material casing = null)
         {
             var frame = Group(room, "Night Window", new Vector3(x, 1.9f, z), yaw);
-            Box(frame, "Frame", Vector3.zero, new Vector3(2.05f, 1.3f, 0.1f), trim, false);
+            Box(frame, "Frame", Vector3.zero, new Vector3(2.05f, 1.3f, 0.1f), casing ?? trim, false);
             Box(frame, "Glass", new Vector3(0, 0, 0.058f), new Vector3(1.85f, 1.12f, 0.02f), glass, false);
-            Box(frame, "Mullion", new Vector3(0, 0, 0.08f), new Vector3(0.06f, 1.16f, 0.04f), metal, false);
-            Box(frame, "Horizontal Mullion", new Vector3(0, 0.19f, 0.08f), new Vector3(1.85f, 0.05f, 0.04f), metal, false);
-            Box(frame, "Sill", new Vector3(0, -0.65f, 0.14f), new Vector3(2.15f, 0.09f, 0.32f), trim, false);
+            Box(frame, "Mullion", new Vector3(0, 0, 0.08f), new Vector3(0.06f, 1.16f, 0.04f), casing ?? metal, false);
+            Box(frame, "Horizontal Mullion", new Vector3(0, 0.19f, 0.08f), new Vector3(1.85f, 0.05f, 0.04f), casing ?? metal, false);
+            Box(frame, "Sill", new Vector3(0, -0.65f, 0.14f), new Vector3(2.15f, 0.09f, 0.32f), casing ?? trim, false);
         }
 
-        static void Table(Transform room, float x, float z, float width, float depth, bool student)
+        static void Table(Transform room, float x, float z, float width, float depth, bool student, Material finish = null)
         {
             var table = Group(room, student ? "Student Desk" : "Teacher Desk", new Vector3(x, 0, z));
-            Box(table, "Top", new Vector3(0, 0.76f, 0), new Vector3(width, 0.08f, depth), wood);
+            Box(table, "Top", new Vector3(0, 0.76f, 0), new Vector3(width, 0.08f, depth), finish ?? wood);
             foreach (float lx in new[] { -width / 2 + 0.1f, width / 2 - 0.1f })
                 foreach (float lz in new[] { -depth / 2 + 0.1f, depth / 2 - 0.1f })
                     Box(table, "Leg", new Vector3(lx, 0.36f, lz), new Vector3(0.07f, 0.72f, 0.07f), metal);
             if (!student) return;
             var chair = Group(room, "Chair", new Vector3(x, 0, z - 0.77f));
-            Box(chair, "Seat", new Vector3(0, 0.45f, 0), new Vector3(0.47f, 0.07f, 0.46f), wood);
-            Box(chair, "Back", new Vector3(0, 0.77f, -0.21f), new Vector3(0.47f, 0.33f, 0.065f), wood);
+            Box(chair, "Seat", new Vector3(0, 0.45f, 0), new Vector3(0.47f, 0.07f, 0.46f), finish ?? wood);
+            Box(chair, "Back", new Vector3(0, 0.77f, -0.21f), new Vector3(0.47f, 0.33f, 0.065f), finish ?? wood);
             foreach (float lx in new[] { -0.18f, 0.18f })
                 foreach (float lz in new[] { -0.17f, 0.17f })
                     Box(chair, "Chair Leg", new Vector3(lx, 0.21f, lz), new Vector3(0.045f, 0.42f, 0.045f), metal);
@@ -497,33 +500,6 @@ namespace CampusLockdown.EditorTools
             return root.gameObject;
         }
 
-        static void Building(Transform ground, string name, float x, float z)
-        {
-            var building = Group(ground, name, new Vector3(x, 0, z));
-            Box(building, "Building", new Vector3(0, 3.05f, 0), new Vector3(11.5f, 6.1f, 8.2f), brick);
-            Box(building, "Roof", new Vector3(0, 6.19f, 0), new Vector3(11.75f, 0.22f, 8.45f), trim);
-            Box(building, "Storey Band", new Vector3(0, 3.05f, 4.11f), new Vector3(11.5f, 0.18f, 0.11f), wall, false);
-            for (int i = -2; i <= 2; i++)
-                foreach (float y in new[] { 1.75f, 4.55f })
-                {
-                    if (i == 0 && y < 2) continue;
-                    Box(building, "Window Frame", new Vector3(i * 2.05f, y, 4.15f), new Vector3(1.44f, 1.35f, 0.17f), trim, false);
-                    Box(building, "Window", new Vector3(i * 2.05f, y, 4.25f), new Vector3(1.27f, 1.18f, 0.04f), glass, false);
-                    Box(building, "Mullion", new Vector3(i * 2.05f, y, 4.29f), new Vector3(0.055f, 1.2f, 0.025f), trim, false);
-                }
-            foreach (float side in new[] { -1f, 1f })
-                foreach (float wz in new[] { -2.6f, 0, 2.6f })
-                    foreach (float y in new[] { 1.75f, 4.55f })
-                    {
-                        Box(building, "Side Window Frame", new Vector3(side * 5.81f, y, wz), new Vector3(0.12f, 1.35f, 1.4f), trim, false);
-                        Box(building, "Side Window", new Vector3(side * 5.88f, y, wz), new Vector3(0.03f, 1.18f, 1.23f), glass, false);
-                    }
-            Box(building, "Entrance", new Vector3(0, 1.3f, 4.22f), new Vector3(1.7f, 2.6f, 0.2f), wood, false);
-            Box(building, "Awning", new Vector3(0, 2.75f, 4.64f), new Vector3(2.6f, 0.16f, 1.2f), trim);
-            Box(building, "Building Sign", new Vector3(0, 3.48f, 4.22f), new Vector3(3.8f, 0.42f, 0.13f), trim, false);
-            SignText(building, "Building Name", name.ToUpperInvariant(), new Vector3(0, 3.48f, 4.30f), 180, 0.039f, Color.white);
-        }
-
         static void Car(Transform ground, float x, float z, Material paint)
         {
             var car = Group(ground, "Parked Car", new Vector3(x, 0, z));
@@ -588,9 +564,9 @@ namespace CampusLockdown.EditorTools
         static void GuardRoom(Transform ground)
         {
             var room = Group(ground, "Guard Room", new Vector3(8, 0, 10.7f));
-            Box(room, "Building", new Vector3(0, 1.45f, 0), new Vector3(4.4f, 2.9f, 3.4f), wall);
-            Box(room, "Roof", new Vector3(0, 2.97f, 0), new Vector3(4.7f, 0.2f, 3.7f), trim);
-            Box(room, "Window Frame", new Vector3(0, 1.57f, -1.74f), new Vector3(1.76f, 1.04f, 0.1f), trim, false);
+            Box(room, "Building", new Vector3(0, 1.45f, 0), new Vector3(4.4f, 2.9f, 3.4f), redMasonry);
+            Box(room, "Roof", new Vector3(0, 2.97f, 0), new Vector3(4.7f, 0.2f, 3.7f), creamFrame);
+            Box(room, "Window Frame", new Vector3(0, 1.57f, -1.74f), new Vector3(1.76f, 1.04f, 0.1f), creamFrame, false);
             Box(room, "Window Glass", new Vector3(0, 1.57f, -1.81f), new Vector3(1.54f, 0.84f, 0.03f), glass, false);
             Box(room, "Window Sill", new Vector3(0, 1.06f, -1.93f), new Vector3(1.82f, 0.14f, 0.4f), wood);
             Box(room, "Guard Room Sign", new Vector3(0, 2.48f, -1.79f), new Vector3(2.5f, 0.32f, 0.12f), trim, false);
@@ -646,8 +622,9 @@ namespace CampusLockdown.EditorTools
                 Box(root, "Parking Line", new Vector3(-16.5f + i * 3, 0.028f, 5.3f), new Vector3(0.09f, 0.01f, 5.3f), paper, false);
             Car(root, -15, 5.3f, carPaint);
             Car(root, -9, 5.3f, bag);
-            Building(root, "Academic Block", -12, -7.9f);
-            Building(root, "Computer Science", 12, -7.9f);
+            AcademicBlock(root);
+            BrickBlock(root);
+            WhiteBlock(root);
             GuardRoom(root);
 
             foreach (float x in new[] { -17.5f, 17.5f })

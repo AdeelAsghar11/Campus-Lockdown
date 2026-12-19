@@ -12,6 +12,30 @@ namespace CampusLockdown.Tests
         static readonly Vector3 Offset = new Vector3(1000, 0, 0);
         static readonly Vector2Int[] Directions = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
+        [Test]
+        public void CampusFacadesKeepTheOriginalBuildingCollision()
+        {
+            var ground = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Environments/Ground.prefab").transform;
+            var academic = ground.Find("Academic Block");
+            var stone = academic.Find("StoneAcademicFacade").GetComponent<MeshRenderer>();
+            Assert.IsTrue(System.Array.Exists(stone.sharedMaterials, material => material.name == "CampusGlazing"));
+            Assert.IsTrue(System.Array.Exists(stone.sharedMaterials, material => material.name == "CampusPortal"));
+
+            var brick = ground.Find("Computer Science");
+            Assert.AreEqual("COMSATS\nWah Campus", brick.Find("Campus Sign Elevation/Campus Name").GetComponent<TextMesh>().text);
+            foreach (var block in new[] { academic, brick })
+            {
+                CollectionAssert.AreEquivalent(new[] { "Building", "Roof", "Awning" },
+                    System.Array.ConvertAll(block.GetComponentsInChildren<Collider>(), c => c.name));
+                Assert.AreEqual(new Vector3(11.5f, 6.1f, 8.2f), block.Find("Building").localScale);
+            }
+
+            var whiteBlock = ground.Find("White Academic Block");
+            Assert.IsEmpty(whiteBlock.GetComponentsInChildren<Collider>());
+            foreach (var renderer in whiteBlock.GetComponentsInChildren<Renderer>())
+                Assert.Greater(renderer.bounds.min.x, 20.17f, renderer.name);
+        }
+
         [TestCase("Classroom", 10, 8, "Spawn,Note,Bag_1,Bag_2,Bag_3,Door")]
         [TestCase("Corridor", 24, 5, "Spawn,NoticeBoard,RoomPlate,Poster,Locker,Keypad,LabDoor,Hide_1,Hide_2,Patrol_1,Patrol_2,Patrol_3,Patrol_4,Patrol_5")]
         [TestCase("Lab", 12, 10, "Spawn,Monitor,Usb_Red,Usb_Green,Usb_Blue,Cabinet,ExitDoor,Hide_1,Hide_2,Patrol_1,Patrol_2,Patrol_3,Patrol_4")]

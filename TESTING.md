@@ -34,6 +34,7 @@ World-lane runs are listed in `lanes/world.md`.
 
 | Date | Milestone | EditMode | PlayMode | Notes |
 |---|---|---|---|---|
+| 2026-12-20 | Menu and love themes | 47/47 pass | 47/47 pass | Themes checked for length, loudness, clipping and loop seam; built game self-test passed twice. Nobody has listened to them in the game. |
 | 2026-12-19 | C8 | 45/45 pass | 46/46 pass | Six levels walked from the menu to the ending; the built game did the same twice with all five photos (guard and camera off). Both new levels safe to stand at the start for 30 s. Renders reviewed; not played by hand. |
 | 2026-12-19 | C7 | 39/39 pass | 38/38 pass | Built game played menu to ending twice with this run's codes and all photos (guard off). Memory scene checked by test and render, not seen in play. Not played by hand. |
 | 2026-12-19 | W6 | 38/38 pass | 34/34 pass | Win and both loss paths in the Windows build (see `lanes/world.md`) |

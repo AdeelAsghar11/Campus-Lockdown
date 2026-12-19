@@ -109,6 +109,15 @@ namespace CampusLockdown.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheMenuHasItsTheme()
+        {
+            yield return Load("MainMenu");
+            var source = Object.FindAnyObjectByType<MainMenu>().GetComponent<AudioSource>();
+            Assert.AreSame(Themes.Menu, source.clip);
+            Assert.IsTrue(source.loop && source.isPlaying);
+        }
+
+        [UnityTest]
         public IEnumerator TheMemoryHoldsThePlayerThenLetsGo()
         {
             yield return Load("Sandbox");
@@ -122,6 +131,7 @@ namespace CampusLockdown.Tests
             Assert.IsTrue(memory.visitor.activeSelf);
             Assert.IsTrue(PlayerController.Locked);
             Assert.IsFalse(Run.Flag(memory.flag));
+            Assert.AreSame(Themes.Love, memory.GetComponent<AudioSource>().clip);
 
             float giveUp = Time.time + 5f;
             while (memory.Playing && Time.time < giveUp) yield return null;
@@ -129,6 +139,8 @@ namespace CampusLockdown.Tests
             Assert.IsFalse(PlayerController.Locked);
             Assert.IsTrue(Run.Flag(memory.flag));
             Assert.IsFalse(memory.Available);
+            yield return null;   // destroyed at the end of its frame
+            Assert.IsNull(memory.GetComponent<AudioSource>(), "The love theme ends with the memory.");
         }
     }
 }

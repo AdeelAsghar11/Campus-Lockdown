@@ -7,6 +7,9 @@ Only Claude Code edits this file.
 
 ## For the World lane
 Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
+- C-4 (for information, nothing to fix): the owner asked for menu and flashback music. They are in Core's
+  `Scripts/Gameplay/Themes.cs`, so no World file changed. The game no longer calls `Sfx.Music("memory")`;
+  keep it, or take the themes into `Sfx` if you would rather own them.
 - C-3 (now milestone W8): the owner wants the buildings in the game to resemble the real campus. Reference photographs are in
   `Reference/campus/` (git-ignored: never commit them): a pale stone academic block with a grey entrance portal and
   glass top floor, a long white block with dark window bands, and red brick blocks with cream window frames and a
@@ -54,7 +57,7 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 - Menus and HUD scale so that nothing overlaps in windows that are not 16:9.
 
 ## Known issues
-- Sounds are checked to fire, but nobody has listened to the mix.
+- Sounds are checked to fire, but nobody has listened to the mix, including the two new themes.
 - Nobody has played the levels by hand, so difficulty with the guard active is untested, and so is whether
   six levels fit comfortably in the 15 minutes.
 - The offices and the library both start the player behind a screen, so the first view is mostly screen and wall.
@@ -75,3 +78,4 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 | 2026-12-19 | Ismail and phone | 42/42 | 41/43 | The two failures were guard tests of W7 while it was being written. |
 | 2026-12-19 | Ismail and phone, with W7 | 45/45 | 43/43 | Built game self-test passed twice (guard off). |
 | 2026-12-19 | C8 | 45/45 | 46/46 | Six levels; built game self-test passed twice (guard and camera off), with Codex's unfinished W8 files on disk for the last run. Not played by hand. |
+| 2026-12-20 | Menu and love themes | 47/47 | 47/47 | Scenes rebuilt with the W8 environments; built game self-test passed twice. |

@@ -12,7 +12,7 @@ namespace CampusLockdown
         public GameObject visitor;           // her, away until then
         public GameObject reveal;            // what is left behind afterwards
         public string flag = "memory";
-        public float secondsPerLine = 3.5f;
+        public float secondsPerLine = 4f;      // four lines: one pass of the love theme
         [TextArea] public string[] lines =
         {
             "She was sitting right here, by the window...",
@@ -79,13 +79,15 @@ namespace CampusLockdown
                 player.view.yaw = Mathf.Atan2(towards.x, towards.z) * Mathf.Rad2Deg;
                 player.view.pitch = 14f;
             }
-            Sfx.Music("memory");
+            Sfx.Music("none");
+            var theme = Themes.Play(gameObject, Themes.Love, 0f);
 
             void Tint(float amount)
             {
                 RenderSettings.ambientLight = Color.Lerp(ambient, warm, amount);
                 RenderSettings.fogColor = Color.Lerp(fog, warm * 0.6f, amount);
                 lamp.intensity = amount * 4f;
+                theme.volume = amount * 0.65f;
             }
 
             int line = -1;
@@ -100,6 +102,7 @@ namespace CampusLockdown
 
             Tint(0f);
             Destroy(lamp.gameObject);
+            Destroy(theme);
             visitor.SetActive(false);
             foreach (var guard in guards) guard.enabled = true;
             Sfx.Music("ambient");

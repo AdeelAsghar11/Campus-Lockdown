@@ -26,4 +26,5 @@ Add a row (source URL, creator, licence, purpose, changes) before committing any
 | NightSky and WorldText | Project-generated sky material and shader | Project-owned | Built-in procedural sky shader and font atlas |
 | Guard prefab and torch | Shared character rig and procedural Unity builder | Project-owned | Uses existing World materials |
 | Synthesized sound effects, ambient, ending, suspense and heartbeat | Procedural C# synthesis | Project-owned | Generated at runtime; no imported audio |
+| Menu theme and love theme | Original tunes, procedural C# synthesis (`Themes.cs`) | Project-owned | Generated at runtime; no samples or existing songs |
 | Surface textures, detail props and revised light profile | Procedural Unity editor builder | Project-owned | No external textures or photographs |

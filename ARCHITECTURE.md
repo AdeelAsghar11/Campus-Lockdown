@@ -11,23 +11,27 @@ are built in milestones C1 (menu, done) and C4 (levels).
 
 ## State
 
-- `RunState` — plain C#: time, chances, hints, inventory, flags, checkpoint snapshot. No Unity dependency, so it
-  is unit-tested directly.
-- `Game` — created before the first scene, survives loads; ticks the timer, loads levels, handles caught, win and lose.
-- `LevelInfo` — per scene: title and ordered steps (flag, objective, hint).
+- `RunState` — plain C#: clock, six-slot inventory (item ids), selection and progress flags. No Unity dependency,
+  so it is unit-tested directly. Chances, hints and the checkpoint arrive in C3.
+- `Game` — created before the first scene, survives loads; ticks the clock, applies the wrong-answer penalty and
+  raises `Finished(won)`. A gameplay scene starts a run if none is running; the main menu stops it.
+- `GameSettings` — `Resources/GameSettings.asset`, the tunable numbers.
 
-Flags (strings such as `read_note`, `lab_unlocked`) are the only link between puzzles, hints and doors.
+Flags are the only link between puzzles and doors. Interactables read them on `Start`, so restoring flags and
+reloading a scene restores it.
 
 ## Gameplay components
 
-`Interactable` (prompt + `Interact`) and its subclasses: `Inspectable`, `Pickup`, `Door`, `Keypad`,
-`UsbCabinet`, `HidingSpot`. `ExitZone` is a trigger. `GuardAI` patrols waypoints and reports to `Game`.
-A new interaction type is one new subclass.
+`Interactable` (prompt + `Interact`; its own collider is the reach area) and its subclasses: `Inspectable`,
+`Pickup`, `Door`, `Keypad`, `UsbCabinet`, `HidingSpot`. `ExitZone` is a trigger that loads `nextScene`, or wins
+when that is empty. `GuardAI` (World) patrols waypoints. A new interaction type is one new subclass.
+
+Items are `ItemDefinition` assets in `Resources/Items`; the asset name is the id.
 
 ## UI and audio
 
-`UI` helpers build uGUI in code. `Hud` draws gameplay UI and panels; `MainMenu` and `CustomizationScreen` draw the
-menus. `Sfx` synthesizes all sounds at runtime.
+`UiKit` builds uGUI in code. `Hud` draws the prompt, messages and inventory bar; `GamePanels` draws the close-up,
+keypad and USB panels; `MainMenu` and `CustomizationScreen` draw the menus. `Sfx` (World) synthesizes all sounds.
 
 ## Character and customization
 
@@ -59,7 +63,7 @@ PlayerPrefs: `appearance` (JSON), `volume`, `sensitivity`, `invertY`. A run is n
 
 ## Extensibility
 
-New level: add a builder method and append the scene name to `Game.Levels`. New item: add an `ItemDefinition`.
+New level: add a builder method and point the previous `ExitZone.nextScene` at it. New item: add an `ItemDefinition`.
 New cosmetic: an asset. New puzzle: an `Interactable` that sets a flag.
 
 ## Contracts between lanes

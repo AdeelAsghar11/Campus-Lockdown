@@ -55,6 +55,15 @@ namespace CampusLockdown
             return rect;
         }
 
+        /// <summary>A dark box in the middle of its parent.</summary>
+        public static RectTransform Box(RectTransform parent, Vector2 size)
+        {
+            var go = new GameObject("Box", typeof(Image));
+            go.transform.SetParent(parent, false);
+            go.GetComponent<Image>().color = new Color(0.04f, 0.05f, 0.09f, 0.94f);
+            return Place((RectTransform)go.transform, new Vector2(0.5f, 0.5f), Vector2.zero, size);
+        }
+
         /// <summary>The GameObject is named "Button:name" (the text by default).</summary>
         public static Button Button(RectTransform parent, string text, Vector2 anchor, Vector2 offset, Vector2 size,
             Action click, string name = null)

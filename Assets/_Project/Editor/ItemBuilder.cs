@@ -1,0 +1,35 @@
+using UnityEditor;
+using UnityEngine;
+
+namespace CampusLockdown.EditorTools
+{
+    /// <summary>The story's items, and the settings asset the first time.</summary>
+    public static class ItemBuilder
+    {
+        public static void Build()
+        {
+            void Item(string id, string title, string description, string colour = "FFFFFF")
+            {
+                var item = ScriptableObject.CreateInstance<ItemDefinition>();
+                item.title = title;
+                item.description = description;
+                item.colour = AssetStore.Hex(colour);
+                AssetStore.Save(item, "Resources/Items", id + ".asset");
+            }
+            Item("TornNote", "Torn note", "\"Your laptop is safe where code opens the way.\"");
+            Item("ClassroomKey", "Room key", "A small key. The tag says CLASSROOM.");
+            Item("IdCard", "ID card", "A staff ID card. The keypad by the lab reads these.");
+            Item("UsbRed", "Red drive", "A red USB drive.", "FF6B6B");
+            Item("UsbGreen", "Green drive", "A green USB drive.", "6BE08A");
+            Item("UsbBlue", "Blue drive", "A blue USB drive.", "6BB4FF");
+            Item("Laptop", "Laptop", "My laptop. The project is still on it.");
+            Item("GateKey", "Gate key", "A heavy key with a brass tag: MAIN GATE.");
+
+            // Created once: tuned values survive a rebuild.
+            AssetStore.Folder("Resources");
+            string path = AssetStore.Root + "/Resources/GameSettings.asset";
+            if (AssetDatabase.LoadAssetAtPath<GameSettings>(path) == null)
+                AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<GameSettings>(), path);
+        }
+    }
+}

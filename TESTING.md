@@ -22,6 +22,7 @@ Newer results are in `lanes/` until C6 merges them here.
 
 | Date | Milestone | EditMode | PlayMode | Notes |
 |---|---|---|---|---|
+| 2026-12-19 | C2 | 14/14 pass | 17/17 pass | Run rules, every puzzle in the sandbox, number and inventory keys; screenshots reviewed. Not played by hand |
 | 2026-12-19 | M1 | 3/3 pass | 5/5 pass | Screenshots of character and in-game camera reviewed |
 
 M1 covered: valid Humanoid avatar, skinned default outfit, attachment points; walk vs run, walls stop player and

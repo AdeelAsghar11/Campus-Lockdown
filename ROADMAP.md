@@ -48,13 +48,13 @@ Generated Humanoid Majid, third-person controller and camera, procedural animati
 
 ## C2 — Core gameplay systems
 - **Tasks:**
-  - [ ] `RunState`, `Game`, `GameSettings`
-  - [ ] Six-slot inventory and item data
-  - [ ] Inspect, pickup, locked door, keypad, USB cabinet, exit zone
-  - [ ] Inspect, keypad and USB panels; 5 s wrong-answer penalty
+  - [x] `RunState`, `Game`, `GameSettings`
+  - [x] Six-slot inventory and item data
+  - [x] Inspect, pickup, locked door, keypad, USB cabinet, exit zone
+  - [x] Inspect, keypad and USB panels; 5 s wrong-answer penalty
 - **Acceptance:** seventh item refused; wrong answer costs 5 s; right answer unlocks. Proven in the sandbox.
 - **Testing:** EditMode run-state tests; PlayMode interaction tests.
-- **Status:** Not started
+- **Status:** Done, proven in the sandbox
 
 ## C3 — Game state and UI
 - **Tasks:**

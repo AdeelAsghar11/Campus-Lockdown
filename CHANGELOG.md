@@ -3,6 +3,7 @@
 Changes of milestones in progress are listed in `lanes/`; Core merges them here.
 
 ## 2026-12-19
+- Added: run clock, six-slot inventory, pickups, locked doors, keypad and USB puzzles, tried in the test room.
 - Added: main menu, How to Play, Settings and character customization with saved appearance.
 - Added: classroom and corridor environments (World lane).
 - Added: Unity URP project, documentation set, Git ignore and LFS rules.

@@ -59,7 +59,7 @@ namespace CampusLockdown.Tests
         [UnityTest]
         public IEnumerator InteractionNeedsToBeCloseAndShowsALine()
         {
-            var crate = Object.FindAnyObjectByType<Inspectable>();
+            var crate = GameObject.Find("Crate").GetComponent<Inspectable>();
             Assert.IsNull(player.Target, "Nothing is in reach at the start.");
             player.Teleport(crate.transform.position + new Vector3(-1.2f, -0.4f, 0f), Quaternion.Euler(0, 90, 0));
             yield return null;

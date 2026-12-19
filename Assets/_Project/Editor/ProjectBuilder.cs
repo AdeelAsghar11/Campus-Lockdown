@@ -14,6 +14,7 @@ namespace CampusLockdown.EditorTools
         {
             var character = CharacterFactory.BuildPrefab();
             var player = BuildPlayer(character);
+            ItemBuilder.Build();
             MenuScene.Build(character);   // saved first, so it is the scene the build starts in
             SandboxScene.Build(player);
             AssetDatabase.SaveAssets();

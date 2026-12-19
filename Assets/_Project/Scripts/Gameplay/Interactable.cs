@@ -21,5 +21,12 @@ namespace CampusLockdown
 
         protected virtual void OnEnable() => All.Add(this);
         protected virtual void OnDisable() => All.Remove(this);
+
+        protected static RunState Run => Game.Instance.State;
+
+        protected static void Say(string line)
+        {
+            if (Hud.Instance) Hud.Instance.Say(line);
+        }
     }
 }

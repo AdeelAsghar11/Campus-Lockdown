@@ -3,7 +3,7 @@
 Only Claude Code edits this file.
 
 ## Status
-**C7 complete** (and with it C6). Next: **C8**, which needs W7.
+**C7 complete** (and with it C6). W7 is in, so next: **C8**.
 
 ## For the World lane
 Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
@@ -67,4 +67,5 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 | 2026-12-19 | C5 | 38/38 pass | 32/32 pass | Built game played menu to ending (guard off) and kept the saved look and volume over a restart. Not played by hand. |
 | 2026-12-19 | Likeness and menu | 38/38 pass | 34/34 pass | Close-up and menu renders reviewed; built game self-test passed. |
 | 2026-12-19 | C7 | 39/39 | 38/38 | Built game played menu to ending twice with this run's codes and all photos (guard off). Memory scene checked by test and render, not seen in play. Not played by hand. |
-| 2026-12-19 | Ismail and phone | 42/42 | 41/43 | The two failures are guard tests of W7 while it was being written. |
+| 2026-12-19 | Ismail and phone | 42/42 | 41/43 | The two failures were guard tests of W7 while it was being written. |
+| 2026-12-19 | Ismail and phone, with W7 | 45/45 | 43/43 | Built game self-test passed twice (guard off). |

@@ -194,15 +194,15 @@ Contracts (prefab names, markers, class signatures) are in `ARCHITECTURE.md` > "
 ## W7 — New places and a smarter guard
 - **Needs:** W6 and the phase 7 contracts in `ARCHITECTURE.md`.
 - **Tasks:**
-  - [ ] `Offices` and `Library` environment prefabs with their markers, name plates and moving parts
-  - [ ] Corridor signs point to the faculty block
-  - [ ] Guard hears running, investigates and chases
-  - [ ] `SecurityCamera` script and prefab
-  - [ ] `memory` music and `camera` sound
+  - [x] `Offices` and `Library` environment prefabs with their markers, name plates and moving parts
+  - [x] Corridor signs point to the faculty block
+  - [x] Guard hears running, investigates and chases
+  - [x] `SecurityCamera` script and prefab
+  - [x] `memory` music and `camera` sound
 - **Acceptance:** every contract name exists; the player capsule reaches every marker; a running player is heard
   and a walking one is not; a chase can be escaped; the four-level story still passes.
 - **Testing:** EditMode marker and collider tests; PlayMode guard, hearing, chase and camera tests.
-- **Status:** Not started
+- **Status:** Done (see `lanes/world.md`)
 
 ## W8 — Campus look
 - **Needs:** W6.

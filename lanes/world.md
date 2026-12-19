@@ -3,7 +3,7 @@
 Only Codex edits this file.
 
 ## Status
-**W1–W3 complete.** Next: **W4**, audio.
+**W1–W4 complete.** Next: **W5**, atmosphere and visual polish.
 
 ## For the Core lane
 Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`, ...
@@ -33,6 +33,12 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 - C4 integration: instantiate Guard, assign the player and ordered `Patrol_1..n` markers, set cycleSeconds to 20/16/12 for Corridor/Lab/Ground respectively, call `ResetPatrol` after any late assignment, read `Alert` for HUD and subscribe `Caught` to the game flow. Core applies the guard uniform using cosmetic data.
 - EditMode verifies the nested prefab, torch and unobstructed patrol loops in Corridor, Lab and Ground. PlayMode exercises cycle timing, reset, alert rates, occlusion, field of view, range, hiding, single caught events and the instantiated prefab's walking and torch tracking.
 
+- W4: `Sfx.Play(name)` provides all nine synthesized effects: click, pickup, unlock, beep, wrong, footstep, caught, victory and gameover.
+- `Sfx.Music("ambient")` plays a seamless night ambience loop; `"ending"` plays a one-shot resolving tune; `"none"` stops music and tension layers. Repeating the same music call preserves the current track.
+- `Sfx.Tension` (0..1) controls the level of a suspense drone and a double-pulse heartbeat during ambient music. Heartbeat rate increases with tension. Music and effects use persistent 2D AudioSources, generated clips are cached on demand, and the existing `Preferences.Volume`/AudioListener master volume controls all output.
+- C5 wiring: call ambient when entering gameplay, ending on victory, none when stopping background music; call Play for corresponding events and assign Tension from the guard alert (reset to zero on entry/restart). No scene audio manager setup is required.
+- EditMode tests check every generated clip for audible, unclipped samples and verify loop boundaries. PlayMode tests check actual playback, persistent host, music modes, clamped tension and master volume changes. Gameplay event wiring and Windows playback are scheduled for C5.
+
 ## Test results
 
 | Date | Milestone | EditMode | PlayMode | Notes |
@@ -43,6 +49,8 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 | 2026-12-19 | W2 | 14/14 | 17/17 | Includes committed C2 tests and all four World environment cases |
 | 2026-12-19 | W3 reconcile | 14/14 | 17/17 | W2 and C2 baseline passed |
 | 2026-12-19 | W3 | 17/17 | 25/25 | Includes C3 and new guard tests |
+| 2026-12-19 | W4 reconcile | 17/17 | 25/25 | W3 and C3 baseline passed |
+| 2026-12-19 | W4 | 34/34 | 29/29 | Audio tests and concurrent C4 tests |
 
 ## Assets added
 
@@ -53,3 +61,4 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 | Lab and Ground geometry, props and materials | Procedural Unity builder | Project-owned | Unity cube, cylinder and sphere primitives |
 | NightSky and WorldText | Project-generated sky material and shader | Project-owned | Built-in procedural sky shader and font atlas |
 | Guard prefab and torch | Shared character rig and procedural Unity builder | Project-owned | Uses existing World materials |
+| Synthesized sound effects, ambient, ending, suspense and heartbeat | Procedural C# synthesis | Project-owned | Generated at runtime; no imported audio |

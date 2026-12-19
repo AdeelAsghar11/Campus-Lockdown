@@ -342,11 +342,11 @@ namespace CampusLockdown.EditorTools
 
             Box(root, "Notice Board Frame", new Vector3(-9.45f, 1.7f, 2.34f), new Vector3(2.1f, 1.24f, 0.12f), trim, false);
             Box(root, "Cork Board", new Vector3(-9.45f, 1.7f, 2.26f), new Vector3(1.95f, 1.1f, 0.05f), wood, false);
-            Box(root, "Notice Paper", new Vector3(-9.95f, 1.7f, 2.22f), new Vector3(0.66f, 0.79f, 0.025f), paper, false);
-            Box(root, "Notice Paper", new Vector3(-8.95f, 1.72f, 2.22f), new Vector3(0.68f, 0.73f, 0.025f), paper, false);
-            SignText(root, "Notice Heading", "CAMPUS NOTICES", new Vector3(-9.45f, 2.13f, 2.19f), 0, 0.027f, Color.black);
-            SignText(root, "Notice Text", "Keep halls\nclear after\nclasses.", new Vector3(-9.95f, 1.72f, 2.20f), 0, 0.021f, Color.black);
-            SignText(root, "Notice Text", "Student\nID required\nin the lab.", new Vector3(-8.95f, 1.72f, 2.20f), 0, 0.021f, Color.black);
+            Box(root, "Notice Paper", new Vector3(-9.95f, 1.63f, 2.22f), new Vector3(0.66f, 0.76f, 0.025f), paper, false);
+            Box(root, "Notice Paper", new Vector3(-8.95f, 1.65f, 2.22f), new Vector3(0.68f, 0.70f, 0.025f), paper, false);
+            SignText(root, "Notice Heading", "CAMPUS NOTICES", new Vector3(-9.45f, 2.13f, 2.19f), 0, 0.024f, Color.black);
+            SignText(root, "Notice Text", "Keep halls\nclear after\nclasses.", new Vector3(-9.95f, 1.64f, 2.20f), 0, 0.021f, Color.black);
+            SignText(root, "Notice Text", "Student\nID required\nin the lab.", new Vector3(-8.95f, 1.64f, 2.20f), 0, 0.021f, Color.black);
             Marker(markers, "NoticeBoard", -9.45f, 1.45f, 2.19f, 180);
 
             Box(root, "Submission Poster", new Vector3(-2.4f, 1.65f, -2.37f), new Vector3(1.25f, 1.35f, 0.035f), paper, false);
@@ -665,6 +665,7 @@ namespace CampusLockdown.EditorTools
             // The playable street ends just past the victory marker.
             Box(root, "Street Edge", new Vector3(0, 1.5f, 17.5f), new Vector3(40, 3, 0.2f), trim)
                 .GetComponent<Renderer>().enabled = false;
+            OutsideStreet(root);
             MainGate(root);
 
             ScreenedBay(root, markers, "Hide_1", new Vector3(-6.2f, 0, 9.9f), -90);

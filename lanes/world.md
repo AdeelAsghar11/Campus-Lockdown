@@ -3,14 +3,17 @@
 Only Codex edits this file.
 
 ## Status
-**W1–W5 complete.** Next: **W6**, independent QA of the Windows build (requires C5).
+**W1–W6 complete.** Independent QA passed. Core C6 has the remaining defects and final build.
 
 ## For the Core lane
 Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`, ...
-- W-2: after W5 lands, regenerate the Core level scenes and Windows player from the final World prefabs before W6 QA. Existing marker and hinge IDs are preserved, but a C5 build made before the final polish update needs a rebuild.
+- W-3 (camera, low): from the main menu choose Play Game with the default look and leave the camera facing the teacher's desk. In the initial classroom view, the camera is pushed close enough that Majid's head covers part of the whiteboard clue. Backing into a corner can produce the same view. Walk forward to restore the usual framing. See the C5 classroom capture.
+- W-4 (character, low): start the classroom with the default waistcoat and look at Majid from behind. The pale top visibly intersects the waistcoat around the shoulders, as noted in C1. This reproduced on the C5 build with the default appearance.
+- W-5 (build tooling, low): after building the Windows test player and rebuilding the standalone, Unity left a local `managedCodeVariant: Standalone: 3` change in `ProjectSettings/ProjectSettings.asset`. Review it during C6. The standalone rebuild reported 251 warnings, predominantly Sentis shader variants. See `Logs/build.txt` and the build output in `Logs/Editor.log`. Both standalone self-tests passed after this rebuild.
 
 ## Resolved items from the Core lane
 - C-1: the complete story playthrough and all environment tests passed after W5. The rebuild retained every marker and opening-part transform and corresponding asset ID.
+- C-2: repeated both Windows self-test launches in order. The first slot displayed Torn note in the corridor, lab, ground and ending captures. The earlier missing label did not reproduce.
 
 ## Changes
 - W1: `Campus Lockdown > Build World` generates Classroom (10 x 8 m) and Corridor (24 x 5 m) prefabs, shared materials and a lighting profile.
@@ -45,6 +48,13 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 - Reviewed 1280 x 720 captures from each assembled level in PlayMode, including close-ups of the note, keypad, USB monitor, gate and key sill. Editor PlayMode at 1100 x 501 sampled 90 frames per level: median 2.2–2.6 ms, p95 2.5–3.2 ms (editor timing, not standalone GPU benchmarking).
 - Retained the verified W5 visual settings after a subsequent optional contrast adjustment could not acquire the Unity lock during Core's Windows build. The optional source adjustments were withdrawn and the one-off screenshot/timing test removed. The last full suite ran against the delivered visuals; the extra retest was blocked by Core's pending player build.
 
+- W6 started from Core commit `7161ced` and its 130 MB Windows build. Independently ran the story and two-launch persistence self-tests. Both returned PASS, and the ending showed YOU ESCAPED with the laptop and Hamza.
+- Fixed (World, visual): finish the story and look beyond Hamza in the win screen. The road ended directly behind him against the sky. Added scenery beyond the playable street edge to carry the road, sidewalk and distant boundary through that view.
+- Fixed (World, visual): enter the corridor and face the notice board by the entrance. The heading overlapped the papers. Adjusted the heading and paper layout while preserving the notice-board interaction position.
+- Added story-scene tests for both loss paths. The active corridor guard took all three chances, the first capture rolled back inventory while the clock kept running, and Restart returned to the classroom. In a separate run, the classroom timer reached zero with all three chances remaining and Main Menu worked. Both cases passed in the editor and a Windows test player built from the story scenes.
+- Regenerated World and rebuilt the Windows standalone with 0 build errors. The Windows story and persistence launches both passed again. The post-fix corridor and ending captures confirm the visual fixes. All 59 recorded scene anchor IDs and poses matched W5.
+- The standalone victory test follows the full route with guard patrol disabled. The Windows loss tests exercise the actual guard and advance the clock to just before expiry to test the real timeout transition. A full hand-playthrough with the guard active and a listening review of the audio mix remain for C6.
+
 ## Test results
 
 | Date | Milestone | EditMode | PlayMode | Notes |
@@ -59,6 +69,8 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 | 2026-12-19 | W4 | 34/34 | 29/29 | Audio tests and concurrent C4 tests |
 | 2026-12-19 | W5 reconcile | 34/34 | 29/29 | W4 and committed C4 baseline passed |
 | 2026-12-19 | W5 | 38/38 | 33/33 | Includes temporary capture/timing case and concurrent C5 sound tests; complete walking playthrough passed |
+| 2026-12-19 | W6 reconcile | 38/38 | 32/32 | Committed C5 baseline; independent Windows story and persistence both passed |
+| 2026-12-19 | W6 | 38/38 | 34/34 | Both new loss tests passed in a Windows test player. Rebuilt standalone story and persistence passed. |
 
 ## Assets added
 

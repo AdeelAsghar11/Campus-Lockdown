@@ -197,7 +197,7 @@ namespace CampusLockdown.EditorTools
             Box(detail, "Directory", new Vector3(-2.5f, 2.13f, 2.36f), new Vector3(2.4f, 0.42f, 0.07f), trim, false);
             SignText(detail, "Directory Label", "COMPUTER LAB  >", new Vector3(-2.5f, 2.13f, 2.314f), 0, 0.036f, Color.white);
             foreach (float x in new[] { -9.95f, -8.95f })
-                Box(detail, "Notice Pin", new Vector3(x, 2.03f, 2.19f), new Vector3(0.046f, 0.046f, 0.024f), safety, false);
+                Box(detail, "Notice Pin", new Vector3(x, 1.94f, 2.19f), new Vector3(0.046f, 0.046f, 0.024f), safety, false);
             for (int i = 7; i <= 10; i++)
             {
                 float x = 0.4f + (i - 7) * 0.62f;
@@ -231,6 +231,20 @@ namespace CampusLockdown.EditorTools
             Box(bench, "Back", new Vector3(0, 0.82f, -0.20f), new Vector3(1.82f, 0.40f, 0.08f), wood);
             foreach (float side in new[] { -0.7f, 0.7f })
                 Box(bench, "Support", new Vector3(side, 0.23f, 0), new Vector3(0.09f, 0.46f, 0.39f), metal);
+        }
+
+        static void OutsideStreet(Transform ground)
+        {
+            // The victory camera can see past the playable street boundary.
+            var street = Group(ground, "Street Backdrop", Vector3.zero);
+            Box(street, "Road", new Vector3(0, 0.01f, 19.5f), new Vector3(66, 0.02f, 4), asphalt, false);
+            Box(street, "Far Sidewalk", new Vector3(0, 0.04f, 22.3f), new Vector3(66, 0.08f, 1.6f), path, false);
+            Box(street, "Verge", new Vector3(0, -0.1f, 32.55f), new Vector3(66, 0.2f, 18.9f), grass, false);
+            for (int i = -5; i <= 5; i++)
+                Box(street, "Lane Marking", new Vector3(i * 4, 0.023f, 18.2f), new Vector3(1.4f, 0.004f, 0.075f), paper, false);
+            Box(street, "Distant Boundary", new Vector3(0, 1.25f, 39), new Vector3(66, 2.5f, 0.4f), brick, false);
+            Box(street, "West Building Silhouette", new Vector3(-16, 3, 39.5f), new Vector3(12, 6, 4), trim, false);
+            Box(street, "East Building Silhouette", new Vector3(15, 4.1f, 40), new Vector3(10, 8.2f, 4), trim, false);
         }
 
         static void PolishGround(Transform ground)

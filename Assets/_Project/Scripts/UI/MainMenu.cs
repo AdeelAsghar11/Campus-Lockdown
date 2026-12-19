@@ -16,7 +16,7 @@ namespace CampusLockdown
         RectTransform main, howToPlay, settings, customize;
         CustomizationScreen customization;
         Button playButton, howToBack, settingsBack;
-        Text volume, sensitivity, invert;
+        Text volume, sensitivity, invert, fullScreen;
 
         void Start()
         {
@@ -97,6 +97,12 @@ namespace CampusLockdown
                 Preferences.InvertY = !Preferences.InvertY;
                 RefreshSettings();
             });
+            fullScreen = UiKit.Stepper(settings, "Full screen", 520, _ =>
+            {
+                // Unity remembers the choice for the next start
+                if (Screen.fullScreen) Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
+                else Screen.SetResolution(Display.main.systemWidth, Display.main.systemHeight, FullScreenMode.FullScreenWindow);
+            });
             settingsBack = Back(settings);
             RefreshSettings();
         }
@@ -122,6 +128,8 @@ namespace CampusLockdown
 
         void Update()
         {
+            // read back each frame: the change takes a frame, and Alt+Enter changes it too
+            if (settings.gameObject.activeSelf) fullScreen.text = Screen.fullScreen ? "On" : "Off";
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame &&
                 !main.gameObject.activeSelf) Show(main);
         }

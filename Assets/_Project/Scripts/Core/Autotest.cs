@@ -75,6 +75,16 @@ namespace CampusLockdown
             Playthrough.Click("Back to Menu");
             Playthrough.Click("Settings");
             Playthrough.Click("Previous Volume");
+            // the full screen switch, and back again
+            for (int i = 0; i < 2; i++)
+            {
+                bool was = Screen.fullScreen;
+                Playthrough.Click("Next Full screen");
+                yield return new WaitForSecondsRealtime(1f);
+                Require(Screen.fullScreen != was, "The full screen switch did nothing.");
+                Shot("screen" + i);
+                yield return null;
+            }
             PlayerPrefs.Save();
         }
 

@@ -35,6 +35,7 @@ On the customization screen, drag the character to turn it.
 | J | Notebook: the clues read so far |
 | Right click | Close a panel / deselect |
 | Esc | Close a panel, or pause |
+| Alt+Enter | Full screen or window (also under Settings) |
 
 Six levels: classroom, corridor, faculty offices, library, computer lab and main gate. The codes, the drive order
 and the shelf with her book are different in every run. Five old photographs are hidden in the levels; the ending

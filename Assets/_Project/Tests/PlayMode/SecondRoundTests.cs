@@ -57,6 +57,19 @@ namespace CampusLockdown.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheLabExitWantsBothTheLaptopAndThePhone()
+        {
+            yield return Load("Level3_Lab");
+            var door = Object.FindObjectsByType<Door>().Single();
+            Run.Set("took:Laptop");
+            door.Interact(null);
+            Assert.IsTrue(door.Available, "opened without the phone");
+            Run.Set("took:Phone");
+            door.Interact(null);
+            Assert.IsFalse(door.Available);
+        }
+
+        [UnityTest]
         public IEnumerator CluesReadAreWrittenInTheNotebook()
         {
             yield return Load("Level2_Corridor");

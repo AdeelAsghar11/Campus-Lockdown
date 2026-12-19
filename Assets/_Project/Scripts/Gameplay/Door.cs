@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 namespace CampusLockdown
@@ -6,7 +7,7 @@ namespace CampusLockdown
     public class Door : Interactable
     {
         public ItemDefinition key;          // must be held; it is used up
-        public string requiresFlag = "";
+        public string requiresFlag = "";   // flags, comma separated: all of them must be set
         public string openFlag = "door";    // unique per door
         public Transform leaf;              // pivot at the hinge
         public float openAngle = 90f;
@@ -24,7 +25,7 @@ namespace CampusLockdown
 
         public override void Interact(PlayerController player)
         {
-            if (requiresFlag != "" && !Run.Flag(requiresFlag))
+            if (requiresFlag != "" && !requiresFlag.Split(',').All(Run.Flag))
             {
                 Remember();
                 Refuse(lockedLine);

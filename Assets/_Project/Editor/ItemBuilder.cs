@@ -23,6 +23,7 @@ namespace CampusLockdown.EditorTools
             Item("UsbGreen", "Green drive", "A green USB drive.", "6BE08A");
             Item("UsbBlue", "Blue drive", "A blue USB drive.", "6BB4FF");
             Item("Laptop", "Laptop", "My laptop. The project is still on it.");
+            Item("Phone", "Phone", "Ismail: \"I'm waiting outside the main gate. Be quick!\"", "9FD8FF");
             Item("GateKey", "Gate key", "A heavy key with a brass tag: MAIN GATE.");
 
             // Created once: tuned values survive a rebuild.

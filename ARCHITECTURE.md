@@ -53,7 +53,7 @@ things happen (`UiKit` buttons, interactables, `Game`, `Hud` for music and guard
   default), slot meshes, or an accessory prefab and attach point, or a material and the colour to give it.
 - `CharacterCustomizationManager` loads the catalog, saves the chosen asset names as JSON in PlayerPrefs, and
   applies a look to any `CharacterRig`. `PlayerController` applies the saved one; other characters stay default.
-- Guard and Hamza are the same rig with different cosmetics, listed in a `Wardrobe` component.
+- Guard and Ismail are the same rig with different cosmetics, listed in a `Wardrobe` component.
 
 **Add a cosmetic:** create an asset in `Resources/Cosmetics` (Create > Campus Lockdown > Cosmetic). No code
 changes, and Rebuild All leaves it alone. A new *category* needs an enum entry and a row title in
@@ -104,7 +104,7 @@ Namespace `CampusLockdown`.
 | Classroom | 10 x 8 m | `Spawn, Note, Bag_1, Bag_2, Bag_3, Door` |
 | Corridor | 24 x 5 m | `Spawn, NoticeBoard, RoomPlate, Poster, Locker, Keypad, LabDoor, Hide_1, Hide_2, Patrol_1..n` |
 | Lab | 12 x 10 m | `Spawn, Monitor, Usb_Red, Usb_Green, Usb_Blue, Cabinet, ExitDoor, Hide_1, Hide_2, Patrol_1..n` |
-| Ground | 40 x 35 m | `Spawn, GateKey, Gate, Exit, Hamza, Hide_1, Hide_2, Patrol_1..n` |
+| Ground | 40 x 35 m | `Spawn, GateKey, Gate, Exit, Hamza` (where Ismail stands)`, Hide_1, Hide_2, Patrol_1..n` |
 
 The props at markers (bags, notice board, keypad body, monitor, cabinet, guard-room window) and the clue text are
 part of the environment; the text values are in `GDD.md`. `Hide_n` is where the crouching player stands, screened

@@ -74,6 +74,10 @@ namespace CampusLockdown
             foreach (var drive in UnityEngine.Object.FindAnyObjectByType<UsbCabinet>().order) Click(drive.title);
             yield return Act("Laptop");
             Check(Run.Has("Laptop"), "The laptop was not recovered.");
+            yield return Walk((4.9f, 1.6f), (4.6f, 1.95f));
+            yield return Act("Phone");
+            Check(Run.Has("Phone") && Hud.Instance.Panels.IsOpen, "The phone did not show its message.");
+            Hud.Instance.Panels.Close();
             yield return Walk((4.9f, 1.6f), (4.9f, -0.85f), (0f, -0.85f), (0f, -3.4f), (-4.9f, -3.4f), (-4.9f, 2.84f));
             yield return Act("ExitDoor Lock");
             yield return Walk((-6.6f, 2.84f));

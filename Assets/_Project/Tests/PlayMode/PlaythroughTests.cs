@@ -40,7 +40,7 @@ namespace CampusLockdown.Tests
         {
             yield return new Playthrough().Story();
             Assert.AreEqual(3, Run.Chances);
-            Assert.IsTrue(Object.FindObjectsByType<Text>().Any(t => t.text.Contains("Hamza")), "The ending is told.");
+            Assert.IsTrue(Object.FindObjectsByType<Text>().Any(t => t.text.Contains("Ismail")), "The ending is told.");
         }
 
         [UnityTest]

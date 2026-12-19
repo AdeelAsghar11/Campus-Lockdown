@@ -3,6 +3,8 @@
 Changes of milestones in progress are listed in `lanes/`; Core merges them here.
 
 ## 2026-12-19
+- Changed: the friend at the gate is Ismail.
+- Added: Majid's phone in the lab, with a message from Ismail; the lab exit needs both phone and laptop.
 - Added: the corridor code and the USB order change every run, and the signs show this run's numbers.
 - Added: a notebook (J) that keeps the clues, and three memory photos counted at the ending.
 - Added: the memory scene and her character, in the test room until the library is built.

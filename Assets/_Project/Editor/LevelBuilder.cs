@@ -29,7 +29,7 @@ namespace CampusLockdown.EditorTools
         {
             Open("Classroom", out var spawned);
             Info("Level 1: The classroom",
-                "9:40 PM. Did I fall asleep? The building is dark... and where is my laptop?",
+                "9:40 PM. Did I fall asleep? The building is dark... and where are my laptop and my phone?",
                 Step("took:TornNote", "Find out what happened to your laptop.", "Something is lying on the teacher's desk."),
                 Step("took:ClassroomKey", "Find the key to the classroom door.", "My own bag. It's the blue one."),
                 Step("ClassroomDoor", "Unlock the door and get out.", "Select the key with its number, then use the door."),
@@ -79,7 +79,7 @@ namespace CampusLockdown.EditorTools
             door.requiresFlag = "lab_unlocked";
             codes.door = door;
             Photo("Photo_Corridor", new Vector3(-7.6f, 1.35f, 2.385f), 0f,
-                "Sports gala. Hamza still says that he won.", pinned: true);
+                "Sports gala. Ismail still says that he won.", pinned: true);
             Exit(new Vector3(8.4f, 1f, -2.65f), new Vector3(1.2f, 2f, 0.3f), Scenes[2]);
 
             Hiding();
@@ -97,6 +97,7 @@ namespace CampusLockdown.EditorTools
                 Step("took:UsbBlue", "Find the three USB drives.", "The blue drive is on a desk on the left, at the back."),
                 Step("cabinet_open", "Open the recovery cabinet.", "The big monitor shows the order to plug them in."),
                 Step("took:Laptop", "Take back your laptop.", "Look inside the open cabinet."),
+                Step("took:Phone", "Find your phone.", "It is on a desk at the back, on the right."),
                 Step("ExitDoor", "Leave by the exit door.", "The door marked EXIT, on the left."),
                 Step("", "Get outside.", "Walk through the open door."));
 
@@ -121,9 +122,25 @@ namespace CampusLockdown.EditorTools
             take.requiresFlag = "cabinet_open";
             take.takenLine = "My laptop! The project is still on it. Now to get out of here.";
 
+            var phone = Empty("Phone", new Vector3(3.95f, 0.82f, 2.45f));
+            phone.transform.rotation = Quaternion.Euler(0f, 25f, 0f);
+            void Slab(Vector3 size, float lift, Material material)
+            {
+                var slab = Prop("Body", Vector3.zero, size, material);
+                slab.transform.SetParent(phone.transform, false);
+                slab.transform.localPosition = new Vector3(0f, lift, 0f);
+            }
+            Slab(new Vector3(0.09f, 0.012f, 0.17f), 0f, Paint("Phone", "15181F"));
+            Slab(new Vector3(0.076f, 0.012f, 0.145f), 0.002f, Paint("PhoneScreen", "9FD8FF"));
+            var found = Take(phone, "Phone", phone);
+            found.takenLine = "My phone! Ismail has sent a message.";
+            found.screen = "New message from Ismail\n\n\"I'm waiting for you outside the main gate. " +
+                           "Be quick! The guard does his final round at ten.\"";
+            found.note = "Ismail is waiting outside the main gate. Be quick.";
+
             var door = Doorway("ExitDoor", "ExitDoor", new Vector3(-6f, 0f, 2.84f), 90f, 1.2f);
-            door.requiresFlag = "took:Laptop";
-            door.lockedLine = "I'm not leaving without my laptop.";
+            door.requiresFlag = "took:Laptop,took:Phone";
+            door.lockedLine = "I'm not leaving without my laptop and my phone.";
             Exit(new Vector3(-6.15f, 1f, 2.84f), new Vector3(0.3f, 2f, 1.2f), Scenes[3]).required = Item("Laptop");
 
             // Not the environment's Spawn: that is in the guard's line, and a player standing there was caught in 12 s.
@@ -143,7 +160,7 @@ namespace CampusLockdown.EditorTools
                 Step("took:GateKey", "Find the key to the main gate.", "Look on the window sill of the security room."),
                 Step("Gate", "Open the main gate.", "Select the gate key, then use the gate."),
                 Step("", "Walk out.", "Through the gate and into the street."));
-            info.ending = "Hamza is waiting outside. \"I moved it to the lab to charge it. The clues were so you'd " +
+            info.ending = "Ismail is waiting outside. \"I moved them to the lab to charge. The clues were so you'd " +
                           "learn to keep a backup!\"";
 
             var key = Prop("GateKey", Marker("GateKey").position + Vector3.up * 0.02f, new Vector3(0.22f, 0.04f, 0.09f),
@@ -155,11 +172,11 @@ namespace CampusLockdown.EditorTools
             gate.lockedLine = "The main gate is locked. The security room might have the key.";
             Exit(new Vector3(0f, 1f, 16f), new Vector3(6f, 2f, 1f), "").required = Item("Laptop");
 
-            var hamza = (GameObject)PrefabUtility.InstantiatePrefab(
+            var ismail = (GameObject)PrefabUtility.InstantiatePrefab(
                 AssetDatabase.LoadAssetAtPath<GameObject>(AssetStore.Root + "/Prefabs/Character.prefab"));
-            hamza.name = "Hamza";
-            hamza.transform.SetPositionAndRotation(Marker("Hamza").position, Marker("Hamza").rotation);
-            Dress(hamza, "Outfit_Kurtaandjeans", "OutfitColour_Maroon", "Waistcoat_None", "Hair_Curly",
+            ismail.name = "Ismail";
+            ismail.transform.SetPositionAndRotation(Marker("Hamza").position, Marker("Hamza").rotation);
+            Dress(ismail, "Outfit_Kurtaandjeans", "OutfitColour_Maroon", "Waistcoat_None", "Hair_Curly",
                 "Beard_Cleanshaven", "Eyewear_Squareglasses");
 
             Hiding();

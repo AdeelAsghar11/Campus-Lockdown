@@ -45,6 +45,7 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 - `agent.ps1` recompiles when a changed script was missed and Unity reports "up_to_date".
 - C7: `Codes` (seeded per run) and `RunCodes`, which rewrites the signs named in the contracts.
 - C7: `Keepsake`, `Memory`, `Prefabs/Visitor.prefab`, notebook on J, `ProceduralAnimator.sitting`.
+- Owner request: the friend is Ismail (the `Hamza` marker keeps its name), and the phone is found in the lab.
 - C7: the walkthrough reads this run's codes and picks up the three photos. It no longer assumes `4179`.
 - The saved look is worn by the player in every scene. `Character.prefab` itself stays default.
 - Menus and HUD scale so that nothing overlaps in windows that are not 16:9.
@@ -66,3 +67,4 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 | 2026-12-19 | C5 | 38/38 pass | 32/32 pass | Built game played menu to ending (guard off) and kept the saved look and volume over a restart. Not played by hand. |
 | 2026-12-19 | Likeness and menu | 38/38 pass | 34/34 pass | Close-up and menu renders reviewed; built game self-test passed. |
 | 2026-12-19 | C7 | 39/39 | 38/38 | Built game played menu to ending twice with this run's codes and all photos (guard off). Memory scene checked by test and render, not seen in play. Not played by hand. |
+| 2026-12-19 | Ismail and phone | 42/42 | 41/43 | The two failures are guard tests of W7 while it was being written. |

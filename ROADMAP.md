@@ -74,7 +74,7 @@ Generated Humanoid Majid, third-person controller and camera, procedural animati
 ## C4 — Level assembly and puzzle progression
 - **Tasks:**
   - [x] Build the four level scenes from environment prefabs, markers and Core interactables
-  - [x] Guard per level (cycle 20, 16, 12 s) with uniform; Hamza at the ending
+  - [x] Guard per level (cycle 20, 16, 12 s) with uniform; Ismail at the ending
   - [x] Note, bag, key; ID card, clues, keypad; USB drives, laptop; gate key, gate, escape
 - **Acceptance:** automated playthrough reaches victory.
 - **Testing:** PlayMode end-to-end test.

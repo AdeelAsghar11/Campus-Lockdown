@@ -4,7 +4,7 @@
 
 Source: the Group 10 proposal (a 2D point-and-click design) plus the owner's brief, which wins where they differ.
 
-Kept from the proposal: story and Hamza twist, four locations, puzzle chain, six-slot inventory, 15:00 timer,
+Kept from the proposal: story and the friend's twist (he is now Ismail), four locations, puzzle chain, six-slot inventory, 15:00 timer,
 three chances, three hints (20 s each), 5 s wrong-answer penalty, alert meter (+25 %/s, −10 %/s), guard cycles
 20/16/12 s, level checkpoints.
 

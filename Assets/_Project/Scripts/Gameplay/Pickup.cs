@@ -10,6 +10,7 @@ namespace CampusLockdown
         public string requiresFlag = "";
         public string takenLine = "";      // "Got the <item>." when empty
         public GameObject visual;          // hidden once taken; leave empty for containers
+        [TextArea] public string screen = "";   // opened as a close-up once taken, like a message
 
         string Taken => "took:" + item.name;
 
@@ -34,6 +35,7 @@ namespace CampusLockdown
             Sfx.Play("pickup");
             if (visual) visual.SetActive(false);
             Say(takenLine != "" ? takenLine : "Got the " + item.title + ".");
+            if (screen != "" && Hud.Instance) Hud.Instance.Panels.Inspect(item.title, screen);
         }
     }
 }

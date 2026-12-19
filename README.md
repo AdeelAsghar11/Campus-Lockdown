@@ -47,6 +47,14 @@ counts the ones found.
 `Builds/Windows/CampusLockdown.exe`. Builds are not committed; to hand the game over, copy the whole
 `Builds/Windows` folder, except `CampusLockdown_BackUpThisFolder_ButDontShipItWithYourGame`.
 
+### Installer
+
+With [Inno Setup 6](https://jrsoftware.org/isinfo.php) installed, build the game first, then compile
+`Tools/installer.iss` (open it and press **Compile**, or run `ISCC.exe Tools\installer.iss`). It writes
+`Builds/Installer/CampusLockdown-Setup.exe`, a single file that installs for the current user without
+administrator rights, with Start menu and desktop shortcuts and an uninstaller. It is not code-signed, so
+Windows may warn about it the first time.
+
 ## Regenerating content
 
 Scenes, prefabs, cosmetics, materials and meshes are produced by editor scripts:

@@ -21,6 +21,7 @@ namespace CampusLockdown
         void Start()
         {
             Game.Instance.Stop();   // the next level starts a new run
+            Sfx.Music("none");
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             UiKit.EventSystem(transform);

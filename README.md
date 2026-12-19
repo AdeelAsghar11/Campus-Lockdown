@@ -17,7 +17,7 @@ Majid wakes up in a dark classroom, his laptop is gone, and the gate is locked.
 1. Install Git and [Git LFS](https://git-lfs.com), then `git clone` this repository.
 2. Add the folder in Unity Hub and open it with Unity 6000.7.1f1.
 3. Open `Assets/_Project/Scenes/MainMenu.unity`, press Play and choose **Play Game**. Click to capture the mouse,
-   Esc pauses. The game has no sound yet and there is no Windows build yet (see [ROADMAP](ROADMAP.md)).
+   Esc pauses.
 
 ## Controls
 
@@ -38,8 +38,9 @@ character to turn it.
 
 ## Build
 
-Planned for milestone C5: **Campus Lockdown > Build Windows**, writing `Builds/Windows/CampusLockdown.exe`
-(not committed).
+**Campus Lockdown > Build Windows** (or `pwsh Tools/agent.ps1 player core`) writes
+`Builds/Windows/CampusLockdown.exe`. Builds are not committed; to hand the game over, copy the whole
+`Builds/Windows` folder, except `CampusLockdown_BackUpThisFolder_ButDontShipItWithYourGame`.
 
 ## Regenerating content
 

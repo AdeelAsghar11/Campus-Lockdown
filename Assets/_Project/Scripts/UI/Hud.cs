@@ -72,6 +72,8 @@ namespace CampusLockdown
         void Start()
         {
             level = FindAnyObjectByType<LevelInfo>();
+            Sfx.Music("ambient");
+            Sfx.Tension = 0f;
             if (Game.Instance.Notice != null)
             {
                 Say(Game.Instance.Notice);
@@ -89,6 +91,8 @@ namespace CampusLockdown
         void ShowResult(bool won)
         {
             var run = Game.Instance.State;
+            Sfx.Music(won ? "ending" : "none");
+            Sfx.Play(won ? "victory" : "gameover");
             string ending = level != null && !string.IsNullOrEmpty(level.ending) ? level.ending : "Time to make a backup.";
             Panels.Result(won,
                 won ? $"Out, with the laptop, and {Clock(run.TimeLeft)} to spare.\n{ending}"
@@ -110,6 +114,7 @@ namespace CampusLockdown
 
         public static void Capture(bool on)
         {
+            on &= !Autotest.Running;
             Cursor.lockState = on ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !on;
         }
@@ -176,6 +181,7 @@ namespace CampusLockdown
             var step = level != null ? level.Current : null;
             objective.text = level == null ? "" : $"{level.title}\n{step?.objective}";
 
+            Sfx.Tension = Time.timeScale > 0f ? Alert : 0f;   // no heartbeat while paused
             meter.gameObject.SetActive(Alert > 0f);
             meterFill.anchorMax = new Vector2(Mathf.Clamp01(Alert), 1f);
 

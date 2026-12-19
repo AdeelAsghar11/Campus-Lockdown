@@ -3,15 +3,17 @@
 Only Claude Code edits this file.
 
 ## Status
-**C4 complete.** Next: **C5**, sound wiring and Windows build (needs World W4).
+**C5 complete.** Next: **C6**, after World W6.
 
 ## For the World lane
 Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
-- C-1: from W5 on, the levels are built on your environments. Keep the names of markers and opening parts, and
-  keep the walking routes in `Tests/PlayMode/PlaythroughTests.cs` clear when adding colliders; run all tests.
+- C-2: for W6, the Windows build is `Builds/Windows/CampusLockdown.exe` (`pwsh Tools/agent.ps1 player world`
+  rebuilds it). The self-test commands are in `TESTING.md`; run its launches one at a time. One early build's
+  screenshots showed no label in the first inventory slot; later builds do. Cause unknown, please watch for it.
 
 ## Resolved items from the World lane
 - W-1: the gameplay camera made by `ProjectBuilder.AddPlayer` now renders post-processing.
+- W-2: level scenes regenerated from the final World prefabs, then the Windows build made from them.
 
 ## Changes
 - C1: main menu (Play, Customize Character, How to Play, Settings, Quit) in `MainMenu.unity`, now the first scene.
@@ -26,11 +28,16 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 - C4: `LevelBuilder` makes the four level scenes; Play Game and Restart start at level 1.
 - C4: `GuardWatch` wires the guard to the HUD and game; `Wardrobe` dresses the guard and Hamza.
 - C4: the lab starts the player at its own point, out of the guard's line.
+- C5: every sound and music cue is wired; the guard's alert drives the tension layer.
+- C5: **Campus Lockdown > Build Windows** and `agent.ps1 player`; the test room is left out of the build.
+- C5: `-autotest` makes the built game play the story and check what survives a restart. The walkthrough is shared
+  with the PlayMode test (`Scripts/Core/Playthrough.cs`).
+- C5: buttons no longer flash white as a screen opens.
 - The saved look is worn by the player in every scene. `Character.prefab` itself stays default.
 - Menus and HUD scale so that nothing overlaps in windows that are not 16:9.
 
 ## Known issues
-- No sound until C5.
+- Sounds are checked to fire, but nobody has listened to the mix.
 - Nobody has played the levels by hand, so difficulty with the guard active is untested.
 - `build core` still rewrites both Core scenes with new internal ids. Harmless, but noisy in diffs.
 - Waistcoat clips slightly where it meets the sleeves.
@@ -45,3 +52,4 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 | 2026-12-19 | C2 | 14/14 pass | 17/17 pass | Sandbox and panels captured in Play mode. Not played by hand. Includes World tests in progress. |
 | 2026-12-19 | C3 | 17/17 pass | 25/25 pass | Win, timeout, caught and restart paths; HUD, pause and end screens captured. Not played by hand. Includes World tests in progress. |
 | 2026-12-19 | C4 | 34/34 pass | 29/29 pass | Playthrough from menu to ending (guard off); guard wiring tested; each level captured; idle start safe for 60 s. Not played by hand. |
+| 2026-12-19 | C5 | 38/38 pass | 32/32 pass | Built game played menu to ending (guard off) and kept the saved look and volume over a restart. Not played by hand. |

@@ -2,10 +2,11 @@
 #   pwsh Tools/agent.ps1 compile
 #   pwsh Tools/agent.ps1 test
 #   pwsh Tools/agent.ps1 build  core|world
+#   pwsh Tools/agent.ps1 player core              (Windows build into Builds/)
 #   pwsh Tools/agent.ps1 eval   core|world script.cs
 #   pwsh Tools/agent.ps1 commit core|world "message" path [path...]
 param(
-    [Parameter(Mandatory)][ValidateSet('compile', 'test', 'build', 'eval', 'commit')][string]$Action,
+    [Parameter(Mandatory)][ValidateSet('compile', 'test', 'build', 'player', 'eval', 'commit')][string]$Action,
     [string]$Lane,
     [string]$Message,   # commit message, or the .cs file for eval
     [Parameter(ValueFromRemainingArguments)][string[]]$Paths
@@ -117,6 +118,31 @@ try {
         $built = Unity 'script', 'eval', '--code', "return UnityEditor.EditorApplication.ExecuteMenuItem(`"$menu`");"
         if (-not $built.success -or -not $built.result) { throw "Build failed or menu missing: $menu" }
         "built: $menu"
+    }
+    if ($Action -eq 'player') {
+        $report = 'Logs/build.txt'
+        Remove-Item $report -ErrorAction Ignore
+        # Queued, because a build takes longer than one request may. On the update tick, because delayCall can
+        # wait for ever in a background editor. A script reload drops the queue, so ask again if the build never
+        # reports that it started.
+        $queue = 'UnityEditor.EditorApplication.CallbackFunction run = null; run = () => { UnityEditor.EditorApplication.update -= run; UnityEditor.EditorApplication.ExecuteMenuItem("Campus Lockdown/Build Windows"); }; UnityEditor.EditorApplication.update += run; return true;'
+        $giveUp = (Get-Date).AddMinutes(30)
+        $asked = 0
+        $askAgain = Get-Date
+        while ($true) {
+            $result = if (Test-Path $report) { Get-Content $report -Raw }
+            if ($result -and $result -ne 'Running') { break }
+            if (-not $result -and (Get-Date) -ge $askAgain) {
+                if ($asked++ -ge 3) { throw 'The build never started.' }
+                try { $null = Unity 'script', 'eval', '--code', $queue } catch { }
+                $askAgain = (Get-Date).AddSeconds(90)
+            }
+            if ((Get-Date) -gt $giveUp) { throw 'The build did not finish in 30 minutes.' }
+            (Get-Item $lock).LastWriteTime = Get-Date   # still ours, however long it takes
+            Start-Sleep 5
+        }
+        "player: $result"
+        if ($result -notlike 'Succeeded*') { throw 'The player build failed.' }
     }
     if ($Action -eq 'eval') {
         Unity 'script', 'eval', '--file', (Resolve-Path $Message).Path | ConvertTo-Json -Depth 8

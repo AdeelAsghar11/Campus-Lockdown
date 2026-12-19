@@ -4,6 +4,18 @@
 `pwsh Tools/agent.ps1 test` compiles and runs every EditMode and PlayMode test in the open editor.
 Core tests sit in `Tests/{EditMode,PlayMode}`, World tests in their `World/` subfolders.
 
+### The built game
+After `pwsh Tools/agent.ps1 player core`, run these one after the other. Each starts the game, which plays by itself,
+writes `PASS` or `FAIL` and screenshots next to the report, and closes. The mouse is left alone.
+
+```
+Builds\Windows\CampusLockdown.exe -autotest C:\temp\run1.txt
+Builds\Windows\CampusLockdown.exe -autotest C:\temp\run2.txt -expect-saved
+```
+
+The first plays the whole story (guard off) and saves a changed look and volume; the second checks they survived
+the restart and puts the previous ones back.
+
 ## Coverage plan
 
 | Area | Method | Lane |
@@ -22,6 +34,7 @@ Newer results are in `lanes/` until C6 merges them here.
 
 | Date | Milestone | EditMode | PlayMode | Notes |
 |---|---|---|---|---|
+| 2026-12-19 | C5 | 38/38 pass | 32/32 pass | Windows build: story menu to ending (guard off), look and volume kept over a restart, screenshots reviewed. Sound not listened to; not played by hand |
 | 2026-12-19 | C4 | 34/34 pass | 29/29 pass | Full playthrough on foot from the menu (guard off), guard wiring per level, level screenshots. Not played by hand |
 | 2026-12-19 | C3 | 17/17 pass | 25/25 pass | Checkpoint, hints, pause, win, timeout, caught, restart; screenshots reviewed. Not played by hand |
 | 2026-12-19 | C2 | 14/14 pass | 17/17 pass | Run rules, every puzzle in the sandbox, number and inventory keys; screenshots reviewed. Not played by hand |

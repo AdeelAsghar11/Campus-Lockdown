@@ -37,7 +37,12 @@ Items are `ItemDefinition` assets in `Resources/Items`; the asset name is the id
 
 `UiKit` builds uGUI in code. `Hud` draws the clock, chances, hints, objective, alert meter (`Hud.Alert`, fed by
 the guard), prompt and inventory bar; `GamePanels` draws the close-up, keypad, USB, pause and end panels;
-`MainMenu` and `CustomizationScreen` draw the menus. `Sfx` (World) synthesizes all sounds.
+`MainMenu` and `CustomizationScreen` draw the menus. `Sfx` (World) synthesizes all sounds; Core calls it where
+things happen (`UiKit` buttons, interactables, `Game`, `Hud` for music and guard tension, footsteps in
+`PlayerController`).
+
+`Playthrough` walks the whole story for the tests; `Autotest` runs it in the built game when started with
+`-autotest`.
 
 ## Character and customization
 

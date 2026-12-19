@@ -25,10 +25,12 @@ namespace CampusLockdown
         {
             if (!Run.Add(item.name))
             {
+                Sfx.Play("wrong");
                 Say("My pockets are full.");
                 return;
             }
             Run.Set(Taken);
+            Sfx.Play("pickup");
             if (visual) visual.SetActive(false);
             Say(takenLine != "" ? takenLine : "Got the " + item.title + ".");
         }

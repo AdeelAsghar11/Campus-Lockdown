@@ -46,7 +46,11 @@ namespace CampusLockdown
 
         public void Stop() => Running = false;
 
-        public void Penalize() => State.Spend(Settings.wrongAnswerPenalty);
+        public void Penalize()
+        {
+            State.Spend(Settings.wrongAnswerPenalty);
+            Sfx.Play("wrong");
+        }
 
         /// <summary>Costs a chance: the level restarts from its checkpoint, or the run is over.</summary>
         public void Caught()
@@ -57,6 +61,7 @@ namespace CampusLockdown
                 Finish(false);
                 return;
             }
+            Sfx.Play("caught");
             Notice = State.Chances == 1 ? "Caught! One chance left." : $"Caught! {State.Chances} chances left.";
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }

@@ -11,6 +11,7 @@ Live status of each lane: [lanes/core.md](lanes/core.md) and [lanes/world.md](la
 - 2026-12-19 · C2, C3: inventory and puzzles, then clock, chances, hints, pause, end screens and checkpoints.
   W2: computer lab and ground. W3: guard patrol and stealth.
 - 2026-12-19 · C4: the four levels assembled; the story can be played from the menu to the ending.
+- 2026-12-19 · C5, W4, W5: sound, visual polish and the Windows build, which plays itself through without errors.
 
 ## Decisions
 - Generated stylized humanoid and generated geometry/audio: no external assets.

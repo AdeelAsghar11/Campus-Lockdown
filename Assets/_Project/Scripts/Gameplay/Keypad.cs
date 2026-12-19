@@ -19,11 +19,13 @@ namespace CampusLockdown
             {
                 if (Run.Selected != card.name)
                 {
+                    Sfx.Play("wrong");
                     Say(lockedLine);
                     return;
                 }
                 Run.Remove(card.name);
                 Run.Set(Swiped);
+                Sfx.Play("beep");
             }
             if (Hud.Instance) Hud.Instance.Panels.Keypad(this);
         }
@@ -31,9 +33,14 @@ namespace CampusLockdown
         /// <summary>A wrong code costs time.</summary>
         public bool Enter(string entry)
         {
-            if (entry == code) Run.Set(unlockFlag);
-            else Game.Instance.Penalize();
-            return entry == code;
+            if (entry != code)
+            {
+                Game.Instance.Penalize();
+                return false;
+            }
+            Run.Set(unlockFlag);
+            Sfx.Play("unlock");
+            return true;
         }
     }
 }

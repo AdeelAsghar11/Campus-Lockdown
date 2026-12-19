@@ -74,7 +74,7 @@ namespace CampusLockdown
                 int d = digit;
                 // 1-9 in rows of three, 0 underneath
                 var at = d == 0 ? new Vector2(0, -540) : new Vector2(((d - 1) % 3 - 1) * 130, -210 - (d - 1) / 3 * 110);
-                UiKit.Button(box, d.ToString(), Top, at, new Vector2(110, 95), () => Press(d));
+                UiKit.Button(box, d.ToString(), Top, at, new Vector2(110, 95), () => Press(d), sound: "");   // Press beeps
             }
             ShowEntry();
         }
@@ -124,6 +124,7 @@ namespace CampusLockdown
 
         void Press(int digit)
         {
+            Sfx.Play("beep");
             entry += digit;
             if (entry.Length < keypad.code.Length)
             {

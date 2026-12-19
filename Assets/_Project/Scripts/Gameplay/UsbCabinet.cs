@@ -22,7 +22,11 @@ namespace CampusLockdown
 
         public override void Interact(PlayerController player)
         {
-            if (!order.All(drive => Run.Has(drive.name))) Say($"It has {order.Length} USB ports. I don't have all the drives.");
+            if (!order.All(drive => Run.Has(drive.name)))
+            {
+                Sfx.Play("wrong");
+                Say($"It has {order.Length} USB ports. I don't have all the drives.");
+            }
             else if (Hud.Instance) Hud.Instance.Panels.Usb(this);
         }
 
@@ -36,6 +40,7 @@ namespace CampusLockdown
             }
             foreach (var drive in order) Run.Remove(drive.name);
             Run.Set(openFlag);
+            Sfx.Play("unlock");
             Swing();
             return true;
         }

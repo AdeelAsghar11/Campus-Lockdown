@@ -26,20 +26,27 @@ namespace CampusLockdown
         {
             if (requiresFlag != "" && !Run.Flag(requiresFlag))
             {
-                Say(lockedLine);
+                Refuse(lockedLine);
                 return;
             }
             if (key != null)
             {
                 if (Run.Selected != key.name)
                 {
-                    Say(Run.Has(key.name) ? "I need the key in my hand." : lockedLine);
+                    Refuse(Run.Has(key.name) ? "I need the key in my hand." : lockedLine);
                     return;
                 }
                 Run.Remove(key.name);
             }
             Run.Set(openFlag);
+            Sfx.Play("unlock");
             Swing();
+        }
+
+        static void Refuse(string line)
+        {
+            Sfx.Play("wrong");
+            Say(line);
         }
 
         void Swing()

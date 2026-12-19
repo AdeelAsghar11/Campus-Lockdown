@@ -66,7 +66,7 @@ namespace CampusLockdown
 
         /// <summary>The GameObject is named "Button:name" (the text by default).</summary>
         public static Button Button(RectTransform parent, string text, Vector2 anchor, Vector2 offset, Vector2 size,
-            Action click, string name = null)
+            Action click, string name = null, string sound = "click")
         {
             var go = new GameObject("Button:" + (name ?? text), typeof(Image), typeof(Button));
             go.transform.SetParent(parent, false);
@@ -77,7 +77,13 @@ namespace CampusLockdown
             colours.highlightedColor = colours.selectedColor = new Color(0.78f, 0.4f, 0.11f);
             colours.pressedColor = new Color(0.55f, 0.28f, 0.08f);
             button.colors = colours;
-            button.onClick.AddListener(() => click());
+            // a new button is white, and would flash while fading to its colour
+            go.GetComponent<Image>().CrossFadeColor(colours.normalColor, 0f, true, true);
+            button.onClick.AddListener(() =>
+            {
+                Sfx.Play(sound);
+                click();
+            });
             Label((RectTransform)go.transform, text, 32, new Vector2(0.5f, 0.5f), Vector2.zero, size);
             return button;
         }

@@ -76,12 +76,12 @@ Generated Humanoid Majid, third-person controller and camera, procedural animati
 
 ## C5 — Sound wiring and Windows build
 - **Tasks:**
-  - [ ] Sounds and music wired to game events
-  - [ ] Windows standalone build
-  - [ ] Automated playthrough inside the built game; persistence across two launches
+  - [x] Sounds and music wired to game events
+  - [x] Windows standalone build
+  - [x] Automated playthrough inside the built game; persistence across two launches
 - **Acceptance:** built game completes the automated playthrough without errors.
 - **Testing:** as above.
-- **Status:** Not started
+- **Status:** Done
 
 ## C6 — Fixes, final build and documents
 - **Tasks:**
@@ -130,20 +130,20 @@ Contracts (prefab names, markers, class signatures) are in `ARCHITECTURE.md` > "
 
 ## W4 — Audio
 - **Tasks:**
-  - [ ] `Sfx.Play` effects (see contract), synthesized in code
-  - [ ] Ambient loop, ending tune, tension and heartbeat
+  - [x] `Sfx.Play` effects (see contract), synthesized in code
+  - [x] Ambient loop, ending tune, tension and heartbeat
 - **Deliverables:** `Scripts/Audio`.
 - **Acceptance:** every contract name produces a sound; respects master volume.
 - **Testing:** EditMode test that each name yields a non-silent clip.
-- **Status:** Not started
+- **Status:** Done (see `lanes/world.md`)
 
 ## W5 — Atmosphere and visual polish
 - **Tasks:**
-  - [ ] Lighting, materials, props and readable interaction cues in the four environments
-  - [ ] Screenshot review of each
+  - [x] Lighting, materials, props and readable interaction cues in the four environments
+  - [x] Screenshot review of each
 - **Acceptance:** rooms readable, interaction points findable, markers unchanged, frame rate steady.
 - **Testing:** all tests still pass; screenshot review.
-- **Status:** Not started
+- **Status:** Done (see `lanes/world.md`)
 
 ## W6 — Independent QA of the build
 - **Tasks:**

@@ -20,7 +20,7 @@ namespace CampusLockdown
         public bool Hidden => Hideout != null;
 
         CharacterController body;
-        float fall;
+        float fall, stride;
         Vector3 beforeHiding;
 
         void Awake() => body = GetComponent<CharacterController>();
@@ -72,12 +72,14 @@ namespace CampusLockdown
             Vector3 before = transform.position;
             body.Move((direction * speed + Vector3.up * fall) * dt);
 
-            if (animator)
-            {
-                Vector3 moved = transform.position - before;
-                moved.y = 0f;
-                animator.speed = moved.magnitude / dt;
-            }
+            Vector3 moved = transform.position - before;
+            moved.y = 0f;
+            if (animator) animator.speed = moved.magnitude / dt;
+
+            stride += moved.magnitude;
+            if (stride < (run ? 1.1f : 0.75f)) return;
+            stride = 0f;
+            Sfx.Play("footstep");
         }
 
         public void Interact()

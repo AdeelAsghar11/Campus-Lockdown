@@ -3,7 +3,7 @@
 Only Claude Code edits this file.
 
 ## Status
-**C7 complete** (and with it C6). W7 is in, so next: **C8**.
+**C8 complete**: the story is six levels. Next for Core: **C9**, which needs W9.
 
 ## For the World lane
 Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
@@ -46,15 +46,20 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 - C7: `Codes` (seeded per run) and `RunCodes`, which rewrites the signs named in the contracts.
 - C7: `Keepsake`, `Memory`, `Prefabs/Visitor.prefab`, notebook on J, `ProceduralAnimator.sitting`.
 - Owner request: the friend is Ismail (the `Hamza` marker keeps its name), and the phone is found in the lab.
+- C8: `Level_Offices` and `Level_Library`; `Codes` also picks the drawer's course code and the shelf with her book.
+- C8: `Keypad` can be a drawer's lock; `GuardWatch` reports what the security camera sees.
+- C8: in the library the player starts at (5.2, -5.2), because the guard's round sees the `Spawn` marker.
 - C7: the walkthrough reads this run's codes and picks up the three photos. It no longer assumes `4179`.
 - The saved look is worn by the player in every scene. `Character.prefab` itself stays default.
 - Menus and HUD scale so that nothing overlaps in windows that are not 16:9.
 
 ## Known issues
 - Sounds are checked to fire, but nobody has listened to the mix.
-- Nobody has played the levels by hand, so difficulty with the guard active is untested.
+- Nobody has played the levels by hand, so difficulty with the guard active is untested, and so is whether
+  six levels fit comfortably in the 15 minutes.
+- The offices and the library both start the player behind a screen, so the first view is mostly screen and wall.
+- The level scenes resolve against the committed World prefabs; rebuild them once W8 is committed (C9).
 - `build core` still rewrites both Core scenes with new internal ids. Harmless, but noisy in diffs.
-- The memory music is silent until W7 adds it.
 
 ## Test results
 
@@ -69,3 +74,4 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 | 2026-12-19 | C7 | 39/39 | 38/38 | Built game played menu to ending twice with this run's codes and all photos (guard off). Memory scene checked by test and render, not seen in play. Not played by hand. |
 | 2026-12-19 | Ismail and phone | 42/42 | 41/43 | The two failures were guard tests of W7 while it was being written. |
 | 2026-12-19 | Ismail and phone, with W7 | 45/45 | 43/43 | Built game self-test passed twice (guard off). |
+| 2026-12-19 | C8 | 45/45 | 46/46 | Six levels; built game self-test passed twice (guard and camera off), with Codex's unfinished W8 files on disk for the last run. Not played by hand. |

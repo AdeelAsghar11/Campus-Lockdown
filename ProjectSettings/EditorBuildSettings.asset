@@ -15,6 +15,12 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Level2_Corridor.unity
     guid: 4f164de16d0dacd448290123c5a2d854
   - enabled: 1
+    path: Assets/_Project/Scenes/Level_Offices.unity
+    guid: 558dc56d814f9ef4b8d37411229a20c0
+  - enabled: 1
+    path: Assets/_Project/Scenes/Level_Library.unity
+    guid: c4d7b6365a270b543ba81ee7e2d9383a
+  - enabled: 1
     path: Assets/_Project/Scenes/Level3_Lab.unity
     guid: 9c46e6a171aecbe4bb50a5f4460fd20e
   - enabled: 1

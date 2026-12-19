@@ -36,8 +36,9 @@ On the customization screen, drag the character to turn it.
 | Right click | Close a panel / deselect |
 | Esc | Close a panel, or pause |
 
-The door codes and the drive order are different in every run. Three old photographs are hidden in the levels;
-the ending counts the ones found.
+Six levels: classroom, corridor, faculty offices, library, computer lab and main gate. The codes, the drive order
+and the shelf with her book are different in every run. Five old photographs are hidden in the levels; the ending
+counts the ones found.
 
 ## Build
 
@@ -58,7 +59,7 @@ Assets/_Project/
   Scripts/    runtime code (Core, Player, Character, Gameplay, Guard, UI, Audio)
   Editor/     content builders and the build command
   Tests/      EditMode and PlayMode tests
-  Scenes/     menu, four levels and a test room     (generated)
+  Scenes/     menu, six levels and a test room     (generated)
   Art/        materials, meshes, textures          (generated)
   Resources/  settings, items and cosmetics data   (generated)
 Packages/  ProjectSettings/

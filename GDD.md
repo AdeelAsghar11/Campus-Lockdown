@@ -3,9 +3,6 @@
 Third-person 3D mystery, puzzle and stealth escape. Single player, 10–15 minutes, rated for everyone
 (no violence). Setting inspired by COMSATS University, Wah Campus, at night.
 
-Levels 3 and 4, and everything under "Added in the second round", are planned (`ROADMAP.md` phases 7 to 9) and
-not in the build yet.
-
 ## Story
 
 It is the night before the final project submission. Majid, a final-year student, dozes off in a classroom and
@@ -48,10 +45,10 @@ Third-person orbit camera with collision. Controls are listed in `README.md`.
 | 5 | Computer lab | Logical ordering | Three coloured USB drives → order shown on a monitor → cabinet → laptop → phone and Ismail's message | 16 s |
 | 6 | Ground and gate | Faster guard | Gate key at the guard-room window → open the gate → walk out | 12 s |
 
-**Corridor code:** the keypad label reads ROOM · DATE · LOCKER. Today: Room **4**, **17** December, locker **9**,
-so **4179**. In the second round all three change every run.
+**Corridor code:** the keypad label reads ROOM · DATE · LOCKER. All three change every run; for example Room **4**,
+**17** December, locker **9** gives **4179**.
 
-**Lab sequence:** today **Blue → Red → Green**. In the second round it changes every run.
+**Lab sequence:** the order of the three drives changes every run.
 
 ## Added in the second round
 

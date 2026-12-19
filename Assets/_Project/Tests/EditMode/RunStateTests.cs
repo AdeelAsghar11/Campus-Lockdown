@@ -14,6 +14,8 @@ namespace CampusLockdown.Tests
                 Assert.AreEqual(codes.Corridor, new Codes(seed).Corridor, "same seed, same code");
                 Assert.AreEqual(4, codes.Corridor.Length);
                 Assert.That(codes.Locker, Is.InRange(7, 9));
+                Assert.That(codes.Course, Is.InRange(100, 999));
+                Assert.That(codes.Shelf, Is.InRange(0, 3));
                 CollectionAssert.AreEquivalent(new[] { 0, 1, 2 }, codes.UsbOrder);
                 seen.Add(codes.Corridor);
             }

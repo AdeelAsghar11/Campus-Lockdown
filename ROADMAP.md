@@ -114,12 +114,12 @@ Generated Humanoid Majid, third-person controller and camera, procedural animati
 ## C8 — Six-level story
 - **Needs:** C7, W7.
 - **Tasks:**
-  - [ ] `Level_Offices` and `Level_Library` with their puzzles, photos, guard and camera
-  - [ ] Story, objectives and hints for six levels; the playthrough walks all of them
-  - [ ] Windows build and self-test
+  - [x] `Level_Offices` and `Level_Library` with their puzzles, photos, guard and camera
+  - [x] Story, objectives and hints for six levels; the playthrough walks all of them
+  - [x] Windows build and self-test
 - **Acceptance:** built game completes the six-level playthrough without errors.
 - **Testing:** PlayMode end-to-end test; built-game self-test.
-- **Status:** Not started
+- **Status:** Done
 
 ## C9 — Fixes, final build and documents
 - **Needs:** W9.

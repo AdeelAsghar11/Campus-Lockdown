@@ -63,9 +63,26 @@ namespace CampusLockdown.Tests
         }
 
         [UnityTest]
+        public IEnumerator ArrivingInTheNewPlacesIsSafeForAWhile()
+        {
+            foreach (var scene in new[] { "Level_Offices", "Level_Library" })
+            {
+                Game.Instance.Stop();
+                yield return SceneManager.LoadSceneAsync(scene);
+                yield return Arrive(scene);
+                for (int frame = 0; frame < 600; frame++) yield return null;   // 30 s, standing still
+                Assert.AreEqual(3, Run.Chances, scene);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator EachLaterLevelHasAFasterGuardWatchingThePlayer()
         {
-            var levels = new[] { ("Level2_Corridor", 20f, 5), ("Level3_Lab", 16f, 4), ("Level4_Gate", 12f, 4) };
+            var levels = new[]
+            {
+                ("Level2_Corridor", 20f, 5), ("Level_Offices", 18f, 4), ("Level_Library", 18f, 4),
+                ("Level3_Lab", 16f, 4), ("Level4_Gate", 12f, 4)
+            };
             foreach (var (scene, cycle, points) in levels)
             {
                 yield return SceneManager.LoadSceneAsync(scene);

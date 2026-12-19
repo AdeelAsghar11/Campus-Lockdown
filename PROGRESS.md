@@ -17,6 +17,7 @@ Live status of each lane: [lanes/core.md](lanes/core.md) and [lanes/world.md](la
 - 2026-12-19 · Second round planned (phases 7 to 9): two new places, harder stealth and puzzles.
 
 - 2026-12-19 · C6, C7: Codex's findings fixed; changing codes, notebook, photos and the memory scene.
+- 2026-12-19 · W7, C8: the faculty offices and the library built and joined into the story, now six levels.
 
 ## Decisions
 - The owner asked for real faculty names on office name plates. Names only: no likeness, words or actions.

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 
 namespace CampusLockdown
@@ -57,7 +58,7 @@ namespace CampusLockdown
             if (book) book.SetActive(true);
 
             // the guard and anything that calls him hold still while Majid is somewhere else
-            var guards = FindObjectsByType<GuardAI>();
+            var guards = FindObjectsByType<GuardAI>().Where(g => g.enabled).ToArray();
             foreach (var guard in guards)
             {
                 guard.ResetPatrol();

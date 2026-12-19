@@ -57,6 +57,52 @@ namespace CampusLockdown
             yield return Act("LabDoor Lock");
             yield return Walk((8.4f, -3.3f));
 
+            yield return Arrive("Level_Offices");
+            // out of the screened bay, past the timetable to the key board
+            yield return Walk((-11.45f, -3.9f), (-11.45f, -2.2f), (-5.3f, -2.2f), (-5.3f, -3.5f));
+            yield return Act("Timetable");
+            yield return Walk((-2.5f, -3.5f));
+            yield return Act("OfficeKey");
+            Hold("OfficeKey");
+            yield return Walk((-2.5f, -2.2f), (3.6f, -2.2f), (3.6f, -0.45f));
+            yield return Act("OfficeDoor Lock");
+            yield return Walk((3.6f, 1.2f), (1.82f, 3.0f));
+            yield return Act("Photo_Offices");
+            yield return Walk((3.9f, 2.5f));
+            yield return Act("Drawer");
+            var drawer = UnityEngine.Object.FindAnyObjectByType<Keypad>();
+            foreach (var digit in drawer.code) Click(digit.ToString());
+            yield return Act("DrawerSearch");
+            Check(Hud.Instance.Panels.IsOpen, "The note in the drawer did not open.");
+            Hud.Instance.Panels.Close();
+            Hold("LibraryKey");
+            yield return Walk((3.6f, 1.2f), (3.6f, -1.82f), (11.2f, -1.82f));
+            yield return Act("LibraryDoor Lock");
+            yield return Walk((12.6f, -1.82f));
+
+            yield return Arrive("Level_Library");
+            // out from behind the screen and along to the loan counter
+            yield return Walk((2.6f, -5.2f), (0.4f, -3.6f), (-1.2f, -3.6f));
+            yield return Act("Photo_Library");
+            var shelf = new[] { (-5.7f, -2.48f), (-5.7f, 2.42f), (2.18f, -1.8f), (-1.85f, 2.6f) }[Run.Codes.Shelf];
+            yield return Walk((-3.5f, 0.2f), shelf);
+            yield return Act("BookSearch");
+            Hold("Book");
+            yield return Walk((-3.5f, 0.2f), (-1f, 2.4f), (4.85f, 2.7f));
+            var memory = UnityEngine.Object.FindAnyObjectByType<Memory>();
+            memory.secondsPerLine = 0.2f;
+            yield return Act("Memory");
+            for (int frame = 0; memory.Playing; frame++)
+            {
+                Check(frame < 2000, "The memory never ended.");
+                yield return null;
+            }
+            yield return Act("LabKey");
+            Hold("LabKey");
+            yield return Walk((7.2f, 1.35f));
+            yield return Act("LabEntry Lock");
+            yield return Walk((8.6f, 1.35f));
+
             yield return Arrive("Level3_Lab");
             yield return Walk((0f, -3.4f), (1.6f, -3.4f), (1.6f, -1.85f));
             yield return Act("Photo_Lab");

@@ -2,9 +2,9 @@
 
 ## Scenes
 
-`MainMenu` (menu and customization) → `Level1_Classroom` → `Level2_Corridor` → `Level3_Lab` → `Level4_Gate`.
-Phase 8 adds `Level_Offices` and `Level_Library` between the corridor and the lab (the older
-scene names stay). Victory and game over are overlays. A level scene holds geometry, lights, a player, a `LevelInfo` and its
+`MainMenu` (menu and customization) → `Level1_Classroom` → `Level2_Corridor` → `Level_Offices` →
+`Level_Library` → `Level3_Lab` → `Level4_Gate` (the older scene names stay, though the lab is now the fifth level).
+Victory and game over are overlays. A level scene holds geometry, lights, a player, a `LevelInfo` and its
 interactables; no managers need wiring.
 
 `Sandbox` is a test room for movement, camera and interaction; it is not part of the story. The scenes above

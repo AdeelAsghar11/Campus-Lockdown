@@ -12,6 +12,14 @@ namespace CampusLockdown
         public Inspectable poster, locker;
         public Door door;
 
+        [Header("Offices")]
+        public Keypad drawer;
+        public Inspectable timetable;
+
+        [Header("Library")]
+        public Pickup book;
+        public Inspectable[] shelves;       // the four places; the book takes the place of one
+
         [Header("Lab")]
         public UsbCabinet cabinet;
         public Inspectable monitor;
@@ -24,6 +32,8 @@ namespace CampusLockdown
             var signs = FindObjectsByType<TextMesh>();
             if (keypad != null) Corridor(codes, signs);
             if (cabinet != null) Lab(codes, signs);
+            if (drawer != null) Offices(codes, signs);
+            if (book != null) Library(codes);
         }
 
         void Corridor(Codes codes, TextMesh[] signs)
@@ -46,6 +56,21 @@ namespace CampusLockdown
             marked.text = codes.Locker.ToString();
             locker.line = $"Locker {codes.Locker}. Someone has circled the number.";
             locker.note = $"The circled locker is number {codes.Locker}.";
+        }
+
+        void Offices(Codes codes, TextMesh[] signs)
+        {
+            drawer.code = codes.Course.ToString();
+            signs.Single(s => s.name == "Course Code").text = "CSC " + codes.Course;
+            timetable.line = $"Faculty timetable. This term's course is CSC {codes.Course}.";
+            timetable.note = $"Timetable: the course is CSC {codes.Course}.";
+        }
+
+        void Library(Codes codes)
+        {
+            var spot = shelves[codes.Shelf];
+            book.transform.position = spot.transform.position;
+            spot.gameObject.SetActive(false);
         }
 
         void Lab(Codes codes, TextMesh[] signs)

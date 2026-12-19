@@ -4,7 +4,7 @@ namespace CampusLockdown
     public class Keepsake : Interactable
     {
         public const string Prefix = "photo:";
-        public const int Total = 3;   // five once the offices and library are in
+        public const int Total = 5;   // one in each level but the last
 
         public string line = "";
 

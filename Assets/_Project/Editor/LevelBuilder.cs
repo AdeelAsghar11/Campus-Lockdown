@@ -6,21 +6,25 @@ using UnityEngine;
 namespace CampusLockdown.EditorTools
 {
     /// <summary>
-    /// The four story levels: a World environment plus everything that makes it a level, placed at its markers.
+    /// The six story levels: a World environment plus everything that makes it a level, placed at its markers.
     /// Rebuild after the environments change.
     /// </summary>
     public static class LevelBuilder
     {
-        public static readonly string[] Scenes = { "Level1_Classroom", "Level2_Corridor", "Level3_Lab", "Level4_Gate" };
+        public static readonly string[] Scenes =
+            { "Level1_Classroom", "Level2_Corridor", "Level_Offices", "Level_Library", "Level3_Lab", "Level4_Gate" };
 
-        static GameObject player;
+        static GameObject player, visitor;
         static Transform environment;
 
-        public static void Build(GameObject playerPrefab)
+        public static void Build(GameObject playerPrefab, GameObject visitorPrefab)
         {
             player = playerPrefab;
+            visitor = visitorPrefab;
             Classroom();
             Corridor();
+            Offices();
+            Library();
             Lab();
             Gate();
         }
@@ -58,12 +62,12 @@ namespace CampusLockdown.EditorTools
             Open("Corridor", out var spawned);
             Info("Level 2: The corridor",
                 "A torch. The night guard is doing his rounds. I should stay out of his sight.",
-                Step("took:IdCard", "Find a way into the computer lab.",
+                Step("took:IdCard", "Find a way into the faculty block.",
                     "The keypad wants a staff ID card. Look behind the notice board."),
-                Step("lab_unlocked", "Unlock the keypad by the lab.",
-                    "Hold the card at the keypad. ROOM, DATE, LOCKER: the lab door, the poster, the marked locker."),
-                Step("LabDoor", "Open the lab door.", "The keypad has released it."),
-                Step("", "Get into the lab.", "Walk through the open door."));
+                Step("lab_unlocked", "Unlock the keypad by the faculty door.",
+                    "Hold the card at the keypad. ROOM, DATE, LOCKER: the door plate, the poster, the marked locker."),
+                Step("LabDoor", "Open the faculty door.", "The keypad has released it."),
+                Step("", "Go into the faculty block.", "Walk through the open door."));
 
             Take(Empty("NoticeBoard", Marker("NoticeBoard").position), "IdCard").label = "Look behind the notice board";
             var codes = new GameObject("Codes").AddComponent<RunCodes>();
@@ -87,10 +91,125 @@ namespace CampusLockdown.EditorTools
             Save(Scenes[1]);
         }
 
+        static void Offices()
+        {
+            Open("Offices", out var spawned);
+            Info("Level 3: The faculty offices",
+                "The faculty offices. Ismail would hide a clue where I'd be afraid to look: Dr Jamal's office.",
+                Step("took:OfficeKey", "Find a way into Dr Jamal Hussain Shah's office.",
+                    "The office keys hang on the key board in the corridor. Watch the camera."),
+                Step("OfficeDoor", "Open Dr Jamal's office.", "Select the office key, then use the door."),
+                Step("drawer_open", "Open the desk drawer.", "It wants a course code. Read the timetable in the corridor."),
+                Step("took:LibraryKey", "Look in the drawer.", "The drawer of the desk is open."),
+                Step("LibraryDoor", "Unlock the library.", "The door at the far end of the corridor."),
+                Step("", "Go into the library.", "Walk through the open door."));
+            var codes = new GameObject("Codes").AddComponent<RunCodes>();
+
+            var hanging = Prop("OfficeKey", Marker("OfficeKey").position + Vector3.down * 0.05f,
+                new Vector3(0.05f, 0.15f, 0.02f), Paint("Brass", "C9A227"));
+            var officeKey = Take(hanging, "OfficeKey", hanging);
+            officeKey.takenLine = "The office key. I'll put it back. Probably.";
+
+            codes.timetable = Look("Timetable", "Timetable", "Read the timetable", "");
+
+            var office = DoorAt("OfficeDoor", "OfficeDoor", "OfficeDoor", 1.52f);
+            office.key = Item("OfficeKey");
+            office.lockedLine = "Dr Jamal Hussain Shah. Locked, of course.";
+
+            var lockPad = Empty("Drawer", Marker("Drawer").position).AddComponent<Keypad>();
+            lockPad.label = "Open the drawer";
+            lockPad.title = "DRAWER: COURSE CODE";
+            lockPad.unlockFlag = "drawer_open";
+            lockPad.note = "The desk drawer wants a course code.";
+            lockPad.drawer = Part("Drawer");
+            lockPad.slide = Marker("Drawer").forward * 0.35f;
+            codes.drawer = lockPad;
+
+            // the key lies in the tray and comes out with it
+            var tag = Prop("DrawerKey", Vector3.zero, new Vector3(0.16f, 0.02f, 0.05f), Paint("Brass", "C9A227"));
+            tag.transform.SetParent(Part("Drawer"), false);
+            tag.transform.localPosition = new Vector3(0f, -0.033f, 0.2f);   // far enough back to be seen
+            var inside = Take(Empty("DrawerSearch", Marker("Drawer").position + Marker("Drawer").forward * 0.3f),
+                "LibraryKey", tag);
+            inside.label = "Search the drawer";
+            inside.requiresFlag = "drawer_open";
+            inside.takenLine = "A library key, and a note in Ismail's handwriting.";
+            inside.screen = "\"Remember where you first saw her?\nPut the blue book she was reading back on her table.\"\n\n- Ismail";
+            inside.note = "Ismail: put her blue book back on the table where I first saw her.";
+
+            var door = DoorAt("LibraryDoor", "LibraryDoor", "LibraryDoor", 1.52f);
+            door.key = Item("LibraryKey");
+            door.lockedLine = "The library is locked.";
+            Exit(Marker("LibraryDoor").position + new Vector3(0.15f, 1f, 0f), new Vector3(0.3f, 2f, 1.5f), Scenes[3]);
+            Photo("Photo_Offices", Marker("Photo").position + Vector3.up * 0.01f, 10f,
+                "My first presentation. My hands would not stop shaking.");
+
+            Hiding();
+            var guard = Guard(18f, 4, spawned);
+            var asset = AssetDatabase.LoadAssetAtPath<GameObject>(AssetStore.Root + "/Prefabs/Guard/SecurityCamera.prefab");
+            var eye = ((GameObject)PrefabUtility.InstantiatePrefab(asset)).GetComponent<SecurityCamera>();
+            eye.transform.SetPositionAndRotation(Marker("Camera_1").position, Marker("Camera_1").rotation);
+            eye.player = spawned;
+            eye.guard = guard;
+            guard.GetComponent<GuardWatch>().securityCamera = eye;
+            Save(Scenes[2]);
+        }
+
+        static void Library()
+        {
+            Open("Library", out var spawned);
+            Info("Level 4: The library",
+                "The library. I have not been able to sit in here since that afternoon.",
+                Step("took:Book", "Find the book she was reading.", "A blue book, on one of the four shelves."),
+                Step("memory", "Put it back on her table.", "The table by the window. Hold the book there."),
+                Step("took:LabKey", "Take what was left on her table.", "Something is lying where the book is."),
+                Step("LabEntry", "Open the lab door.", "Select the lab key, then use the door marked COMPUTER LAB."),
+                Step("", "Go into the lab.", "Walk through the open door."));
+            var codes = new GameObject("Codes").AddComponent<RunCodes>();
+
+            codes.shelves = Enumerable.Range(1, 4).Select(i =>
+                Look("Shelf_" + i, "Shelf_" + i, "Search the shelf", "Textbooks and old theses. Not the one.")).ToArray();
+            codes.book = Take(Empty("BookSearch", Marker("Shelf_1").position), "Book");
+            codes.book.label = "Search the shelf";   // the same words as the others, so as not to give it away
+            codes.book.takenLine = "The blue one. This is the book she was reading.";
+
+            var table = Marker("MemoryTable").position;
+            var book = Prop("BookOnTable", table + Vector3.up * 0.025f, new Vector3(0.24f, 0.045f, 0.17f), Paint("Book", "2E5E9E"));
+            var labKey = Prop("LabKey", table + new Vector3(-0.4f, 0.02f, 0.12f), new Vector3(0.18f, 0.025f, 0.06f),
+                Paint("Brass", "C9A227"));
+            var take = Take(labKey, "LabKey", labKey);
+            take.requiresFlag = "memory";
+            take.takenLine = "A key, left where she sat: COMPUTER LAB.";
+
+            var her = (GameObject)PrefabUtility.InstantiatePrefab(visitor);
+            her.transform.SetPositionAndRotation(Marker("MemoryGirl").position, Marker("MemoryGirl").rotation);
+            var memory = Empty("Memory", table).AddComponent<Memory>();
+            memory.item = Item("Book");
+            memory.book = book;
+            memory.visitor = her;
+            memory.reveal = labKey;
+
+            var door = DoorAt("LabEntry", "LabDoor", "LabDoor", 1.52f);
+            door.key = Item("LabKey");
+            door.lockedLine = "The lab is locked.";
+            Exit(Marker("LabDoor").position + new Vector3(0.15f, 1f, 0f), new Vector3(0.3f, 2f, 1.5f), Scenes[4]);
+            Photo("Photo_Library", Marker("Photo").position + Vector3.up * 0.01f, -25f,
+                "The library, last spring. Someone is sitting by the window.");
+
+            // Not the environment's Spawn: the guard's round sees it, and a player standing there is caught.
+            spawned.transform.SetPositionAndRotation(new Vector3(5.2f, 0.02f, -5.2f), Quaternion.Euler(0f, -90f, 0f));
+            spawned.view.yaw = -90f;
+            spawned.view.Place();
+
+            Hiding();
+            Guard(18f, 4, spawned);
+            Save(Scenes[3]);
+        }
+
         static void Lab()
         {
             Open("Lab", out var spawned);
-            Info("Level 3: The computer lab",
+            Info("Level 5: The computer lab",
                 "The lab. My laptop must be in here somewhere.",
                 Step("took:UsbRed", "Find the three USB drives.", "The red drive is on a desk on the left, near the front."),
                 Step("took:UsbGreen", "Find the three USB drives.", "The green drive is on a desk on the right."),
@@ -141,7 +260,7 @@ namespace CampusLockdown.EditorTools
             var door = Doorway("ExitDoor", "ExitDoor", new Vector3(-6f, 0f, 2.84f), 90f, 1.2f);
             door.requiresFlag = "took:Laptop,took:Phone";
             door.lockedLine = "I'm not leaving without my laptop and my phone.";
-            Exit(new Vector3(-6.15f, 1f, 2.84f), new Vector3(0.3f, 2f, 1.2f), Scenes[3]).required = Item("Laptop");
+            Exit(new Vector3(-6.15f, 1f, 2.84f), new Vector3(0.3f, 2f, 1.2f), Scenes[5]).required = Item("Laptop");
 
             // Not the environment's Spawn: that is in the guard's line, and a player standing there was caught in 12 s.
             spawned.transform.position = new Vector3(-2.8f, 0.02f, -3.9f);
@@ -149,13 +268,13 @@ namespace CampusLockdown.EditorTools
 
             Hiding();
             Guard(16f, 4, spawned);
-            Save(Scenes[2]);
+            Save(Scenes[4]);
         }
 
         static void Gate()
         {
             Open("Ground", out var spawned);
-            var info = Info("Level 4: The main gate",
+            var info = Info("Level 6: The main gate",
                 "Outside at last. Only the main gate left, and the guard is in a hurry.",
                 Step("took:GateKey", "Find the key to the main gate.", "Look on the window sill of the security room."),
                 Step("Gate", "Open the main gate.", "Select the gate key, then use the gate."),
@@ -181,7 +300,7 @@ namespace CampusLockdown.EditorTools
 
             Hiding();
             Guard(12f, 4, spawned);
-            Save(Scenes[3]);
+            Save(Scenes[5]);
         }
 
         // ---- shared pieces ----
@@ -306,7 +425,7 @@ namespace CampusLockdown.EditorTools
             }
         }
 
-        static void Guard(float cycleSeconds, int points, PlayerController target)
+        static GuardAI Guard(float cycleSeconds, int points, PlayerController target)
         {
             var asset = AssetDatabase.LoadAssetAtPath<GameObject>(AssetStore.Root + "/Prefabs/Guard/Guard.prefab");
             var guard = ((GameObject)PrefabUtility.InstantiatePrefab(asset)).GetComponent<GuardAI>();
@@ -317,7 +436,12 @@ namespace CampusLockdown.EditorTools
             guard.gameObject.AddComponent<GuardWatch>().guard = guard;
             Dress(guard.gameObject, "Outfit_Shirtandjeans", "OutfitColour_Olive", "Waistcoat_None", "Hair_Shortcrop",
                 "Beard_Moustache", "Headwear_Pakol");
+            return guard;
         }
+
+        // A doorway whose marker is the centre of the opening.
+        static Door DoorAt(string name, string leaf, string marker, float width) =>
+            Doorway(name, leaf, Marker(marker).position, Marker(marker).eulerAngles.y, width);
 
         // The default look with the named choices swapped in.
         static void Dress(GameObject character, params string[] choices) =>

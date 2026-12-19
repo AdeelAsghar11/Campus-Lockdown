@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: IdCard
   m_EditorClassIdentifier: CampusLockdown::CampusLockdown.ItemDefinition
   title: ID card
-  description: A staff ID card. The keypad by the lab reads these.
+  description: A staff ID card. The keypad by the faculty door reads these.
   colour: {r: 1, g: 1, b: 1, a: 1}

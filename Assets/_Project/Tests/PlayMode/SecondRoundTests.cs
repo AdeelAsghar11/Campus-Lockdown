@@ -57,6 +57,28 @@ namespace CampusLockdown.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheDrawerTakesTheCourseOnTheTimetable()
+        {
+            yield return Load("Level_Offices");
+            var drawer = Object.FindAnyObjectByType<Keypad>();
+            Assert.AreEqual("CSC " + drawer.code, Sign("Course Code"));
+            var closed = drawer.drawer.position;
+            Assert.IsFalse(drawer.Enter("000"));
+            Assert.IsTrue(drawer.Enter(drawer.code));
+            Assert.AreEqual(0.35f, Vector3.Distance(closed, drawer.drawer.position), 0.001f);
+        }
+
+        [UnityTest]
+        public IEnumerator HerBookIsOnExactlyOneOfTheFourShelves()
+        {
+            yield return Load("Level_Library");
+            var searches = Interactable.All.Where(i => i.Prompt == "Search the shelf").ToArray();
+            Assert.AreEqual(4, searches.Length);
+            Assert.AreEqual(4, searches.Select(s => s.transform.position).Distinct().Count());
+            Assert.AreEqual(1, searches.Count(s => s is Pickup));
+        }
+
+        [UnityTest]
         public IEnumerator TheLabExitWantsBothTheLaptopAndThePhone()
         {
             yield return Load("Level3_Lab");

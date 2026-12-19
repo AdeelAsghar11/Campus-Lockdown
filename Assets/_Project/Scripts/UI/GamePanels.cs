@@ -73,7 +73,7 @@ namespace CampusLockdown
 
         public void Keypad(Keypad target)
         {
-            var box = Open("KEYPAD", 800f);
+            var box = Open(target.title, 800f);
             keypad = target;
             entry = "";
             display = UiKit.Label(box, "", 56, Top, new Vector2(0, -110), new Vector2(700, 80));

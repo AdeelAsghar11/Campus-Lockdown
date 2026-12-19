@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace CampusLockdown
 {
     /// <summary>A card swipe followed by a number code.</summary>
@@ -7,11 +9,25 @@ namespace CampusLockdown
         public ItemDefinition card;              // swiped once, while held
         public string unlockFlag = "unlocked";
         public string lockedLine = "The keypad is dark. It wants an ID card first.";
+        public string label = "Use keypad";
+        public string title = "KEYPAD";
+        public Transform drawer;                 // slides out when unlocked, if there is one
+        public Vector3 slide;
 
         string Swiped => "swiped:" + unlockFlag;
 
-        public override string Prompt => "Use keypad";
+        public override string Prompt => label;
         public override bool Available => !Run.Flag(unlockFlag);
+
+        void Start()
+        {
+            if (Run.Flag(unlockFlag)) Open();
+        }
+
+        void Open()
+        {
+            if (drawer != null) drawer.position += slide;
+        }
 
         public override void Interact(PlayerController player)
         {
@@ -41,6 +57,7 @@ namespace CampusLockdown
             }
             Run.Set(unlockFlag);
             Sfx.Play("unlock");
+            Open();
             return true;
         }
     }

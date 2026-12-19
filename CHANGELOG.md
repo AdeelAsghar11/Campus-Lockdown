@@ -3,6 +3,10 @@
 Changes of milestones in progress are listed in `lanes/`; Core merges them here.
 
 ## 2026-12-19
+- Added: the faculty offices and the library between the corridor and the lab, making six levels.
+- Added: Dr Jamal's office and its locked drawer, a security camera, her book on one of four shelves, the memory in
+  the library, and two more photographs (five in all).
+- Changed: the corridor's keypad door leads to the faculty block; the lab is reached from the library.
 - Changed: the friend at the gate is Ismail.
 - Added: Majid's phone in the lab, with a message from Ismail; the lab exit needs both phone and laptop.
 - Added: the corridor code and the USB order change every run, and the signs show this run's numbers.

@@ -118,7 +118,7 @@ namespace CampusLockdown.Tests
                         "Cabinet opening is blocked");
                 }
 
-                if (name == "Lab" || name == "Ground")
+                if (name != "Classroom")
                 {
                     var patrol = new List<Transform>();
                     foreach (Transform marker in markers)

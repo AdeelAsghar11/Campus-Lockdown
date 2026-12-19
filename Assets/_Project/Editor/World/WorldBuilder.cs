@@ -48,9 +48,48 @@ namespace CampusLockdown.EditorTools
             AssetStore.SavePrefab(Corridor(), Environments, "Corridor");
             AssetStore.SavePrefab(Lab(), Environments, "Lab");
             AssetStore.SavePrefab(Ground(), Environments, "Ground");
+            AssetStore.SavePrefab(Guard(), "Prefabs/Guard", "Guard");
             AssetDatabase.SaveAssets();
         }
 
+        static GameObject Guard()
+        {
+            var root = new GameObject("Guard") { layer = ThirdPersonCamera.CharacterLayer };
+            var character = AssetDatabase.LoadAssetAtPath<GameObject>(AssetStore.Root + "/Prefabs/Character.prefab");
+            PrefabUtility.InstantiatePrefab(character, root.transform);
+            var guard = root.AddComponent<GuardAI>();
+
+            var torch = Group(root.transform, "Torch", new Vector3(0.3f, 0.95f, 0.06f));
+            torch.localRotation = Quaternion.Euler(8f, 0f, 0f);
+            torch.gameObject.layer = ThirdPersonCamera.CharacterLayer;
+
+            foreach (var part in new[] {
+                (name: "Handle", z: 0f, diameter: 0.055f, length: 0.20f, material: trim),
+                (name: "Bezel", z: 0.12f, diameter: 0.085f, length: 0.07f, material: metal),
+                (name: "Lens", z: 0.158f, diameter: 0.075f, length: 0.012f, material: lamp) })
+            {
+                var cylinder = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                cylinder.name = part.name;
+                cylinder.layer = ThirdPersonCamera.CharacterLayer;
+                cylinder.transform.SetParent(torch, false);
+                cylinder.transform.localPosition = new Vector3(0, 0, part.z);
+                cylinder.transform.localRotation = Quaternion.Euler(90, 0, 0);
+                cylinder.transform.localScale = new Vector3(part.diameter, part.length * 0.5f, part.diameter);
+                cylinder.GetComponent<Renderer>().sharedMaterial = part.material;
+                Object.DestroyImmediate(cylinder.GetComponent<Collider>());
+            }
+
+            var light = Group(torch, "Torch Light", new Vector3(0, 0, 0.17f)).gameObject.AddComponent<Light>();
+            light.gameObject.layer = ThirdPersonCamera.CharacterLayer;
+            light.type = LightType.Spot;
+            light.range = guard.visionRange;
+            light.spotAngle = guard.fieldOfView;
+            light.innerSpotAngle = 38f;
+            light.intensity = 10f;
+            light.color = AssetStore.Hex("FFF3D5");
+            light.shadows = LightShadows.Soft;
+            return root;
+        }
         static Material Material(string name, string hex, string emission = null)
         {
             var material = new Material(Shader.Find("Universal Render Pipeline/Lit"));

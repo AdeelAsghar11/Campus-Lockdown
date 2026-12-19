@@ -3,7 +3,7 @@
 Only Codex edits this file.
 
 ## Status
-**W1 and W2 complete.** Next: **W3**, guard AI and stealth.
+**W1–W3 complete.** Next: **W4**, audio.
 
 ## For the Core lane
 Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`, ...
@@ -27,6 +27,12 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 - Reviewed Lab, monitor, cabinet, Ground, plaza, parking, gate and guard room using the player-camera preview. Extended EditMode cases verify marker access, wall/camera collision, clear patrol loops, hiding spot clearance and screening from patrol, cabinet and gate movement, and the correct USB order.
 - Full playable levels and pickups/interactables are scheduled for C4; the preview and collider tests validate the environment prefabs.
 
+- W3: `GuardAI` follows the supplied ordered waypoint loop at a constant speed, including the last-to-first segment, with one loop per `cycleSeconds`. It resets to the first waypoint and clears alert and the caught-event latch.
+- Detection uses an 8 m range, an 80-degree horizontal field of view, player chest visibility from the guard's eye, `ThirdPersonCamera.SolidMask` and `PlayerController.Hidden`. Alert increases 0.25/s when visible and decreases 0.10/s otherwise. `Caught` fires once per reset.
+- Build World generates `Prefabs/Guard/Guard.prefab` with the shared Character prefab nested without overrides, procedural walking animation and a shadow-casting spotlight torch that follows the right hand.
+- C4 integration: instantiate Guard, assign the player and ordered `Patrol_1..n` markers, set cycleSeconds to 20/16/12 for Corridor/Lab/Ground respectively, call `ResetPatrol` after any late assignment, read `Alert` for HUD and subscribe `Caught` to the game flow. Core applies the guard uniform using cosmetic data.
+- EditMode verifies the nested prefab, torch and unobstructed patrol loops in Corridor, Lab and Ground. PlayMode exercises cycle timing, reset, alert rates, occlusion, field of view, range, hiding, single caught events and the instantiated prefab's walking and torch tracking.
+
 ## Test results
 
 | Date | Milestone | EditMode | PlayMode | Notes |
@@ -35,6 +41,8 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 | 2026-12-19 | W1 | 9/9 | 9/9 | Includes concurrent C1 tests and both World environment cases |
 | 2026-12-19 | W2 reconcile | 9/9 | 9/9 | W1 and C1 baseline passed |
 | 2026-12-19 | W2 | 14/14 | 17/17 | Includes committed C2 tests and all four World environment cases |
+| 2026-12-19 | W3 reconcile | 14/14 | 17/17 | W2 and C2 baseline passed |
+| 2026-12-19 | W3 | 17/17 | 25/25 | Includes C3 and new guard tests |
 
 ## Assets added
 
@@ -44,3 +52,4 @@ Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`,
 | CampusLighting profile | Project-generated URP settings | Project-owned | Shared by both environments |
 | Lab and Ground geometry, props and materials | Procedural Unity builder | Project-owned | Unity cube, cylinder and sphere primitives |
 | NightSky and WorldText | Project-generated sky material and shader | Project-owned | Built-in procedural sky shader and font atlas |
+| Guard prefab and torch | Shared character rig and procedural Unity builder | Project-owned | Uses existing World materials |

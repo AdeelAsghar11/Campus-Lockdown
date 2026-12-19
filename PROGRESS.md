@@ -16,6 +16,8 @@ Live status of each lane: [lanes/core.md](lanes/core.md) and [lanes/world.md](la
 
 - 2026-12-19 · Second round planned (phases 7 to 9): two new places, harder stealth and puzzles.
 
+- 2026-12-19 · C6, C7: Codex's findings fixed; changing codes, notebook, photos and the memory scene.
+
 ## Decisions
 - The owner asked for real faculty names on office name plates. Names only: no likeness, words or actions.
 - Generated stylized humanoid and generated geometry/audio: no external assets.
@@ -24,4 +26,5 @@ Live status of each lane: [lanes/core.md](lanes/core.md) and [lanes/world.md](la
 - `com.unity.test-framework` is a direct dependency.
 
 ## Waiting on the owner
-- A look at the new likeness and menu backdrop.
+- A look at Majid, the menu and the new features.
+- A playthrough with the guard active.

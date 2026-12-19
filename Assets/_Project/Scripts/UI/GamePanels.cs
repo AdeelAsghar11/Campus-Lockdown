@@ -63,6 +63,14 @@ namespace CampusLockdown
             UiKit.Label(box, text, 34, Middle, new Vector2(0, 10), new Vector2(720, 380));
         }
 
+        public void Notebook()
+        {
+            var box = Open("Notebook", 820f);
+            var notes = Game.Instance.State.Notes;
+            UiKit.Label(box, notes.Count == 0 ? "Nothing written down yet." : "- " + string.Join("\n- ", notes), 28,
+                Middle, new Vector2(0, 0), new Vector2(740, 620));
+        }
+
         public void Keypad(Keypad target)
         {
             var box = Open("KEYPAD", 800f);

@@ -3,6 +3,11 @@
 Changes of milestones in progress are listed in `lanes/`; Core merges them here.
 
 ## 2026-12-19
+- Added: the corridor code and the USB order change every run, and the signs show this run's numbers.
+- Added: a notebook (J) that keeps the clues, and three memory photos counted at the ending.
+- Added: the memory scene and her character, in the test room until the library is built.
+- Changed: in a tight spot the camera rises and steps aside instead of crowding Majid's head.
+- Fixed: the kameez no longer pokes through the waistcoat at the shoulders.
 - Changed: Majid's hair, beard, brows and eyes follow the reference photographs.
 - Added: the campus at night behind the main menu.
 - Fixed: the compile step no longer misses a changed script in a background editor.

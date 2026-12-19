@@ -11,13 +11,19 @@ namespace CampusLockdown
         readonly List<string> items = new(), savedItems = new();
         readonly HashSet<string> flags = new(), savedFlags = new(), boughtHints = new();
 
-        public RunState(float timeLimit, int chances = 3, int hints = 3)
+        readonly List<string> notes = new();
+
+        public RunState(float timeLimit, int chances = 3, int hints = 3, int seed = 0)
         {
+            Codes = new Codes(seed);
             TimeLeft = timeLimit;
             Chances = chances;
             Hints = hints;
         }
 
+        public Codes Codes { get; }
+        /// <summary>Clues written down so far. Being caught does not make Majid forget them.</summary>
+        public IReadOnlyList<string> Notes => notes;
         public float TimeLeft { get; private set; }
         public bool TimeUp => TimeLeft <= 0f;
         public int Chances { get; private set; }
@@ -88,6 +94,19 @@ namespace CampusLockdown
             if (items.Count == 0) return;
             int index = Selected == null ? (step > 0 ? -1 : 0) : items.IndexOf(Selected);
             Selected = items[((index + step) % items.Count + items.Count) % items.Count];
+        }
+
+        public void Note(string clue)
+        {
+            if (!string.IsNullOrEmpty(clue) && !notes.Contains(clue)) notes.Add(clue);
+        }
+
+        public int Count(string prefix)
+        {
+            int count = 0;
+            foreach (var flag in flags)
+                if (flag.StartsWith(prefix, StringComparison.Ordinal)) count++;
+            return count;
         }
 
         public bool Flag(string flag) => flags.Contains(flag);

@@ -28,7 +28,9 @@ namespace CampusLockdown
             Click("Play Game");
 
             yield return Arrive("Level1_Classroom");
-            yield return Walk((0f, 1.7f));
+            yield return Walk((-1.4f, -2.5f), (-1.4f, -1.5f));
+            yield return Act("Photo_Classroom");
+            yield return Walk((0f, -1.5f), (0f, 1.7f));
             yield return Act("TornNote");
             yield return Walk((2.45f, 1.6f));
             yield return Act("MyBag");
@@ -40,6 +42,8 @@ namespace CampusLockdown
             yield return Arrive("Level2_Corridor");
             yield return Walk((-9.45f, 1.4f));
             yield return Act("NoticeBoard");
+            yield return Walk((-7.6f, 1.4f));
+            yield return Act("Photo_Corridor");
             yield return Walk((-8f, 0f), (-2.4f, 0f), (-2.4f, -1.4f));
             yield return Act("Poster");
             yield return Walk((-2.4f, 0f), (1.64f, 0f), (1.64f, 1.1f));
@@ -47,13 +51,16 @@ namespace CampusLockdown
             yield return Walk((1.64f, 0f), (6.95f, 0f), (6.95f, -1.6f));
             Hold("IdCard");
             yield return Act("Keypad");
-            foreach (var digit in "4179") Click(digit.ToString());
+            var pad = UnityEngine.Object.FindAnyObjectByType<Keypad>();
+            foreach (var digit in pad.code) Click(digit.ToString());
             yield return Walk((8.4f, -1.6f));
             yield return Act("LabDoor Lock");
             yield return Walk((8.4f, -3.3f));
 
             yield return Arrive("Level3_Lab");
-            yield return Walk((0f, -3.4f), (-4.9f, -3.4f), (-4.9f, -1.85f));
+            yield return Walk((0f, -3.4f), (1.6f, -3.4f), (1.6f, -1.85f));
+            yield return Act("Photo_Lab");
+            yield return Walk((1.6f, -3.4f), (-4.9f, -3.4f), (-4.9f, -1.85f));
             yield return Act("UsbRed");
             yield return Walk((-4.9f, 2.45f));
             yield return Act("UsbBlue");
@@ -64,7 +71,7 @@ namespace CampusLockdown
             Hud.Instance.Panels.Close();
             yield return Walk((0f, -0.85f), (4.9f, -0.85f), (4.9f, 1.6f), (4.5f, 3.25f));
             yield return Act("Cabinet");
-            foreach (var drive in new[] { "Blue drive", "Red drive", "Green drive" }) Click(drive);
+            foreach (var drive in UnityEngine.Object.FindAnyObjectByType<UsbCabinet>().order) Click(drive.title);
             yield return Act("Laptop");
             Check(Run.Has("Laptop"), "The laptop was not recovered.");
             yield return Walk((4.9f, 1.6f), (4.9f, -0.85f), (0f, -0.85f), (0f, -3.4f), (-4.9f, -3.4f), (-4.9f, 2.84f));
@@ -80,6 +87,7 @@ namespace CampusLockdown
             yield return Walk((0f, 16.5f));
 
             Check(!Game.Instance.Running && Hud.Instance.Panels.Final, "The run did not end in victory.");
+            Check(Run.Count(Keepsake.Prefix) == Keepsake.Total, "Not every memory photo was found.");
             Arrived("ending");
             yield return null;
         }

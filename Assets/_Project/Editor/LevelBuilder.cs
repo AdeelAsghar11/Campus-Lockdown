@@ -36,12 +36,15 @@ namespace CampusLockdown.EditorTools
                 Step("", "Step out into the corridor.", "Walk through the open door."));
 
             var note = Prop("TornNote", Marker("Note").position, new Vector3(0.26f, 0.012f, 0.18f), Paint("Paper", "F4ECD0"));
-            Take(note, "TornNote", note).takenLine =
-                "\"Your laptop is safe where code opens the way.\" Who took it?";
+            var torn = Take(note, "TornNote", note);
+            torn.takenLine = "\"Your laptop is safe where code opens the way.\" Who took it?";
+            torn.note = "Torn note: \"Your laptop is safe where code opens the way.\"";
 
             Look("LunchBag", "Bag_1", "Search the bag", "A lunch box and a charger. No key.");
             Take(Empty("MyBag", Marker("Bag_2").position), "ClassroomKey").label = "Search the bag";
             Look("BookBag", "Bag_3", "Search the bag", "Only someone's notebooks.");
+            Photo("Photo_Classroom", new Vector3(-2.45f, 0.82f, -1.5f), 20f,
+                "Orientation day. I could not even find my own classroom.");
 
             var door = Doorway("ClassroomDoor", "Door", new Vector3(5f, 0f, 1.42f), 90f, 1.2f);
             door.key = Item("ClassroomKey");
@@ -63,17 +66,20 @@ namespace CampusLockdown.EditorTools
                 Step("", "Get into the lab.", "Walk through the open door."));
 
             Take(Empty("NoticeBoard", Marker("NoticeBoard").position), "IdCard").label = "Look behind the notice board";
-            Look("Poster", "Poster", "Read the poster", "Project submission: 17 December. That's tomorrow.");
-            Look("Locker", "Locker", "Look at the locker", "Locker 9. Someone has circled the number.");
+            var codes = new GameObject("Codes").AddComponent<RunCodes>();
+            codes.poster = Look("Poster", "Poster", "Read the poster", "");   // the lines are this run's
+            codes.locker = Look("Locker", "Locker", "Look at the locker", "");
 
             var pad = Empty("Keypad", Marker("Keypad").position).AddComponent<Keypad>();
-            pad.code = "4179";
+            codes.keypad = pad;
             pad.card = Item("IdCard");
             pad.unlockFlag = "lab_unlocked";
 
             var door = Doorway("LabDoor", "LabDoor", new Vector3(8.4f, 0f, -2.5f), 0f, 1.2f);
             door.requiresFlag = "lab_unlocked";
-            door.lockedLine = "\"LAB | ROOM 4\". Locked. The keypad beside it controls the door.";
+            codes.door = door;
+            Photo("Photo_Corridor", new Vector3(-7.6f, 1.35f, 2.385f), 0f,
+                "Sports gala. Hamza still says that he won.", pinned: true);
             Exit(new Vector3(8.4f, 1f, -2.65f), new Vector3(1.2f, 2f, 0.3f), Scenes[2]);
 
             Hiding();
@@ -101,11 +107,15 @@ namespace CampusLockdown.EditorTools
                 Take(drive, id, drive);
             }
 
-            Look("Monitor", "Monitor", "Read the monitor", "").details = "USB RECOVERY ORDER\n\nBlue  >  Red  >  Green";
+            var codes = new GameObject("Codes").AddComponent<RunCodes>();
+            codes.monitor = Look("Monitor", "Monitor", "Read the monitor", "");
 
             var cabinet = Empty("Cabinet", Marker("Cabinet").position).AddComponent<UsbCabinet>();
             cabinet.order = new[] { Item("UsbBlue"), Item("UsbRed"), Item("UsbGreen") };
             cabinet.leaf = Part("CabinetDoor");
+            codes.cabinet = cabinet;
+            Photo("Photo_Lab", new Vector3(2.55f, 0.82f, -1.85f), -15f,
+                "The first program that ran. We celebrated with chai.");
             var laptop = Prop("Laptop", new Vector3(5.34f, 0.84f, 3.25f), new Vector3(0.34f, 0.05f, 0.46f), Paint("Laptop", "9AA3AE"));
             var take = Take(laptop, "Laptop", laptop);
             take.requiresFlag = "cabinet_open";
@@ -197,6 +207,22 @@ namespace CampusLockdown.EditorTools
             box.GetComponent<Renderer>().sharedMaterial = material;
             Object.DestroyImmediate(box.GetComponent<Collider>());
             return box;
+        }
+
+        // A small print: a white card with a warm picture. Lying on a desk, or pinned to a wall.
+        static void Photo(string name, Vector3 position, float turn, string line, bool pinned = false)
+        {
+            var root = Empty(name, position);
+            root.transform.rotation = pinned ? Quaternion.Euler(-90f, turn, 0f) : Quaternion.Euler(0f, turn, 0f);
+            void Card(Vector3 size, float lift, Material material)
+            {
+                var card = Prop("Print", Vector3.zero, size, material);
+                card.transform.SetParent(root.transform, false);
+                card.transform.localPosition = new Vector3(0f, lift, 0f);
+            }
+            Card(new Vector3(0.2f, 0.008f, 0.15f), 0f, Paint("Paper", "F4ECD0"));
+            Card(new Vector3(0.17f, 0.008f, 0.11f), 0.002f, Paint("Photograph", "C98A4B"));
+            root.AddComponent<Keepsake>().line = line;
         }
 
         static Pickup Take(GameObject on, string item, GameObject visual = null)

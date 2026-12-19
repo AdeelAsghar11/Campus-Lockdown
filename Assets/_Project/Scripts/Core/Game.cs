@@ -39,7 +39,8 @@ namespace CampusLockdown
 
         public void NewRun()
         {
-            State = new RunState(Settings.timeLimit, Settings.chances, Settings.hints);
+            State = new RunState(Settings.timeLimit, Settings.chances, Settings.hints,
+                UnityEngine.Random.Range(1, int.MaxValue));
             Notice = null;
             Running = true;
         }

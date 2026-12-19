@@ -26,6 +26,7 @@ namespace CampusLockdown
         {
             if (requiresFlag != "" && !Run.Flag(requiresFlag))
             {
+                Remember();
                 Refuse(lockedLine);
                 return;
             }

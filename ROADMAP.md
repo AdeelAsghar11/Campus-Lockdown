@@ -91,25 +91,25 @@ Generated Humanoid Majid, third-person controller and camera, procedural animati
 
 ## C6 — Fixes, final build and documents
 - **Tasks:**
-  - [ ] Fix Core-side defects from W6
-  - [ ] Final build and re-run of the playthrough
-  - [ ] Final documents, merging both lane files
+  - [x] Fix Core-side defects from W6
+  - [x] Final build and re-run of the playthrough
+  - [x] Final documents, merging both lane files
 - **Acceptance:** no open defects without a note; documents match the build.
 - **Testing:** full run, plus a manual playthrough by the owner.
-- **Status:** Not started
+- **Status:** Done; a manual playthrough by the owner is still open
 
 ---
 
 ## C7 — Changing codes, notebook, memory photos, memory scene
 - **Needs:** C6.
 - **Tasks:**
-  - [ ] Codes and the USB order chosen per run and written onto the World signs
-  - [ ] Notebook (J) that keeps every clue read
-  - [ ] Memory photos in the existing levels, counted at the ending
-  - [ ] Memory scene and her character, tried in the sandbox
+  - [x] Codes and the USB order chosen per run and written onto the World signs
+  - [x] Notebook (J) that keeps every clue read
+  - [x] Memory photos in the existing levels, counted at the ending
+  - [x] Memory scene and her character, tried in the sandbox
 - **Acceptance:** two runs can have different codes; a run keeps its codes after being caught; the playthrough passes.
 - **Testing:** EditMode code and notebook tests; PlayMode puzzle, notebook and memory tests.
-- **Status:** Not started
+- **Status:** Done
 
 ## C8 — Six-level story
 - **Needs:** C7, W7.

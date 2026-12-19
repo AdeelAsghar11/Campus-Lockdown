@@ -9,6 +9,7 @@ namespace CampusLockdown
 
         public float speed;      // metres per second, set by whoever moves the character
         public bool crouching;
+        public bool sitting;     // on a seat 0.46 m high
 
         Transform hips, chest, spine, head, leftArm, rightArm, leftForearm, rightForearm,
             leftThigh, rightThigh, leftShin, rightShin;
@@ -61,6 +62,11 @@ namespace CampusLockdown
             float grab = Mathf.Sin(reach * Mathf.PI);
 
             hips.localPosition = hipsRest + Vector3.up * (Mathf.Abs(lift) * 0.035f - crouch * 0.42f);
+            if (sitting)
+            {
+                Sit(breath);
+                return;
+            }
             spine.localRotation = Quaternion.Euler(run * 8f * blend + crouch * 22f + grab * 10f, 0f, 0f);
             chest.localRotation = Quaternion.Euler(breath * 0.9f, swing * 5f, 0f);
             head.localRotation = Quaternion.Euler(-crouch * 18f, -swing * 3f, 0f);
@@ -76,6 +82,21 @@ namespace CampusLockdown
                                      Quaternion.Euler(0f, 0f, -ArmDrop + breath * 0.7f);
             leftForearm.localRotation = Quaternion.Euler(0f, elbow, 0f);
             rightForearm.localRotation = Quaternion.Euler(0f, -(elbow + grab * 20f), 0f);
+        }
+
+        // Thighs level, shins down, forearms resting forward on a table.
+        void Sit(float breath)
+        {
+            hips.localPosition = hipsRest + Vector3.down * 0.4f;
+            spine.localRotation = Quaternion.Euler(6f, 0f, 0f);
+            chest.localRotation = Quaternion.Euler(breath * 0.9f, 0f, 0f);
+            head.localRotation = Quaternion.Euler(8f, 0f, 0f);
+            leftThigh.localRotation = rightThigh.localRotation = Quaternion.Euler(-88f, 0f, 0f);
+            leftShin.localRotation = rightShin.localRotation = Quaternion.Euler(88f, 0f, 0f);
+            leftArm.localRotation = Quaternion.Euler(-28f, 0f, 0f) * Quaternion.Euler(0f, 0f, ArmDrop);
+            rightArm.localRotation = Quaternion.Euler(-28f, 0f, 0f) * Quaternion.Euler(0f, 0f, -ArmDrop);
+            leftForearm.localRotation = Quaternion.Euler(0f, 62f, 0f);
+            rightForearm.localRotation = Quaternion.Euler(0f, -62f, 0f);
         }
     }
 }

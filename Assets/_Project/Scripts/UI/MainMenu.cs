@@ -69,7 +69,8 @@ namespace CampusLockdown
                 "Move:  W A S D          Run:  Shift\n" +
                 "Look:  Mouse              Interact:  E or left click\n" +
                 "Items:  1-6 or wheel   Examine:  F\n" +
-                "Hint:  H                    Pause:  Esc\n\n" +
+                "Hint:  H                    Pause:  Esc\n" +
+                "Notebook:  J\n\n" +
                 "Stay out of the guard's sight. Hide when he comes close.\n" +
                 "You have 15 minutes, three chances and three hints.\n" +
                 "A wrong answer costs 5 seconds.",

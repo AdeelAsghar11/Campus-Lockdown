@@ -3,8 +3,7 @@
 Only Claude Code edits this file.
 
 ## Status
-**C5 complete**, plus the owner's likeness and menu backdrop requests. The second round is planned
-(`ROADMAP.md` phases 7 to 9). Core is doing **C6** (W-3, W-4, W-5), then **C7**. World can start **W7** now.
+**C7 complete** (and with it C6). Next: **C8**, which needs W7.
 
 ## For the World lane
 Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
@@ -17,6 +16,10 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 ## Resolved items from the World lane
 - W-1: the gameplay camera made by `ProjectBuilder.AddPlayer` now renders post-processing.
 - W-2: level scenes regenerated from the final World prefabs, then the Windows build made from them.
+- W-3: with no room behind, the camera now rises and steps aside; the classroom whiteboard reads at the start.
+- W-4: the sleeves are shallower at the shoulder and stay inside the waistcoat.
+- W-5: reviewed. The editor writes `managedCodeVariant` and `preloadedAssets` while building; left out of the
+  repository. The warnings are mostly package (Sentis) shader variants.
 
 ## Changes
 - C1: main menu (Play, Customize Character, How to Play, Settings, Quit) in `MainMenu.unity`, now the first scene.
@@ -40,6 +43,9 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
   little roomier. Saved looks still load (asset names unchanged).
 - Owner request: the main menu has the campus at night behind it.
 - `agent.ps1` recompiles when a changed script was missed and Unity reports "up_to_date".
+- C7: `Codes` (seeded per run) and `RunCodes`, which rewrites the signs named in the contracts.
+- C7: `Keepsake`, `Memory`, `Prefabs/Visitor.prefab`, notebook on J, `ProceduralAnimator.sitting`.
+- C7: the walkthrough reads this run's codes and picks up the three photos. It no longer assumes `4179`.
 - The saved look is worn by the player in every scene. `Character.prefab` itself stays default.
 - Menus and HUD scale so that nothing overlaps in windows that are not 16:9.
 
@@ -47,8 +53,7 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 - Sounds are checked to fire, but nobody has listened to the mix.
 - Nobody has played the levels by hand, so difficulty with the guard active is untested.
 - `build core` still rewrites both Core scenes with new internal ids. Harmless, but noisy in diffs.
-- Waistcoat clips slightly where it meets the sleeves.
-- Backed into a tight corner, the camera crowds into the back of Majid's head.
+- The memory music is silent until W7 adds it.
 
 ## Test results
 
@@ -60,3 +65,4 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 | 2026-12-19 | C4 | 34/34 pass | 29/29 pass | Playthrough from menu to ending (guard off); guard wiring tested; each level captured; idle start safe for 60 s. Not played by hand. |
 | 2026-12-19 | C5 | 38/38 pass | 32/32 pass | Built game played menu to ending (guard off) and kept the saved look and volume over a restart. Not played by hand. |
 | 2026-12-19 | Likeness and menu | 38/38 pass | 34/34 pass | Close-up and menu renders reviewed; built game self-test passed. |
+| 2026-12-19 | C7 | 39/39 | 38/38 | Built game played menu to ending twice with this run's codes and all photos (guard off). Memory scene checked by test and render, not seen in play. Not played by hand. |

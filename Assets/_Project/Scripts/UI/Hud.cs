@@ -55,7 +55,7 @@ namespace CampusLockdown
             message = UiKit.Label(canvas, "", 32, bottom, new Vector2(0, 240), new Vector2(1300, 120));
             objective = UiKit.Label(canvas, "", 28, topLeft, new Vector2(30, -24), new Vector2(650, 140), TextAnchor.UpperLeft);
             clock = UiKit.Label(canvas, "", 56, top, new Vector2(0, -16), new Vector2(260, 70));
-            counters = UiKit.Label(canvas, "", 28, topRight, new Vector2(-30, -24), new Vector2(400, 90), TextAnchor.UpperRight);
+            counters = UiKit.Label(canvas, "", 28, topRight, new Vector2(-30, -24), new Vector2(400, 130), TextAnchor.UpperRight);
 
             meter = UiKit.Box(canvas, new Vector2(320, 18));
             UiKit.Place(meter, top, new Vector2(0, -96), meter.sizeDelta);
@@ -95,7 +95,8 @@ namespace CampusLockdown
             Sfx.Play(won ? "victory" : "gameover");
             string ending = level != null && !string.IsNullOrEmpty(level.ending) ? level.ending : "Time to make a backup.";
             Panels.Result(won,
-                won ? $"Out, with the laptop, and {Clock(run.TimeLeft)} to spare.\n{ending}"
+                won ? $"Out, with the laptop, and {Clock(run.TimeLeft)} to spare.\n{ending}\n" +
+                      $"Memory photos: {run.Count(Keepsake.Prefix)} of {Keepsake.Total}"
                 : run.TimeUp ? "Time's up. The guard's final round has begun."
                 : "Caught for the third time. The night is over.");
         }
@@ -156,6 +157,7 @@ namespace CampusLockdown
                 var held = ItemDefinition.Find(run.Selected);
                 if (keys.fKey.wasPressedThisFrame && held != null) Panels.Inspect(held.title, held.description);
                 if (keys.hKey.wasPressedThisFrame) Hint();
+                if (keys.jKey.wasPressedThisFrame) Panels.Notebook();
             }
             if (mouse == null) return;
             float wheel = mouse.scroll.ReadValue().y;
@@ -177,7 +179,7 @@ namespace CampusLockdown
             message.enabled = !Panels.IsOpen;   // it would show through the panel
             clock.text = Clock(run.TimeLeft);
             clock.color = run.TimeLeft <= 60f ? Warning : Color.white;
-            counters.text = $"Chances  {run.Chances}\nHints  {run.Hints}   [H]";
+            counters.text = $"Chances  {run.Chances}\nHints  {run.Hints}   [H]\nNotebook   [J]";
             var step = level != null ? level.Current : null;
             objective.text = level == null ? "" : $"{level.title}\n{step?.objective}";
 

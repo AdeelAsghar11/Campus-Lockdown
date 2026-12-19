@@ -15,6 +15,7 @@ namespace CampusLockdown
         public override void Interact(PlayerController player)
         {
             if (setsFlag != "") Run.Set(setsFlag);
+            Remember();
             if (details == "") Say(line);
             else if (Hud.Instance) Hud.Instance.Panels.Inspect(label, details);
         }

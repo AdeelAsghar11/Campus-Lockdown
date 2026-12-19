@@ -17,7 +17,7 @@ namespace CampusLockdown.EditorTools
             ItemBuilder.Build();
             MenuScene.Build(character);   // saved first, so it is the scene the build starts in
             LevelBuilder.Build(player);
-            SandboxScene.Build(player);
+            SandboxScene.Build(player, CharacterFactory.BuildVisitor(character));
             AssetDatabase.SaveAssets();
             EditorSceneManager.OpenScene($"{AssetStore.Root}/Scenes/MainMenu.unity");
         }

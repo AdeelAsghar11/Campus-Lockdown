@@ -21,8 +21,7 @@ Majid wakes up in a dark classroom, his laptop is gone, and the gate is locked.
 
 ## Controls
 
-Everything works today. On the customization screen, drag the
-character to turn it.
+On the customization screen, drag the character to turn it.
 
 | Input | Action |
 |---|---|
@@ -33,8 +32,12 @@ character to turn it.
 | 1–6 or mouse wheel | Select an inventory item |
 | F | Examine the selected item |
 | H | Hint (costs 20 seconds) |
+| J | Notebook: the clues read so far |
 | Right click | Close a panel / deselect |
 | Esc | Close a panel, or pause |
+
+The door codes and the drive order are different in every run. Three old photographs are hidden in the levels;
+the ending counts the ones found.
 
 ## Build
 

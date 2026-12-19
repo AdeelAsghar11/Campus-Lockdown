@@ -30,6 +30,7 @@ namespace CampusLockdown
                 return;
             }
             Run.Set(Taken);
+            Remember();
             Sfx.Play("pickup");
             if (visual) visual.SetActive(false);
             Say(takenLine != "" ? takenLine : "Got the " + item.title + ".");

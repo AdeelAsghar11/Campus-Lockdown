@@ -9,6 +9,8 @@ namespace CampusLockdown
     {
         public static readonly List<Interactable> All = new();
 
+        public string note = "";   // the clue it gives, for the notebook
+
         public virtual string Prompt => "Interact";
         public virtual bool Available => true;
         public abstract void Interact(PlayerController player);
@@ -23,6 +25,7 @@ namespace CampusLockdown
         protected virtual void OnDisable() => All.Remove(this);
 
         protected static RunState Run => Game.Instance.State;
+        protected void Remember() => Run.Note(note);
 
         protected static void Say(string line)
         {

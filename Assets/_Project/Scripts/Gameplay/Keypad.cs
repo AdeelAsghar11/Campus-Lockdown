@@ -15,6 +15,7 @@ namespace CampusLockdown
 
         public override void Interact(PlayerController player)
         {
+            Remember();
             if (card != null && !Run.Flag(Swiped))
             {
                 if (Run.Selected != card.name)

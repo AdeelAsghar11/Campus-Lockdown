@@ -5,6 +5,22 @@ namespace CampusLockdown.Tests
     public class RunStateTests
     {
         [Test]
+        public void CodesComeFromTheSeedAndStayInRange()
+        {
+            var seen = new System.Collections.Generic.HashSet<string>();
+            for (int seed = 1; seed <= 200; seed++)
+            {
+                var codes = new Codes(seed);
+                Assert.AreEqual(codes.Corridor, new Codes(seed).Corridor, "same seed, same code");
+                Assert.AreEqual(4, codes.Corridor.Length);
+                Assert.That(codes.Locker, Is.InRange(7, 9));
+                CollectionAssert.AreEquivalent(new[] { 0, 1, 2 }, codes.UsbOrder);
+                seen.Add(codes.Corridor);
+            }
+            Assert.Greater(seen.Count, 100, "runs should differ");
+        }
+
+        [Test]
         public void TheSeventhItemIsRefused()
         {
             var run = new RunState(900f);

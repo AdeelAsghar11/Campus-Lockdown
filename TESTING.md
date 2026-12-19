@@ -30,10 +30,12 @@ the restart and puts the previous ones back.
 | Feel: keyboard/mouse, camera, difficulty, audio | Manual | Owner |
 
 ## Results
-Newer results are in `lanes/` until C6 merges them here.
+World-lane runs are listed in `lanes/world.md`.
 
 | Date | Milestone | EditMode | PlayMode | Notes |
 |---|---|---|---|---|
+| 2026-12-19 | C7 | 39/39 pass | 38/38 pass | Built game played menu to ending twice with this run's codes and all photos (guard off). Memory scene checked by test and render, not seen in play. Not played by hand. |
+| 2026-12-19 | W6 | 38/38 pass | 34/34 pass | Win and both loss paths in the Windows build (see `lanes/world.md`) |
 | 2026-12-19 | C5 | 38/38 pass | 32/32 pass | Windows build: story menu to ending (guard off), look and volume kept over a restart, screenshots reviewed. Sound not listened to; not played by hand |
 | 2026-12-19 | C4 | 34/34 pass | 29/29 pass | Full playthrough on foot from the menu (guard off), guard wiring per level, level screenshots. Not played by hand |
 | 2026-12-19 | C3 | 17/17 pass | 25/25 pass | Checkpoint, hints, pause, win, timeout, caught, restart; screenshots reviewed. Not played by hand |
@@ -45,5 +47,5 @@ camera, interaction range and prompt, idle arm pose, W key drives movement with 
 
 Not yet verified: mouse look and feel with a real mouse (needs a manual play session).
 
-Known defects:
-- Minor clipping where the waistcoat meets the sleeves at the shoulders.
+Known defects: none recorded. Nobody has yet played the whole story by hand with the guard active, or listened
+to the audio mix.

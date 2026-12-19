@@ -8,7 +8,7 @@ namespace CampusLockdown.EditorTools
     /// <summary>A plain test room for movement and every kind of interaction. Not part of the story.</summary>
     public static class SandboxScene
     {
-        public static void Build(GameObject playerPrefab)
+        public static void Build(GameObject playerPrefab, GameObject visitorPrefab)
         {
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var floor = AssetStore.Material("SandboxFloor", AssetStore.Hex("3C4250"));
@@ -37,6 +37,13 @@ namespace CampusLockdown.EditorTools
             Box("Alarm", new Vector3(-2.5f, 0.5f, -3.8f), new Vector3(0.2f, 1f, 0.2f),
                 AssetStore.Material("SandboxRed", AssetStore.Hex("C0392B"), 0.5f)).AddComponent<TestAlarm>();
             Steps();
+
+            // the memory: her table behind the start, without the book it needs in the story
+            var table = Box("HerTable", new Vector3(2f, 0.74f, -4.3f), new Vector3(1.2f, 0.06f, 0.7f), accent);
+            Box("HerSeat", new Vector3(2f, 0.43f, -5f), new Vector3(0.45f, 0.06f, 0.45f), wall);
+            var visitor = (GameObject)PrefabUtility.InstantiatePrefab(visitorPrefab);
+            visitor.transform.position = new Vector3(2f, 0f, -5f);
+            table.AddComponent<Memory>().visitor = visitor;
 
             var sun = new GameObject("Moonlight").AddComponent<Light>();
             sun.type = LightType.Directional;

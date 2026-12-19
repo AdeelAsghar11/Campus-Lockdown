@@ -68,8 +68,9 @@ namespace CampusLockdown.EditorTools
         }
 
         /// <summary>Submeshes: eye white, iris, lips, brows.</summary>
-        public static Mesh Face()
+        public static Mesh Face(float brow = 1f)
         {
+            Ring Brow(float x, float y, float z, float side, float front) => new(x, y, z, side * brow, front * brow);
             var m = new MeshBuilder().Bone((int)B.Head);
             foreach (float s in new[] { -1f, 1f })
             {
@@ -77,8 +78,8 @@ namespace CampusLockdown.EditorTools
                 m.Sub(1).Ellipsoid(new Vector3(s * 0.033f, 1.66f, 0.1035f), new Vector3(0.0075f, 0.0075f, 0.003f), 12, 8);
                 m.Sub(3).Loft(new[]
                 {
-                    new Ring(s * 0.01f, 1.681f, 0.104f, 0.0045f, 0.0045f), new Ring(s * 0.03f, 1.688f, 0.103f, 0.006f, 0.005f),
-                    new Ring(s * 0.048f, 1.687f, 0.097f, 0.0048f, 0.004f), new Ring(s * 0.062f, 1.68f, 0.087f, 0.0018f, 0.0018f),
+                    Brow(s * 0.01f, 1.681f, 0.104f, 0.0045f, 0.0045f), Brow(s * 0.03f, 1.688f, 0.103f, 0.006f, 0.005f),
+                    Brow(s * 0.048f, 1.687f, 0.097f, 0.0048f, 0.004f), Brow(s * 0.062f, 1.68f, 0.087f, 0.0018f, 0.0018f),
                 }, 10);
             }
             m.Sub(2).Ellipsoid(new Vector3(0, 1.592f, 0.096f), new Vector3(0.026f, 0.0075f, 0.01f), 16, 8);
@@ -166,7 +167,8 @@ namespace CampusLockdown.EditorTools
             foreach (float s in new[] { -1f, 1f })
                 m.Loft(new[]
                 {
-                    new Ring(s * 0.12f, 1.405f, 0, 0.062f, 0.068f), new Ring(s * 0.21f, 1.415f, 0, 0.058f, 0.062f),
+                    // shallow at the shoulder, or it pokes through the back of the waistcoat when the arms hang
+                    new Ring(s * 0.12f, 1.405f, 0, 0.055f, 0.038f), new Ring(s * 0.21f, 1.415f, 0, 0.055f, 0.045f),
                     new Ring(s * 0.34f, 1.42f, 0, 0.049f, 0.051f), new Ring(s * 0.46f, 1.42f, 0, 0.043f, 0.045f),
                     new Ring(s * 0.6f, 1.42f, 0, 0.038f, 0.04f), new Ring(s * 0.705f, 1.42f, 0, 0.033f, 0.036f),
                 }, 18);

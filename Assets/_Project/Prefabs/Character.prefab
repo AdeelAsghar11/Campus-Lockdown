@@ -1180,6 +1180,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: CampusLockdown::CampusLockdown.ProceduralAnimator
   speed: 0
   crouching: 0
+  sitting: 0
 --- !u!1 &8303439743213509217
 GameObject:
   m_ObjectHideFlags: 0

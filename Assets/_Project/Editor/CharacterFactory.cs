@@ -87,7 +87,7 @@ namespace CampusLockdown.EditorTools
                 rig.Slot(slot).sharedMaterials = materials;
             }
             Body("Skin", Skin(), M("Skin", "B98563", 0.25f));
-            Body("Face", Face(), M("EyeWhite", "E9E6E0", 0.5f), M("Iris", "1A120C", 0.4f), M("Lips", "8E5149", 0.3f),
+            Body("Face", Face(), M("EyeWhite", "E9E6E0", 0.5f), M("Iris", "4A2A16", 0.5f), M("Lips", "99584F", 0.3f),
                 M("Hair", "15100D", 0.3f));
             BuildCosmetics();
             CharacterCustomizationManager.Apply(rig, CharacterCustomizationManager.Defaults());

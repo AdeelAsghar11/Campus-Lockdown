@@ -115,7 +115,8 @@ namespace CampusLockdown.EditorTools
         /// which shapes hairlines and beards with a smooth edge.
         /// </summary>
         public MeshBuilder Ellipsoid(Vector3 centre, Vector3 radii, int columns = 24, int rows = 14,
-            float lonFrom = -180f, float lonTo = 180f, Func<float, float> latFrom = null, Func<float, float> latTo = null)
+            float lonFrom = -180f, float lonTo = 180f, Func<float, float> latFrom = null, Func<float, float> latTo = null,
+            Func<Vector3, Vector3> shape = null)
         {
             var index = new int[columns + 1, rows + 1];
             bool closed = lonTo - lonFrom >= 359.9f;
@@ -131,8 +132,9 @@ namespace CampusLockdown.EditorTools
                 for (int r = 0; r <= rows; r++)
                 {
                     float lat = Mathf.Lerp(low, high, (float)r / rows) * Mathf.Deg2Rad, a = lon * Mathf.Deg2Rad;
-                    index[c, r] = Add(centre + Vector3.Scale(radii,
-                        new Vector3(Mathf.Cos(lat) * Mathf.Sin(a), Mathf.Sin(lat), Mathf.Cos(lat) * Mathf.Cos(a))));
+                    var point = centre + Vector3.Scale(radii,
+                        new Vector3(Mathf.Cos(lat) * Mathf.Sin(a), Mathf.Sin(lat), Mathf.Cos(lat) * Mathf.Cos(a)));
+                    index[c, r] = Add(shape?.Invoke(point) ?? point);
                 }
             }
             for (int c = 0; c < columns; c++)

@@ -228,9 +228,9 @@ namespace CampusLockdown.EditorTools
             var m = new MeshBuilder();
             m.Loft(new[]
             {
-                new Ring(0, 1.692f, 0, 0.092f, 0.108f), new Ring(0, 1.708f, 0, 0.11f, 0.128f),
-                new Ring(0, 1.724f, 0, 0.1f, 0.117f), new Ring(0, 1.738f, 0, 0.116f, 0.133f),
-                new Ring(0, 1.772f, 0, 0.11f, 0.126f), new Ring(0, 1.793f, 0, 0.072f, 0.084f),
+                new Ring(0, 1.692f, 0, 0.097f, 0.114f), new Ring(0, 1.708f, 0, 0.115f, 0.134f),
+                new Ring(0, 1.724f, 0, 0.106f, 0.125f), new Ring(0, 1.74f, 0, 0.121f, 0.14f),
+                new Ring(0, 1.778f, 0, 0.116f, 0.134f), new Ring(0, 1.804f, 0, 0.078f, 0.092f),
             }, 32, false, true);
             return m.Build();
         }

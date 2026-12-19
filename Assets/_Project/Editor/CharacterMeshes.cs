@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace CampusLockdown.EditorTools
@@ -74,7 +75,11 @@ namespace CampusLockdown.EditorTools
             {
                 m.Sub(0).Ellipsoid(new Vector3(s * 0.033f, 1.66f, 0.0955f), new Vector3(0.017f, 0.01f, 0.009f), 14, 8);
                 m.Sub(1).Ellipsoid(new Vector3(s * 0.033f, 1.66f, 0.1035f), new Vector3(0.0075f, 0.0075f, 0.003f), 12, 8);
-                m.Sub(3).Box(new Vector3(s * 0.036f, 1.684f, 0.099f), new Vector3(0.038f, 0.008f, 0.012f), Quaternion.Euler(0, s * 14f, -s * 4f));
+                m.Sub(3).Loft(new[]
+                {
+                    new Ring(s * 0.01f, 1.681f, 0.104f, 0.0045f, 0.0045f), new Ring(s * 0.03f, 1.688f, 0.103f, 0.006f, 0.005f),
+                    new Ring(s * 0.048f, 1.687f, 0.097f, 0.0048f, 0.004f), new Ring(s * 0.062f, 1.68f, 0.087f, 0.0018f, 0.0018f),
+                }, 10);
             }
             m.Sub(2).Ellipsoid(new Vector3(0, 1.592f, 0.096f), new Vector3(0.026f, 0.0075f, 0.01f), 16, 8);
             return Finish(m);
@@ -88,20 +93,60 @@ namespace CampusLockdown.EditorTools
                            : Mathf.Lerp(side, back, (a - 90f) / 60f);
         }
 
+        // Straight lines between (longitude, latitude) points, mirrored left and right.
+        static float Along(float lon, params (float at, float lat)[] points)
+        {
+            float a = Mathf.Abs(lon);
+            for (int i = 1; i < points.Length; i++)
+                if (a <= points[i].at)
+                    return Mathf.Lerp(points[i - 1].lat, points[i].lat, Mathf.InverseLerp(points[i - 1].at, points[i].at, a));
+            return points[^1].lat;
+        }
+
+        /// <summary>Short at the sides, thick on top, swept from his right with a lock falling on the forehead.</summary>
         public static Mesh HairSidePart()
         {
             var m = new MeshBuilder().Bone((int)B.Head);
-            m.Ellipsoid(HeadCentre, HeadRadii * 1.07f, 48, 14, latFrom: lon => Hairline(lon, 36f, 8f, -30f));
-            m.Ellipsoid(new Vector3(0.016f, 1.733f, 0.032f), new Vector3(0.074f, 0.034f, 0.076f), 24, 12);
+            Vector3 radii = HeadRadii * 1.055f;
+
+            // hairline: dips over the left half of the forehead, where the fringe falls
+            float Edge(float lon) =>
+                Along(lon, (0f, 42f), (38f, 37f), (55f, 30f), (72f, 17f), (95f, 16f), (125f, -12f), (180f, -30f))
+                - 10f * Mathf.Exp(-Mathf.Pow((lon + 14f) / 17f, 2f));
+
+            Vector3 Style(Vector3 p)
+            {
+                Vector3 d = p - HeadCentre;
+                float top = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.4f, 0.95f, d.y / radii.y));
+                float front = Mathf.Clamp01(d.z / radii.z * 0.7f + 0.45f);
+                // grooves running forward and across, like combed strands
+                float strand = Mathf.Sin((p.x + p.z * 0.55f) * Mathf.PI * 2f / 0.024f);
+                p.y += top * (0.012f + 0.02f * front + 0.0045f * strand);
+                p.z += top * front * (0.009f + 0.003f * strand);
+                p.x -= top * front * 0.012f;
+                return p;
+            }
+            m.Ellipsoid(HeadCentre, radii, 120, 36, latFrom: Edge, shape: Style);
+
+            // the loose strands of the fringe, pointed at both ends so that they grow out of the hair
+            void Lock(params (float x, float y, float z, float width)[] path) =>
+                m.Loft(path.Select(p => new Ring(p.x, p.y, p.z, p.width, p.width * 0.45f)).ToArray(), 12);
+            Lock((0.036f, 1.752f, 0.075f, 0.002f), (0.012f, 1.754f, 0.098f, 0.01f), (-0.014f, 1.74f, 0.109f, 0.009f),
+                (-0.03f, 1.721f, 0.109f, 0.005f), (-0.037f, 1.707f, 0.105f, 0.0012f));
+            Lock((0.004f, 1.76f, 0.072f, 0.002f), (-0.026f, 1.751f, 0.095f, 0.009f), (-0.048f, 1.733f, 0.099f, 0.008f),
+                (-0.062f, 1.713f, 0.093f, 0.004f), (-0.069f, 1.699f, 0.086f, 0.0012f));
             return Finish(m);
         }
 
+        /// <summary>Dense boxed beard: a high cheek line into the sideburns, full under the chin.</summary>
         public static Mesh BeardShort()
         {
             var m = new MeshBuilder().Bone((int)B.Head);
-            m.Ellipsoid(HeadCentre, HeadRadii * 1.03f, 40, 10, -95f, 95f,
-                latTo: lon => Mathf.Lerp(-36f, -2f, Mathf.SmoothStep(0, 1, (Mathf.Abs(lon) - 35f) / 55f)));
-            Moustache(m);
+            // taller than the head, so it reaches below the chin; the lower edge follows the jaw to the ear
+            m.Ellipsoid(HeadCentre, Vector3.Scale(HeadRadii, new Vector3(1.05f, 1.11f, 1.06f)), 72, 18, -91f, 91f,
+                latFrom: lon => Along(lon, (0f, -90f), (45f, -90f), (62f, -55f), (78f, -32f), (91f, -18f)),
+                latTo: lon => Along(lon, (0f, -28f), (15f, -28f), (23f, -20f), (46f, -19f), (66f, -10f), (80f, 2f), (91f, 9f)));
+            Moustache(m, 1.35f);
             return Finish(m);
         }
 

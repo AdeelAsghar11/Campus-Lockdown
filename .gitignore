@@ -78,6 +78,9 @@ sysinfo.txt
 # Mono auto generated files
 mono_crash.*
 
+# Photographs used as visual reference: never committed
+/Reference/
+
 # Builds
 *.apk
 *.aab

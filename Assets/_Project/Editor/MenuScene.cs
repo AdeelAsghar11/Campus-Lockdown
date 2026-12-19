@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 
 namespace CampusLockdown.EditorTools
 {
-    /// <summary>The first scene: a lit character on the right, menus built at runtime on the left.</summary>
+    /// <summary>The first scene: a lit character in front of the campus, menus built at runtime on the left.</summary>
     public static class MenuScene
     {
         public static void Build(GameObject characterPrefab)
@@ -42,6 +42,14 @@ namespace CampusLockdown.EditorTools
             Sun("Rim", "7F9BFF", 0.9f, new Vector3(20f, -140f, 0f), LightShadows.None);
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = AssetStore.Hex("5A6074");
+
+            CampusBackdrop.Build();
+            // distance fades into the night sky
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = camera.backgroundColor;
+            RenderSettings.fogStartDistance = 18f;
+            RenderSettings.fogEndDistance = 75f;
 
             var menu = new GameObject("Menu").AddComponent<MainMenu>();
             menu.character = character.GetComponent<CharacterRig>();

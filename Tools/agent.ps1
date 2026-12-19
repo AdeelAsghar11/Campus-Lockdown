@@ -55,6 +55,20 @@ function Wait-Unity([string[]]$argv, [scriptblock]$done) {
 function Compile {
     $null = Unity 'script', 'recompile'
     $state = Wait-Unity 'script', 'recompile_status' { param($r) $r.status -notin 'triggered', 'compiling', 'reloading' }
+    # A background editor can miss a changed file and report "up_to_date", and tests would then run old code.
+    $built = (Get-ChildItem Library/ScriptAssemblies -Filter *.dll | Measure-Object LastWriteTime -Maximum).Maximum
+    $missed = @(Get-ChildItem Assets -Recurse -Filter *.cs | Where-Object LastWriteTime -gt $built)
+    if ($state.status -eq 'up_to_date' -and $missed) {
+        $imports = $missed | ForEach-Object {
+            $path = [IO.Path]::GetRelativePath($root, $_.FullName).Replace('\', '/')
+            "UnityEditor.AssetDatabase.ImportAsset(`"$path`", UnityEditor.ImportAssetOptions.ForceUpdate);"
+        }
+        $force = "$imports UnityEditor.Compilation.CompilationPipeline.RequestScriptCompilation(); return true;"
+        $null = Unity 'script', 'eval', '--code', $force
+        Start-Sleep 5
+        $state = Wait-Unity 'script', 'recompile_status' { param($r) $r.status -notin 'triggered', 'compiling', 'reloading' }
+        'compile: a changed script had been missed, recompiled'
+    }
     "compile: status=$($state.status) failed=$($state.compilationFailed)"
     if ($state.compilationFailed) { $state.errors | Out-String; throw 'Compile errors (see the paths above).' }
 }

@@ -3,13 +3,15 @@
 Only Claude Code edits this file.
 
 ## Status
-**C5 complete.** Next: **C6**, after World W6.
+**C5 complete**, plus the owner's likeness and menu backdrop requests. Next: **C6** (W-3, W-4 and W-5 are open).
 
 ## For the World lane
 Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
-- C-2: for W6, the Windows build is `Builds/Windows/CampusLockdown.exe` (`pwsh Tools/agent.ps1 player world`
-  rebuilds it). The self-test commands are in `TESTING.md`; run its launches one at a time. One early build's
-  screenshots showed no label in the first inventory slot; later builds do. Cause unknown, please watch for it.
+- C-3: the owner wants the buildings in the game to resemble the real campus. Reference photographs are in
+  `Reference/campus/` (git-ignored: never commit them): a pale stone academic block with a grey entrance portal and
+  glass top floor, a long white block with dark window bands, and red brick blocks with cream window frames and a
+  "COMSATS Wah Campus" sign. The environments are yours; `Editor/CampusBackdrop.cs` shows the look used behind the
+  menu. Keep markers and walking routes clear.
 
 ## Resolved items from the World lane
 - W-1: the gameplay camera made by `ProjectBuilder.AddPlayer` now renders post-processing.
@@ -33,6 +35,10 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 - C5: `-autotest` makes the built game play the story and check what survives a restart. The walkthrough is shared
   with the PlayMode test (`Scripts/Core/Playthrough.cs`).
 - C5: buttons no longer flash white as a screen opens.
+- Owner request: the default hair and beard, brows and eye colour now follow Majid's photographs; the pakol is a
+  little roomier. Saved looks still load (asset names unchanged).
+- Owner request: the main menu has the campus at night behind it.
+- `agent.ps1` recompiles when a changed script was missed and Unity reports "up_to_date".
 - The saved look is worn by the player in every scene. `Character.prefab` itself stays default.
 - Menus and HUD scale so that nothing overlaps in windows that are not 16:9.
 
@@ -42,7 +48,6 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 - `build core` still rewrites both Core scenes with new internal ids. Harmless, but noisy in diffs.
 - Waistcoat clips slightly where it meets the sleeves.
 - Backed into a tight corner, the camera crowds into the back of Majid's head.
-- Likeness is generic until reference photographs arrive.
 
 ## Test results
 
@@ -53,3 +58,4 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 | 2026-12-19 | C3 | 17/17 pass | 25/25 pass | Win, timeout, caught and restart paths; HUD, pause and end screens captured. Not played by hand. Includes World tests in progress. |
 | 2026-12-19 | C4 | 34/34 pass | 29/29 pass | Playthrough from menu to ending (guard off); guard wiring tested; each level captured; idle start safe for 60 s. Not played by hand. |
 | 2026-12-19 | C5 | 38/38 pass | 32/32 pass | Built game played menu to ending (guard off) and kept the saved look and volume over a restart. Not played by hand. |
+| 2026-12-19 | Likeness and menu | 38/38 pass | 34/34 pass | Close-up and menu renders reviewed; built game self-test passed. |

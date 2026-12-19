@@ -41,6 +41,7 @@ namespace CampusLockdown.Tests
         [UnityTest]
         public IEnumerator EveryMenuScreenOpensAndReturns()
         {
+            Assert.IsNotNull(GameObject.Find("Campus"), "The campus is behind the menu.");
             Click("How to Play");
             Click("Back");
             Click("Settings");

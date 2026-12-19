@@ -3,6 +3,9 @@
 Changes of milestones in progress are listed in `lanes/`; Core merges them here.
 
 ## 2026-12-19
+- Changed: Majid's hair, beard, brows and eyes follow the reference photographs.
+- Added: the campus at night behind the main menu.
+- Fixed: the compile step no longer misses a changed script in a background editor.
 - Added: sound and music in the game, the Windows build, and a self-test mode for the built game.
 - Added: the four story levels with their puzzles, the guard in levels 2 to 4, and Hamza at the ending. Play Game starts level 1.
 - Added: on-screen clock, chances, hints, objectives, pause, victory and game-over screens, restart and checkpoints.

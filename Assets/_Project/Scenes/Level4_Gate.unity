@@ -119,53 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &14111859
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 14111861}
-  - component: {fileID: 14111860}
-  m_Layer: 0
-  m_Name: Hide_1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &14111860
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 14111859}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1bd1decff949fe478b2b7629a7c3d30, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.HidingSpot
-  hidePoint: {fileID: 1844004419}
-  label: Hide behind the screen
---- !u!4 &14111861
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 14111859}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.02, y: 0.02, z: 9.45}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &61131004
+--- !u!1001 &96785818
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -176,7 +130,7 @@ PrefabInstance:
     - target: {fileID: 205315211904868788, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 871251838}
+      objectReference: {fileID: 1409099758}
     - target: {fileID: 205315211904868788, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
       propertyPath: cycleSeconds
       value: 12
@@ -188,19 +142,19 @@ PrefabInstance:
     - target: {fileID: 205315211904868788, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
       propertyPath: 'waypoints.Array.data[0]'
       value: 
-      objectReference: {fileID: 1844004422}
+      objectReference: {fileID: 137968114}
     - target: {fileID: 205315211904868788, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
       propertyPath: 'waypoints.Array.data[1]'
       value: 
-      objectReference: {fileID: 1844004421}
+      objectReference: {fileID: 137968113}
     - target: {fileID: 205315211904868788, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
       propertyPath: 'waypoints.Array.data[2]'
       value: 
-      objectReference: {fileID: 1844004420}
+      objectReference: {fileID: 137968112}
     - target: {fileID: 205315211904868788, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
       propertyPath: 'waypoints.Array.data[3]'
       value: 
-      objectReference: {fileID: 1844004416}
+      objectReference: {fileID: 137968108}
     - target: {fileID: 2810542060318438738, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
       propertyPath: m_Name
       value: Guard
@@ -251,34 +205,34 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2810542060318438738, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 61131008}
+      addedObject: {fileID: 96785822}
     - targetCorrespondingSourceObject: {fileID: 2810542060318438738, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 61131007}
+      addedObject: {fileID: 96785821}
   m_SourcePrefab: {fileID: 100100000, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
---- !u!1 &61131005 stripped
+--- !u!1 &96785819 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2810542060318438738, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
-  m_PrefabInstance: {fileID: 61131004}
+  m_PrefabInstance: {fileID: 96785818}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &61131006 stripped
+--- !u!114 &96785820 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 205315211904868788, guid: f7fa70c49c2b20e45b05bfa2a2f841b1, type: 3}
-  m_PrefabInstance: {fileID: 61131004}
+  m_PrefabInstance: {fileID: 96785818}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 61131005}
+  m_GameObject: {fileID: 96785819}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55b15282a59b83744b0771982ae9c011, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CampusLockdown::CampusLockdown.GuardAI
---- !u!114 &61131007
+--- !u!114 &96785821
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 61131005}
+  m_GameObject: {fileID: 96785819}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 927651f3763bac44bae8fdbe393cc6b5, type: 3}
@@ -295,20 +249,112 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 60e600884ecdc0b4096c84ad48a76bee, type: 2}
   - {fileID: 11400000, guid: ad2e7ff64cf537740b5816121f3a2b1f, type: 2}
   - {fileID: 11400000, guid: 811f46c1d49f3e54a8dfdc5c408363d9, type: 2}
---- !u!114 &61131008
+--- !u!114 &96785822
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 61131005}
+  m_GameObject: {fileID: 96785819}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e12d2ef1051cbf04dad0523255be967c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CampusLockdown::CampusLockdown.GuardWatch
-  guard: {fileID: 61131006}
---- !u!1 &621907901
+  guard: {fileID: 96785820}
+--- !u!1001 &137968107
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5827882351982529650, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+      propertyPath: m_Name
+      value: Ground
+      objectReference: {fileID: 0}
+    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+--- !u!4 &137968108 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2785296284351018416, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+  m_PrefabInstance: {fileID: 137968107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &137968109 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2886805884038754918, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+  m_PrefabInstance: {fileID: 137968107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &137968110 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 836891368318121892, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+  m_PrefabInstance: {fileID: 137968107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &137968111 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3493569391572627917, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+  m_PrefabInstance: {fileID: 137968107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &137968112 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8983982314806433773, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+  m_PrefabInstance: {fileID: 137968107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &137968113 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6943845315198267062, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+  m_PrefabInstance: {fileID: 137968107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &137968114 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5257693737632091462, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
+  m_PrefabInstance: {fileID: 137968107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &144654752
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -316,9 +362,112 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 621907904}
-  - component: {fileID: 621907903}
-  - component: {fileID: 621907902}
+  - component: {fileID: 144654754}
+  - component: {fileID: 144654753}
+  m_Layer: 0
+  m_Name: Level
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &144654753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144654752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf77011cc86c3b4fbc5c517b15a9a54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.LevelInfo
+  title: 'Level 4: The main gate'
+  intro: Outside at last. Only the main gate left, and the guard is in a hurry.
+  ending: Hamza is waiting outside. "I moved it to the lab to charge it. The clues were so you'd learn to keep a backup!"
+  steps:
+  - flag: took:GateKey
+    objective: Find the key to the main gate.
+    hint: Look on the window sill of the security room.
+  - flag: Gate
+    objective: Open the main gate.
+    hint: Select the gate key, then use the gate.
+  - flag: 
+    objective: Walk out.
+    hint: Through the gate and into the street.
+--- !u!4 &144654754
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144654752}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &451584562
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 451584564}
+  - component: {fileID: 451584563}
+  m_Layer: 0
+  m_Name: Hide_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &451584563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451584562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1bd1decff949fe478b2b7629a7c3d30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.HidingSpot
+  hidePoint: {fileID: 137968111}
+  label: Hide behind the screen
+--- !u!4 &451584564
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451584562}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.02, y: 0.02, z: 9.45}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &966905072
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 966905075}
+  - component: {fileID: 966905074}
+  - component: {fileID: 966905073}
   m_Layer: 0
   m_Name: Exit
   m_TagString: Untagged
@@ -326,13 +475,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &621907902
+--- !u!114 &966905073
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 621907901}
+  m_GameObject: {fileID: 966905072}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 19433e3c3c5bcbe40bf76a7f9d56c5d0, type: 3}
@@ -341,13 +490,13 @@ MonoBehaviour:
   required: {fileID: 11400000, guid: c4673f0482fa44e41ba7105199fdbe36, type: 2}
   missingLine: I'm not leaving without my laptop.
   nextScene: 
---- !u!65 &621907903
+--- !u!65 &966905074
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 621907901}
+  m_GameObject: {fileID: 966905072}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -362,13 +511,13 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 6, y: 2, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!4 &621907904
+--- !u!4 &966905075
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 621907901}
+  m_GameObject: {fileID: 966905072}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: 16}
@@ -377,7 +526,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &656942615
+--- !u!1 &1064225295
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -385,45 +534,152 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 656942617}
-  - component: {fileID: 656942616}
+  - component: {fileID: 1064225297}
+  - component: {fileID: 1064225296}
   m_Layer: 0
-  m_Name: Hide_2
+  m_Name: Hud
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &656942616
+--- !u!114 &1064225296
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 656942615}
+  m_GameObject: {fileID: 1064225295}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1bd1decff949fe478b2b7629a7c3d30, type: 3}
+  m_Script: {fileID: 11500000, guid: 5b1d90cff3d804f448b71be79f2c5570, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.HidingSpot
-  hidePoint: {fileID: 1844004418}
-  label: Hide behind the screen
---- !u!4 &656942617
+  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.Hud
+  player: {fileID: 1409099758}
+--- !u!4 &1064225297
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 656942615}
+  m_GameObject: {fileID: 1064225295}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.02, y: 0.02, z: 2.45}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &871251837
+--- !u!1 &1194033221
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1194033225}
+  - component: {fileID: 1194033224}
+  - component: {fileID: 1194033223}
+  - component: {fileID: 1194033222}
+  m_Layer: 0
+  m_Name: GateKey
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1194033222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194033221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ffb4779b1858f14abeae829a93c4cd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.Pickup
+  item: {fileID: 11400000, guid: d7cbceed3f6abff4fbcd25a4b675904e, type: 2}
+  label: 
+  requiresFlag: 
+  takenLine: The gate key, left on the sill.
+  visual: {fileID: 1194033221}
+--- !u!23 &1194033223
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194033221}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e5445787839111d448d13b2f0a4cbc2c, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1194033224
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194033221}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1194033225
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194033221}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8, y: 1.18, z: 8.71}
+  m_LocalScale: {x: 0.22, y: 0.04, z: 0.09}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1409099757
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -474,7 +730,7 @@ PrefabInstance:
     - target: {fileID: 5365906312578776227, guid: 4cdfb17d08448b74aab2ca90e90c8f47, type: 3}
       propertyPath: view
       value: 
-      objectReference: {fileID: 1468781440}
+      objectReference: {fileID: 1587626072}
     - target: {fileID: 5373894291103069948, guid: 4cdfb17d08448b74aab2ca90e90c8f47, type: 3}
       propertyPath: m_Name
       value: Player
@@ -484,10 +740,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4cdfb17d08448b74aab2ca90e90c8f47, type: 3}
---- !u!114 &871251838 stripped
+--- !u!114 &1409099758 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5365906312578776227, guid: 4cdfb17d08448b74aab2ca90e90c8f47, type: 3}
-  m_PrefabInstance: {fileID: 871251837}
+  m_PrefabInstance: {fileID: 1409099757}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -495,12 +751,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faba9af603cf06148b1a96bfe970b25c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CampusLockdown::CampusLockdown.PlayerController
---- !u!4 &871251839 stripped
+--- !u!4 &1409099759 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2861920233962939517, guid: 4cdfb17d08448b74aab2ca90e90c8f47, type: 3}
-  m_PrefabInstance: {fileID: 871251837}
+  m_PrefabInstance: {fileID: 1409099757}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1068780645
+--- !u!1 &1532837587
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -508,71 +764,45 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1068780648}
-  - component: {fileID: 1068780647}
-  - component: {fileID: 1068780646}
+  - component: {fileID: 1532837589}
+  - component: {fileID: 1532837588}
   m_Layer: 0
-  m_Name: Gate Lock
+  m_Name: Hide_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1068780646
+--- !u!114 &1532837588
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1068780645}
+  m_GameObject: {fileID: 1532837587}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d64a0aae0cd25b949be7f8aed3391454, type: 3}
+  m_Script: {fileID: 11500000, guid: b1bd1decff949fe478b2b7629a7c3d30, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.Door
-  key: {fileID: 11400000, guid: d7cbceed3f6abff4fbcd25a4b675904e, type: 2}
-  requiresFlag: 
-  openFlag: Gate
-  leaf: {fileID: 1844004417}
-  openAngle: 90
-  lockedLine: The main gate is locked. The security room might have the key.
---- !u!65 &1068780647
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1068780645}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 3.3, y: 2.2, z: 0.3}
-  m_Center: {x: 0, y: 1.1, z: 0}
---- !u!4 &1068780648
+  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.HidingSpot
+  hidePoint: {fileID: 137968110}
+  label: Hide behind the screen
+--- !u!4 &1532837589
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1068780645}
+  m_GameObject: {fileID: 1532837587}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 14}
+  m_LocalPosition: {x: 7.02, y: 0.02, z: 2.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1245800758
+--- !u!1 &1587626071
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -580,56 +810,11 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1245800760}
-  - component: {fileID: 1245800759}
-  m_Layer: 0
-  m_Name: Hud
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1245800759
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1245800758}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b1d90cff3d804f448b71be79f2c5570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.Hud
-  player: {fileID: 871251838}
---- !u!4 &1245800760
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1245800758}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1468781439
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1468781444}
-  - component: {fileID: 1468781443}
-  - component: {fileID: 1468781442}
-  - component: {fileID: 1468781441}
-  - component: {fileID: 1468781440}
+  - component: {fileID: 1587626076}
+  - component: {fileID: 1587626075}
+  - component: {fileID: 1587626074}
+  - component: {fileID: 1587626073}
+  - component: {fileID: 1587626072}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -637,19 +822,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1468781440
+--- !u!114 &1587626072
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1468781439}
+  m_GameObject: {fileID: 1587626071}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62b37c4f511b86246835a9f8e8428412, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CampusLockdown::CampusLockdown.ThirdPersonCamera
-  target: {fileID: 871251839}
+  target: {fileID: 1409099759}
   distance: 3.2
   height: 1.55
   shoulder: 0.25
@@ -659,13 +844,13 @@ MonoBehaviour:
   degreesPerPixel: 0.12
   yaw: 0
   pitch: 12
---- !u!114 &1468781441
+--- !u!114 &1587626073
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1468781439}
+  m_GameObject: {fileID: 1587626071}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
@@ -703,21 +888,21 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!81 &1468781442
+--- !u!81 &1587626074
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1468781439}
+  m_GameObject: {fileID: 1587626071}
   m_Enabled: 1
---- !u!20 &1468781443
+--- !u!20 &1587626075
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1468781439}
+  m_GameObject: {fileID: 1587626071}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
@@ -762,13 +947,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &1468781444
+--- !u!4 &1587626076
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1468781439}
+  m_GameObject: {fileID: 1587626071}
   serializedVersion: 2
   m_LocalRotation: {x: 0.104528464, y: 0, z: 0, w: 0.9945219}
   m_LocalPosition: {x: 0.25, y: 2.2353175, z: -16.630072}
@@ -777,172 +962,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1498078490
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1498078494}
-  - component: {fileID: 1498078493}
-  - component: {fileID: 1498078492}
-  - component: {fileID: 1498078491}
-  m_Layer: 0
-  m_Name: GateKey
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1498078491
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498078490}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ffb4779b1858f14abeae829a93c4cd7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.Pickup
-  item: {fileID: 11400000, guid: d7cbceed3f6abff4fbcd25a4b675904e, type: 2}
-  label: 
-  requiresFlag: 
-  takenLine: The gate key, left on the sill.
-  visual: {fileID: 1498078490}
---- !u!23 &1498078492
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498078490}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: e5445787839111d448d13b2f0a4cbc2c, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1498078493
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498078490}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &1498078494
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498078490}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8, y: 1.18, z: 8.71}
-  m_LocalScale: {x: 0.22, y: 0.04, z: 0.09}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1661234828
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1661234830}
-  - component: {fileID: 1661234829}
-  m_Layer: 0
-  m_Name: Level
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1661234829
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1661234828}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5cf77011cc86c3b4fbc5c517b15a9a54, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.LevelInfo
-  title: 'Level 4: The main gate'
-  intro: Outside at last. Only the main gate left, and the guard is in a hurry.
-  ending: Hamza is waiting outside. "I moved it to the lab to charge it. The clues were so you'd learn to keep a backup!"
-  steps:
-  - flag: took:GateKey
-    objective: Find the key to the main gate.
-    hint: Look on the window sill of the security room.
-  - flag: Gate
-    objective: Open the main gate.
-    hint: Select the gate key, then use the gate.
-  - flag: 
-    objective: Walk out.
-    hint: Through the gate and into the street.
---- !u!4 &1661234830
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1661234828}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1702885394
+--- !u!1001 &1629859669
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1000,20 +1020,20 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7990335892677361885, guid: da7da617a3be55d468027590dbd0b4fc, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1702885396}
+      addedObject: {fileID: 1629859671}
   m_SourcePrefab: {fileID: 100100000, guid: da7da617a3be55d468027590dbd0b4fc, type: 3}
---- !u!1 &1702885395 stripped
+--- !u!1 &1629859670 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7990335892677361885, guid: da7da617a3be55d468027590dbd0b4fc, type: 3}
-  m_PrefabInstance: {fileID: 1702885394}
+  m_PrefabInstance: {fileID: 1629859669}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1702885396
+--- !u!114 &1629859671
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1702885395}
+  m_GameObject: {fileID: 1629859670}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 927651f3763bac44bae8fdbe393cc6b5, type: 3}
@@ -1030,111 +1050,91 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5d3c9f170467cc24da7d4673a4b7b4f3, type: 2}
   - {fileID: 11400000, guid: 459ff4bdaa40bec4688c9177c88fec04, type: 2}
   - {fileID: 11400000, guid: 811f46c1d49f3e54a8dfdc5c408363d9, type: 2}
---- !u!1001 &1844004415
-PrefabInstance:
+--- !u!1 &1966248854
+GameObject:
   m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1966248857}
+  - component: {fileID: 1966248856}
+  - component: {fileID: 1966248855}
+  m_Layer: 0
+  m_Name: Gate Lock
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1966248855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966248854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64a0aae0cd25b949be7f8aed3391454, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CampusLockdown::CampusLockdown.Door
+  key: {fileID: 11400000, guid: d7cbceed3f6abff4fbcd25a4b675904e, type: 2}
+  requiresFlag: 
+  openFlag: Gate
+  leaf: {fileID: 137968109}
+  openAngle: 90
+  lockedLine: The main gate is locked. The security room might have the key.
+--- !u!65 &1966248856
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966248854}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.3, y: 2.2, z: 0.3}
+  m_Center: {x: 0, y: 1.1, z: 0}
+--- !u!4 &1966248857
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966248854}
   serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5827882351982529650, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-      propertyPath: m_Name
-      value: Ground
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8006135579508736318, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
---- !u!4 &1844004416 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2785296284351018416, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-  m_PrefabInstance: {fileID: 1844004415}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1844004417 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2886805884038754918, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-  m_PrefabInstance: {fileID: 1844004415}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1844004418 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 836891368318121892, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-  m_PrefabInstance: {fileID: 1844004415}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1844004419 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3493569391572627917, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-  m_PrefabInstance: {fileID: 1844004415}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1844004420 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8983982314806433773, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-  m_PrefabInstance: {fileID: 1844004415}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1844004421 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6943845315198267062, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-  m_PrefabInstance: {fileID: 1844004415}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1844004422 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5257693737632091462, guid: 6611f87782397354aab40e9bb1ccb7ba, type: 3}
-  m_PrefabInstance: {fileID: 1844004415}
-  m_PrefabAsset: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1844004415}
-  - {fileID: 871251837}
-  - {fileID: 1468781444}
-  - {fileID: 1245800760}
-  - {fileID: 1661234830}
-  - {fileID: 1498078494}
-  - {fileID: 1068780648}
-  - {fileID: 621907904}
-  - {fileID: 1702885394}
-  - {fileID: 14111861}
-  - {fileID: 656942617}
-  - {fileID: 61131004}
+  - {fileID: 137968107}
+  - {fileID: 1409099757}
+  - {fileID: 1587626076}
+  - {fileID: 1064225297}
+  - {fileID: 144654754}
+  - {fileID: 1194033225}
+  - {fileID: 1966248857}
+  - {fileID: 966905075}
+  - {fileID: 1629859669}
+  - {fileID: 451584564}
+  - {fileID: 1532837589}
+  - {fileID: 96785818}

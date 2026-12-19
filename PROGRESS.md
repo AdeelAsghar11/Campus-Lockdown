@@ -12,6 +12,7 @@ Live status of each lane: [lanes/core.md](lanes/core.md) and [lanes/world.md](la
   W2: computer lab and ground. W3: guard patrol and stealth.
 - 2026-12-19 · C4: the four levels assembled; the story can be played from the menu to the ending.
 - 2026-12-19 · C5, W4, W5: sound, visual polish and the Windows build, which plays itself through without errors.
+- 2026-12-19 · W6 passed. Majid reshaped from reference photographs; campus backdrop added to the main menu.
 
 ## Decisions
 - Generated stylized humanoid and generated geometry/audio: no external assets.
@@ -20,5 +21,4 @@ Live status of each lane: [lanes/core.md](lanes/core.md) and [lanes/world.md](la
 - `com.unity.test-framework` is a direct dependency.
 
 ## Waiting on the owner
-- Reference photographs of Majid (likeness stays generic until then).
-- Campus photographs, if wanted as visual reference.
+- A look at the new likeness and menu backdrop.

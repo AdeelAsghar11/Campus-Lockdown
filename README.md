@@ -1,89 +1,105 @@
 # Campus Lockdown
 
-A third-person 3D mystery, puzzle and stealth escape game set on a university campus at night.
-Majid wakes up in a dark classroom, his laptop is gone, and the gate is locked.
+A third-person 3D mystery, puzzle and stealth game set on a university campus at night. Windows, Unity.
 
-## Technology
+![Main menu, with the campus at night behind it](docs/images/menu.png)
 
-| | |
+## The story
+
+It is the night before the final project submission. Majid, a final-year student, dozes off in a classroom and
+wakes at 9:40 PM. The building is dark, the gate is locked, and his phone and laptop, with the only copy of his
+project, are gone. A torn note says: *"Your laptop is safe where code opens the way."*
+
+## Features
+
+- **Six levels:** classroom, corridor, faculty offices, library, computer lab and main gate.
+- **Puzzles:** keys, codes, a drive order and a book to find. Codes and hiding places change every run.
+- **Stealth:** a night guard who sees you, hears you running and gives chase, a security camera, and hiding spots.
+- **Pressure:** a 15-minute clock, three chances and three hints.
+- **A memory:** a flashback in the library, with its own love theme.
+- **Extras:** a notebook that keeps your clues, five hidden photographs, and character customization.
+- **Made by code:** the levels, characters, textures, sounds and music are generated; no art or audio is downloaded.
+
+## Screenshots
+
+| Classroom | Corridor |
 |---|---|
-| Engine | Unity **6000.7.1f1** (Universal Render Pipeline) |
-| Language | C# |
-| Target | Windows PC (standalone) |
-| Packages | Input System, uGUI, URP, Unity Test Framework |
+| ![Majid wakes in the dark classroom](docs/images/classroom.png) | ![The night guard walking the corridor](docs/images/corridor.png) |
 
-## Setup
-
-1. Install Git and [Git LFS](https://git-lfs.com), then `git clone` this repository.
-2. Add the folder in Unity Hub and open it with Unity 6000.7.1f1.
-3. Open `Assets/_Project/Scenes/MainMenu.unity`, press Play and choose **Play Game**. Click to capture the mouse,
-   Esc pauses.
+![The path to the main gate, between the campus buildings](docs/images/gate.png)
 
 ## Controls
-
-On the customization screen, drag the character to turn it.
 
 | Input | Action |
 |---|---|
 | W A S D | Move |
 | Mouse | Look |
-| Shift | Run |
+| Shift | Run (the guard can hear you) |
 | E or left click | Interact |
 | 1–6 or mouse wheel | Select an inventory item |
 | F | Examine the selected item |
-| H | Hint (costs 20 seconds) |
 | J | Notebook: the clues read so far |
+| H | Hint (costs 20 seconds) |
 | Right click | Close a panel / deselect |
 | Esc | Close a panel, or pause |
 | Alt+Enter | Full screen or window (also under Settings) |
 
-Six levels: classroom, corridor, faculty offices, library, computer lab and main gate. The codes, the drive order
-and the shelf with her book are different in every run. Five old photographs are hidden in the levels; the ending
-counts the ones found.
+On the customization screen, drag the character to turn it.
 
-## Build
+## Run from source
+
+You need [Unity **6000.7.1f1**](https://unity.com/releases/editor/archive) and [Git LFS](https://git-lfs.com).
+
+```bash
+git lfs install
+git clone https://github.com/AdeelAsghar11/Campus-Lockdown-2026-12-18_21-04-49.git
+```
+
+Add the folder in Unity Hub, open `Assets/_Project/Scenes/MainMenu.unity`, press Play and choose **Play Game**.
+Click to capture the mouse.
+
+### Build the game
 
 **Campus Lockdown > Build Windows** (or `pwsh Tools/agent.ps1 player core`) writes
-`Builds/Windows/CampusLockdown.exe`. Builds are not committed; to hand the game over, copy the whole
-`Builds/Windows` folder, except `CampusLockdown_BackUpThisFolder_ButDontShipItWithYourGame`.
+`Builds/Windows/CampusLockdown.exe`. To hand the game over, copy the whole `Builds/Windows` folder, except
+`CampusLockdown_BackUpThisFolder_ButDontShipItWithYourGame`.
 
-### Installer
+### Build the installer
 
-With [Inno Setup 6](https://jrsoftware.org/isinfo.php) installed, build the game first, then compile
-`Tools/installer.iss` (open it and press **Compile**, or run `ISCC.exe Tools\installer.iss`). It writes
-`Builds/Installer/CampusLockdown-Setup.exe`, a single file that installs for the current user without
-administrator rights, with Start menu and desktop shortcuts and an uninstaller. It is not code-signed, so
-Windows may warn about it the first time.
+With [Inno Setup 6](https://jrsoftware.org/isinfo.php), build the game first, then compile `Tools/installer.iss`.
+It writes `Builds/Installer/CampusLockdown-Setup.exe`, which installs for the current user without administrator
+rights and can be uninstalled. It is not code-signed, so Windows may warn about it the first time.
 
-## Regenerating content
+### Regenerate content
 
-Scenes, prefabs, cosmetics, materials and meshes are produced by editor scripts:
-**Campus Lockdown > Rebuild All**. Rebuilding overwrites manual edits to generated assets, so change the builder
-in `Assets/_Project/Editor` or save your variant under a new name.
+Scenes, prefabs, cosmetics, materials and meshes are produced by editor scripts: **Campus Lockdown > Rebuild All**.
+Rebuilding overwrites manual edits to generated assets, so change the builder in `Assets/_Project/Editor` or save
+your variant under a new name.
 
-## Repository layout
+## Project layout
 
 ```
 Assets/_Project/
-  Scripts/    runtime code (Core, Player, Character, Gameplay, Guard, UI, Audio)
+  Scripts/    runtime code (Core, Player, Character, Gameplay, Guard, World, UI, Audio)
   Editor/     content builders and the build command
   Tests/      EditMode and PlayMode tests
   Scenes/     menu, six levels and a test room     (generated)
   Art/        materials, meshes, textures          (generated)
   Resources/  settings, items and cosmetics data   (generated)
-Packages/  ProjectSettings/
+docs/         design, architecture, roadmap, testing and progress
+Tools/        test, build and commit helper; installer script
 ```
-
-## Working with two agents
-
-Claude Code (Core lane) and Codex (World lane) work at the same time in this folder. Rules are in
-[AGENTS](AGENTS.md), phases in [ROADMAP](ROADMAP.md), shared interfaces in [ARCHITECTURE](ARCHITECTURE.md), live
-status in [lanes](lanes). `Tools/agent.ps1` keeps them from using Unity or Git at the same moment.
 
 ## Documentation
 
-[AGENTS](AGENTS.md) · [PLAN](PLAN.md) · [ROADMAP](ROADMAP.md) · [GDD](GDD.md) · [ARCHITECTURE](ARCHITECTURE.md) ·
-[PROGRESS](PROGRESS.md) · [TESTING](TESTING.md) · [CHANGELOG](CHANGELOG.md) · [ASSETS](ASSETS.md) ·
-[CONTRIBUTING](CONTRIBUTING.md) · [BACKLOG](BACKLOG.md)
+| | |
+|---|---|
+| Design | [Game design](docs/GDD.md) · [Plan](docs/PLAN.md) · [Backlog](docs/BACKLOG.md) |
+| Engineering | [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md) · [Contributing](docs/CONTRIBUTING.md) · [Assets](docs/ASSETS.md) |
+| Status | [Roadmap](docs/ROADMAP.md) · [Progress](docs/PROGRESS.md) · [Changelog](docs/CHANGELOG.md) |
 
-Coursework for CSC335 Game Design (Group 10).
+The game was built with two coding agents working in parallel; their rules are in [AGENTS.md](AGENTS.md).
+
+## Credits
+
+Coursework for CSC335 Game Design (Group 10), COMSATS University Islamabad, Wah Campus.

@@ -3,6 +3,7 @@
 Changes of milestones in progress are listed in `lanes/`; Core merges them here.
 
 ## 2026-12-20
+- Changed: the documents moved into `docs/`, and the README was rewritten for GitHub.
 - Added: a theme on the main menu, and a love theme during the library memory.
 - Added: a Full screen switch under Settings.
 - Added: a Windows installer (`Tools/installer.iss`).

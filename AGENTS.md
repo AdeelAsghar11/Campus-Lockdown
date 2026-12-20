@@ -4,17 +4,17 @@ Two agents build this game **at the same time, in the same folder**, on the same
 
 | You are | Lane | Milestones | Your notes |
 |---|---|---|---|
-| Claude Code (you read `CLAUDE.md`) | **Core** | C1–C9 | `lanes/core.md` |
-| Codex, or any other agent | **World** | W1–W9 | `lanes/world.md` |
+| Claude Code (you read `CLAUDE.md`) | **Core** | C1–C9 | `docs/lanes/core.md` |
+| Codex, or any other agent | **World** | W1–W9 | `docs/lanes/world.md` |
 
 Uncommitted changes that you did not make are **the other agent working right now**. Leave them alone.
 
 ## One milestone per request
 
-"Continue" from the owner means: do the next milestone of your lane in `ROADMAP.md`, then stop.
+"Continue" from the owner means: do the next milestone of your lane in `docs/ROADMAP.md`, then stop.
 
 **1. Reconcile** (before any new work)
-- Read `ROADMAP.md`, `ARCHITECTURE.md` ("Contracts between lanes") and both files in `lanes/`.
+- Read `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` ("Contracts between lanes") and both files in `docs/lanes/`.
 - Run `pwsh Tools/agent.ps1 test`.
 - In your own files, fix every open item the other lane addressed to you and every failure your code causes.
 
@@ -30,7 +30,7 @@ Uncommitted changes that you did not make are **the other agent working right no
 
 Create, edit and delete **only** your own files. A folder's `.meta` file belongs to the folder's owner.
 
-**World lane owns** `lanes/world.md` and, under `Assets/_Project/`:
+**World lane owns** `docs/lanes/world.md` and, under `Assets/_Project/`:
 `Scripts/{Guard,World,Audio}/`, `Editor/World/`, `Tests/{EditMode,PlayMode}/World/`, `Art/World/`,
 `Prefabs/{Environments,Guard}/`.
 
@@ -59,8 +59,8 @@ The folder has one Git index, one compile and one Unity editor, so:
   commit; if nothing compiles, tell the owner and stop.
 - Never fix, revert or comment out their code.
 
-**Disagreements** between the two sides of an interface: `ARCHITECTURE.md` wins, and the side that differs
-changes. Only Core edits that file; World asks for changes in `lanes/world.md`.
+**Disagreements** between the two sides of an interface: `docs/ARCHITECTURE.md` wins, and the side that differs
+changes. Only Core edits that file; World asks for changes in `docs/lanes/world.md`.
 
 ## Git identity
 
@@ -80,11 +80,11 @@ changes. Only Core edits that file; World asks for changes in `lanes/world.md`.
 
 ## Architecture constraints
 
-- See `ARCHITECTURE.md`. Game state lives in `RunState` (plain C#); `Game` drives it.
+- See `docs/ARCHITECTURE.md`. Game state lives in `RunState` (plain C#); `Game` drives it.
 - New cosmetics and items are data (ScriptableObjects), not code.
 - Generated content comes from editor builder scripts. Change the builder, then rebuild; do not hand-edit output.
 - Input goes through the Input System package. UI is built in code with uGUI.
-- Coding standards: `CONTRIBUTING.md`. Add a test for new logic.
+- Coding standards: `docs/CONTRIBUTING.md`. Add a test for new logic.
 
 ## Unity notes
 

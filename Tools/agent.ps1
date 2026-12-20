@@ -16,7 +16,7 @@ $root = Split-Path $PSScriptRoot
 Set-Location $root
 
 # Everything else under the repository belongs to the Core lane.
-$worldPaths = '^(Assets/_Project/(Scripts/(Guard|World|Audio)|Editor/World|Tests/(EditMode|PlayMode)/World|Art/World|Prefabs/(Environments|Guard))(/|\.meta$)|lanes/world\.md$)'
+$worldPaths = '^(Assets/_Project/(Scripts/(Guard|World|Audio)|Editor/World|Tests/(EditMode|PlayMode)/World|Art/World|Prefabs/(Environments|Guard))(/|\.meta$)|docs/lanes/world\.md$)'
 
 function Lock($name) {
     $null = New-Item -ItemType Directory Logs -Force

@@ -20,6 +20,7 @@ Live status of each lane: [lanes/core.md](lanes/core.md) and [lanes/world.md](la
 - 2026-12-19 · W7, C8: the faculty offices and the library built and joined into the story, now six levels.
 - 2026-12-20 · W8: the campus buildings modelled on the real ones. Menu and love themes, a full screen switch and
   a Windows installer added.
+- 2026-12-21 · W9, C9: the owner tested the game by hand. All milestones are done and the project is finished.
 
 ## Decisions
 - The owner asked for real faculty names on office name plates. Names only: no likeness, words or actions.
@@ -28,6 +29,3 @@ Live status of each lane: [lanes/core.md](lanes/core.md) and [lanes/world.md](la
 - `com.unity.ai.assistant` updated to 2.23.0-pre.2 because 2.9.0-pre.2 did not compile.
 - `com.unity.test-framework` is a direct dependency.
 
-## Waiting on the owner
-- A look at Majid, the menu and the new features.
-- A playthrough with the guard active.

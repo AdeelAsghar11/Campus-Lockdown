@@ -2,6 +2,9 @@
 
 Changes of milestones in progress are listed in `lanes/`; Core merges them here.
 
+## 2026-12-21
+- Project finished: every milestone done, tested by hand by the owner.
+
 ## 2026-12-20
 - Changed: the documents moved into `docs/`, and the README was rewritten for GitHub.
 - Added: a theme on the main menu, and a love theme during the library memory.

@@ -96,7 +96,7 @@ Generated Humanoid Majid, third-person controller and camera, procedural animati
   - [x] Final documents, merging both lane files
 - **Acceptance:** no open defects without a note; documents match the build.
 - **Testing:** full run, plus a manual playthrough by the owner.
-- **Status:** Done; a manual playthrough by the owner is still open
+- **Status:** Done; tested by hand by the owner
 
 ---
 
@@ -124,11 +124,11 @@ Generated Humanoid Majid, third-person controller and camera, procedural animati
 ## C9 — Fixes, final build and documents
 - **Needs:** W9.
 - **Tasks:**
-  - [ ] Fix Core-side defects from W9
-  - [ ] Final build, self-test and documents
+  - [x] Fix Core-side defects from W9
+  - [x] Final build, self-test and documents
 - **Acceptance:** no open defects without a note; documents match the build.
 - **Testing:** full run, plus a manual playthrough by the owner.
-- **Status:** Not started
+- **Status:** Done; the owner tested the game by hand
 
 ---
 
@@ -215,9 +215,9 @@ Contracts (prefab names, markers, class signatures) are in `ARCHITECTURE.md` > "
 ## W9 — QA of the six levels
 - **Needs:** C8.
 - **Tasks:**
-  - [ ] Play the phase 8 build with the guard active, every win and lose path, and listen to the audio
-  - [ ] Fix World-side defects; list Core-side defects in `lanes/world.md`
+  - [x] Play the phase 8 build with the guard active, every win and lose path, and listen to the audio
+  - [x] Fix World-side defects; list Core-side defects in `lanes/world.md`
 - **Acceptance:** every defect is fixed or written down with steps to reproduce.
 - **Testing:** all tests; defect list; a time for a first playthrough.
-- **Status:** Not started
+- **Status:** Done; tested by hand by the owner
 

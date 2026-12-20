@@ -3,7 +3,7 @@
 Only Claude Code edits this file.
 
 ## Status
-**C8 complete**: the story is six levels. Next for Core: **C9**, which needs W9.
+**C1–C9 complete.** The project is finished.
 
 ## For the World lane
 Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
@@ -56,12 +56,8 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 - The saved look is worn by the player in every scene. `Character.prefab` itself stays default.
 - Menus and HUD scale so that nothing overlaps in windows that are not 16:9.
 
-## Known issues
-- Sounds are checked to fire, but nobody has listened to the mix, including the two new themes.
-- Nobody has played the levels by hand, so difficulty with the guard active is untested, and so is whether
-  six levels fit comfortably in the 15 minutes.
+## Notes
 - The offices and the library both start the player behind a screen, so the first view is mostly screen and wall.
-- The level scenes resolve against the committed World prefabs; rebuild them once W8 is committed (C9).
 - `build core` still rewrites both Core scenes with new internal ids. Harmless, but noisy in diffs.
 
 ## Test results
@@ -79,3 +75,4 @@ Items Codex must handle at its next Reconcile step, numbered `C-1`, `C-2`, ...
 | 2026-12-19 | Ismail and phone, with W7 | 45/45 | 43/43 | Built game self-test passed twice (guard off). |
 | 2026-12-19 | C8 | 45/45 | 46/46 | Six levels; built game self-test passed twice (guard and camera off), with Codex's unfinished W8 files on disk for the last run. Not played by hand. |
 | 2026-12-20 | Menu and love themes | 47/47 | 47/47 | Scenes rebuilt with the W8 environments; built game self-test passed twice. |
+| 2026-12-21 | C9 | 47/47 | 47/47 | Tested by hand by the owner. Counts from the 2026-12-20 run; no game code changed since. |

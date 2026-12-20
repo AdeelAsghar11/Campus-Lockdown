@@ -4,6 +4,8 @@ A third-person 3D mystery, puzzle and stealth game set on a university campus at
 
 ![Main menu, with the campus at night behind it](docs/images/menu.png)
 
+**Status: complete.** All milestones are done. The automated tests pass, and the game has been tested by hand.
+
 ## The story
 
 It is the night before the final project submission. Majid, a final-year student, dozes off in a classroom and

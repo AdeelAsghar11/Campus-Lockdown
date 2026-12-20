@@ -18,6 +18,8 @@ Live status of each lane: [lanes/core.md](lanes/core.md) and [lanes/world.md](la
 
 - 2026-12-19 · C6, C7: Codex's findings fixed; changing codes, notebook, photos and the memory scene.
 - 2026-12-19 · W7, C8: the faculty offices and the library built and joined into the story, now six levels.
+- 2026-12-20 · W8: the campus buildings modelled on the real ones. Menu and love themes, a full screen switch and
+  a Windows installer added.
 
 ## Decisions
 - The owner asked for real faculty names on office name plates. Names only: no likeness, words or actions.

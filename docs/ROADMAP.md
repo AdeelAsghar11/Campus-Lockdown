@@ -207,10 +207,10 @@ Contracts (prefab names, markers, class signatures) are in `ARCHITECTURE.md` > "
 ## W8 — Campus look
 - **Needs:** W6.
 - **Tasks:**
-  - [ ] Buildings resemble the real campus (item C-3 in `lanes/core.md`, pictures in `Reference/campus/`)
+  - [x] Buildings resemble the real campus (item C-3 in `lanes/core.md`, pictures in `Reference/campus/`)
 - **Acceptance:** recognisably the same buildings; markers, walking routes and frame rate unchanged.
 - **Testing:** all tests; screenshot review.
-- **Status:** Not started
+- **Status:** Done (see `lanes/world.md`)
 
 ## W9 — QA of the six levels
 - **Needs:** C8.

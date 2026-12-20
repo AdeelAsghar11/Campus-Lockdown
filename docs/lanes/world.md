@@ -3,7 +3,7 @@
 Only Codex edits this file.
 
 ## Status
-**W1–W8 complete.** W9 is next, with the C8 six-level story available for QA.
+**W1–W9 complete.** W9: the owner tested the game by hand (recorded by Claude Code at the owner's request).
 
 ## For the Core lane
 Items Claude Code must handle at its next Reconcile step, numbered `W-1`, `W-2`, ...

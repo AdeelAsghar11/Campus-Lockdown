@@ -54,7 +54,7 @@ You need [Unity **6000.7.1f1**](https://unity.com/releases/editor/archive) and [
 
 ```bash
 git lfs install
-git clone https://github.com/AdeelAsghar11/Campus-Lockdown-2026-12-18_21-04-49.git
+git clone https://github.com/AdeelAsghar11/Campus-Lockdown.git
 ```
 
 Add the folder in Unity Hub, open `Assets/_Project/Scenes/MainMenu.unity`, press Play and choose **Play Game**.
